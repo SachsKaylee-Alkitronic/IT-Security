@@ -25,16 +25,22 @@ tags: [it-security, rdp, terminalserver, gpo, sage]
    Serverliste: `TERMSRV/terminal01.alkitronic.local`
 2. **Verknüpfung verteilen:** Eine `.rdp`-Datei per Gruppenrichtlinie auf den Desktop legen, mit
    `full address:s:terminal01.alkitronic.local` und `prompt for credentials:i:0`.
-3. **Optional, als RemoteApp:** Nur SAGE veröffentlichen statt des ganzen Desktops. Dann öffnet sich SAGE wie ein lokales Programm.
+3. **Optional, als RemoteApp:** Nur SAGE veröffentlichen statt des ganzen Desktops. Dann öffnet sich SAGE wie ein lokales Programm. Details: [[RemoteApp SAGE]]
 4. **Aufräumen:** Gespeicherte RDP-Passwörter in der Windows-Anmeldeinformationsverwaltung der Clients entfernen (`cmdkey /list`). Mitarbeitende auf Zettel und Textdateien hinweisen.
 
 ## Test
 
 - [ ] Gruppenrichtlinie zuerst auf einem Test-PC (z. B. dem IT-Laptop) anwenden, `gpupdate /force`
 - [ ] Verbindung über die `.rdp`-Datei: keine Passwortabfrage mehr?
+- [ ] Optional: SAGE als RemoteApp mittesten, siehe [[RemoteApp SAGE]]
 - [ ] Danach ausrollen
 
 ## Grenzen
 
 - Funktioniert nur an PCs in der Domäne. Für Homeoffice oder private Geräte bleibt das Passwort nötig; dafür ist es im Passwortmanager hinterlegt.
 - Bei der späteren Umstellung auf reine Entra-Geräte über Intune muss das erneut getestet werden (dann per Kerberos-Ticket aus der Cloud).
+
+## Lizenzen
+
+- RDS-CALs (pro Benutzer, Server 2019) sind vorhanden. SSO und RemoteApp brauchen keine zusätzlichen Lizenzen.
+- Offen: Ist die installierte Anzahl auch gekauft? Siehe [[RDS-Lizenzierung Terminal01]].
