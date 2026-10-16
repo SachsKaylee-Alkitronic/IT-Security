@@ -48,6 +48,28 @@ tags: [it-security, passwortmanager, entra, m365]
 - **Bitwarden Enterprise:** Erfüllt alle vier Anforderungen. Preis planbar, kaum Zusatzmodule. Selbst-Hosting wäre später ohne Datenmigration möglich.
 - **Keeper:** Gleichwertig, aber ohne klaren Vorteil für uns. Geschlossener Code, einige Funktionen nur gegen Aufpreis.
 - **Vaultwarden:** Nur als Notlösung. Ein öffentlich erreichbarer, selbst betriebener Tresor widerspricht den Zielen *weniger Systeme* und *mehr Sicherheit*. Liefe er auf dem Hyper-V-Host, kämen weitere Risiken dazu, weil dort auch der Domaincontroller läuft.
+- **KeePassXC:** Für ca. 45 Nutzer ungeeignet als zentrale Lösung, aber gut als Offline-Ablage für Notfallzugänge (siehe 3.1).
+
+### 3.1 KeePassXC (Empfehlung aus dem Umfeld der Geschäftsführung)
+
+Die vorliegende Anleitung beschreibt ausdrücklich einen **privaten Zwei-Personen-Haushalt**: je eine persönliche `.kdbx`-Datei plus eine gemeinsame, abgelegt in SharePoint/OneDrive. KeePassXC selbst ist ein solides, quelloffenes Werkzeug. Das Modell skaliert aber nicht auf ein Unternehmen.
+
+| Anforderung | KeePassXC | Problem bei alkitronic |
+|---|---|---|
+| Integrationen | Browser-Erweiterung, Passkeys; iOS/Android nur über Fremd-Apps (KeePassium, Strongbox) | Mehrere Apps pro Plattform, teils mit kostenpflichtigen Zusatzfunktionen |
+| Verwaltungsaufwand | Keine zentrale Verwaltung | Installation und Updates auf jedem PC von Hand (noch kein Intune). Pro Berechtigungsgruppe eine eigene Datei (IT, MCS, jede Abteilung) |
+| Kosten | 0 € | Dafür hoher interner Aufwand |
+| SSO mit Microsoft | Nicht vorhanden | Jede gemeinsame Datei hat ein **geteiltes Master-Passwort**, das alle Berechtigten kennen |
+
+**Kritische Punkte im Unternehmenseinsatz:**
+
+- **Austritt von Mitarbeitenden:** Ein geteiltes Master-Passwort lässt sich nicht entziehen. Bei jedem Austritt müssten das Master-Passwort jeder betroffenen Datei **und** alle darin enthaltenen Passwörter geändert werden, da eine Kopie der Datei mitgenommen worden sein kann.
+- **Kein Protokoll:** Es ist nicht nachvollziehbar, wer wann welches Passwort angesehen oder geändert hat.
+- **Gleichzeitiges Bearbeiten:** Schon die Anleitung warnt bei zwei Personen vor Konflikten. Bei geteilten Dateien mit vielen Nutzern ist das ein Dauerproblem.
+- **Keine Wiederherstellung:** Vergisst jemand sein Master-Passwort, ist die persönliche Datei verloren. Es gibt keine Admin-Wiederherstellung.
+- **Keine Rechte pro Eintrag:** Unterschiedliche Rechte gehen nur über getrennte Dateien.
+
+**Sinnvoller Einsatz bei uns:** Als **Offline-Notfallablage**, z. B. eine einzelne `.kdbx` auf einem verschlüsselten USB-Stick im Tresor mit den Notfallzugängen (Bitwarden-Notfallkonto, Entra-Notfalladmin, lokale Admin-Konten des Hyper-V-Hosts). Diese Zugänge dürfen gerade **nicht** von Bitwarden oder Entra abhängen.
 
 ## 4. Kosten
 
@@ -76,7 +98,7 @@ Die Microsoft-365-Lizenzbereinigung ist hier bewusst nicht eingerechnet, weil si
 
 1. **MFA für alle erzwingen:** Für die 10 Nutzer mit Business Premium (Entra ID P1) per Bedingtem Zugriff auf die Bitwarden-App. Für alle anderen über die Sicherheitsstandards von Entra oder MFA pro Benutzer (siehe 6.).
 2. **Geräte manuell freigeben:** Neue Geräte nur durch einen Admin oder ein bereits vertrautes Gerät zulassen, keine automatische Freigabe.
-3. **Notfallkonto:** Ein Owner-Konto mit eigenem Master-Passwort, das nicht an SSO hängt und dessen Zugang offline hinterlegt ist. So bleibt der Tresor auch bei einer Entra-Störung zugänglich.
+3. **Notfallkonto:** Ein Owner-Konto mit eigenem Master-Passwort, das nicht an SSO hängt und dessen Zugang offline hinterlegt ist. Geeignet dafür: eine KeePassXC-Datei offline im Tresor (siehe 3.1). So bleibt der Tresor auch bei einer Entra-Störung zugänglich.
 4. **Geteilte Tresore klar trennen:** z. B. „IT-Infrastruktur“, „MCS“ und je eine Sammlung pro Abteilung. MCS sieht nur seine eigene Sammlung.
 5. **Persönliche Konten statt geteilter Logins:** Die Sammelkonten user@, werkstatt@ und entwicklung@ schrittweise ablösen.
 
