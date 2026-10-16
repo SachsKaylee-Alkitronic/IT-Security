@@ -1,0 +1,147 @@
+---
+title: Passwort Manager Recherche
+datum: 2026-10-16
+aktualisiert: 2026-10-16
+autor: Kaylee Sachs (IT)
+status: Entwurf / Briefing für Präsentation
+tags: [it-security, passwortmanager, entra, m365]
+---
+
+# Passwortmanager für alkitronic – Briefing
+
+> [!summary] Kernaussage
+> **Empfehlung: Bitwarden Enterprise (EU-Cloud) mit Microsoft-SSO.**
+> Erfüllt alle Anforderungen, praktisch kein Wartungsaufwand, ca. **3.240 $/Jahr** für 45 Nutzer.
+> Umsetzbar **ohne** vorherige Intune-Einführung, AD/Entra-Sync oder Lizenzumstellung. Diese Themen folgen danach.
+
+---
+
+## 1. Ausgangslage
+
+- Keine zentrale Passwortverwaltung. Zugangsdaten werden teils sehr unsicher abgelegt, z. B. RDP-Passwörter für den Terminalserver.
+- Viele geteilte Admin-Zugänge: LANCOM-Router und -APs, Switches, NAS, Drucker, USV, lokale Konten auf dem Hyper-V-Host, über 30 Cloud- und Web-Anwendungen.
+- Zugangswissen ist verteilt auf Mitarbeitende und externe Dienstleister (v. a. MCS). Beispiel: Für viele Server ist beim Onboarding unklar gewesen (und ist bis heute Teils noch unklar), wer Zugang hat und wo die Zugangsdaten liegen.
+- Microsoft 365 / Entra ID ist bereits vorhanden. Die IT-Abteilung ist faktisch eine Person, der laufende Betrieb liegt bei MCS.
+
+## 2. Anforderungen
+
+| Anforderung | Bedeutung für uns |
+|---|---|
+| **Integrationen** | Primär Browser (Edge/Chrome/Firefox), zusätzlich Desktop und Mobil |
+| **Geringer Verwaltungsaufwand** | Kein weiteres System, das selbst gewartet werden muss |
+| **Kosten** | Angemessen für ca. 45 Nutzer |
+| **SSO mit Microsoft** | Anmeldung über Entra ID, ohne die Sicherheit (Zero Knowledge) aufzugeben |
+
+## 3. Betrachtete Optionen
+
+| | **Bitwarden (Cloud)** | **Keeper** | **Vaultwarden (selbst gehostet)** |
+|---|---|---|---|
+| Kosten pro Nutzer/Monat | Teams 4 $, Enterprise 6 $ | Business ca. 3,75–4 $, Enterprise ca. 5–6 $, Zusatzmodule extra | Lizenz 0 $, dafür eigener Betrieb |
+| SSO mit Entra ID | Enterprise; Anmeldung ohne Master-Passwort über „Trusted Devices“ | Enterprise; Gerätefreigabe durch Nutzer oder Admin, automatisch nur mit selbst betriebenem Zusatzdienst | Per OIDC; Master-Passwort bleibt nötig |
+| Kontoübernahme aus Entra (SCIM) | Ja, ab Teams | Ja, Enterprise | Nein |
+| Integrationen | Browser, Desktop, Mobil, Kommandozeile, sicheres Teilen per „Send“, Secrets Manager (gegen Aufpreis) | Browser, Desktop, Mobil, Kommandozeile, KeeperPAM (separat) | Nutzt die offiziellen Bitwarden-Apps |
+| Verwaltungsaufwand | Sehr gering | Sehr gering | Hoch: Updates, TLS, Backup, Erreichbarkeit von außen |
+| Weitere Punkte | Open Source, regelmäßig auditiert, EU-Region, kostenloser Familien-Tarif für alle Mitarbeitenden | Geschlossener Code, ausgereifte Admin-Oberfläche, EU-Region | Inoffizielles Community-Projekt, kein Support, keine Audits |
+
+### Bewertung
+
+- **Bitwarden Enterprise:** Erfüllt alle vier Anforderungen. Preis planbar, kaum Zusatzmodule. Selbst-Hosting wäre später ohne Datenmigration möglich.
+- **Keeper:** Gleichwertig, aber ohne klaren Vorteil für uns. Geschlossener Code, einige Funktionen nur gegen Aufpreis.
+- **Vaultwarden:** Nur als Notlösung. Ein öffentlich erreichbarer, selbst betriebener Tresor widerspricht den Zielen *weniger Systeme* und *mehr Sicherheit*. Liefe er auf dem Hyper-V-Host, kämen weitere Risiken dazu, weil dort auch der Domaincontroller läuft.
+
+## 4. Kosten
+
+### Platzbedarf Bitwarden
+
+| Gruppe | Plätze |
+|---|---|
+| Mitarbeitende (Business Premium / Standard / E3) | 41 |
+| MCS (2 persönliche Konten) | 2 |
+| Reserve (Praktikanten, Neueinstellungen) | 2 |
+| **Summe** | **45** |
+
+Funktionskonten wie info@ oder werkstatt@ brauchen keinen eigenen Platz. Ihre Zugangsdaten liegen in geteilten Sammlungen.
+
+### Kosten pro Jahr (Listenpreise USD, netto)
+
+| Variante | Pro Jahr | Einschränkung |
+|---|---|---|
+| **Bitwarden Enterprise** (45 × 6 $ × 12) | **3.240 $** | – |
+| Bitwarden Teams (45 × 4 $ × 12) | 2.160 $ | Kein SSO; Umstieg auf Enterprise später ohne Migration möglich |
+| Vaultwarden | 0 $ Lizenz, dafür ca. 1.000–2.000 € interne Arbeitszeit | Plus Betriebs- und Sicherheitsrisiko |
+
+Die Microsoft-365-Lizenzbereinigung ist hier bewusst nicht eingerechnet, weil sie ein eigenes, nachgelagertes Projekt ist (siehe 6.).
+
+## 5. Sicherheitskonzept SSO
+
+1. **MFA für alle erzwingen:** Für die 10 Nutzer mit Business Premium (Entra ID P1) per Bedingtem Zugriff auf die Bitwarden-App. Für alle anderen über die Sicherheitsstandards von Entra oder MFA pro Benutzer (siehe 6.).
+2. **Geräte manuell freigeben:** Neue Geräte nur durch einen Admin oder ein bereits vertrautes Gerät zulassen, keine automatische Freigabe.
+3. **Notfallkonto:** Ein Owner-Konto mit eigenem Master-Passwort, das nicht an SSO hängt und dessen Zugang offline hinterlegt ist. So bleibt der Tresor auch bei einer Entra-Störung zugänglich.
+4. **Geteilte Tresore klar trennen:** z. B. „IT-Infrastruktur“, „MCS“ und je eine Sammlung pro Abteilung. MCS sieht nur seine eigene Sammlung.
+5. **Persönliche Konten statt geteilter Logins:** Die Sammelkonten user@, werkstatt@ und entwicklung@ schrittweise ablösen.
+
+> [!info] Kein Intune nötig
+> Die Gerätefreigabe ist eine Funktion von Bitwarden selbst. Bitwarden hinterlegt pro Gerät einen eigenen Schlüssel, die Freigabe erfolgt in der Bitwarden-Adminkonsole oder von einem bereits freigegebenen Gerät. Intune ist dafür **nicht** erforderlich.
+> Erst eine Regel wie „Zugriff nur von verwalteten, konformen Geräten“ bräuchte Intune. Diese Ausbaustufe kommt nach der Intune-Einführung.
+> Voraussetzungen in Bitwarden: SSO, die Richtlinie „Single Organization“ und für die Admin-Freigabe die Richtlinie „Account Recovery“.
+
+> [!info] Kein AD/Entra-Sync nötig
+> Bitwarden-SSO und die Kontoübernahme (SCIM) laufen gegen die vorhandenen Entra-Konten. Wird später das AD mit Entra synchronisiert, bleiben die Konten erhalten, sofern sich die E-Mail-Adressen nicht ändern.
+
+## 6. Microsoft-365-Lizenzen: nachgelagert
+
+**Entscheidung:** Die Lizenzbereinigung ist **nicht Teil** dieses Projekts. Sie folgt danach, zusammen mit der Intune-Einführung. Details: [[M365 Lizenzbereinigung]].
+
+**Bitwarden-SSO funktioniert mit allen vorhandenen Lizenzen** (Business Standard, Business Premium, Office 365 E3). Die Anmeldung per Unternehmensanwendung ist in jeder Entra-Lizenz enthalten.
+
+Einschränkungen, solange nur 10 Nutzer Entra ID P1 haben:
+
+| Funktion | Ohne P1 | Übergangslösung |
+|---|---|---|
+| Bedingter Zugriff (MFA nur für Bitwarden, Standort, Risiko) | Nicht verfügbar | Sicherheitsstandards von Entra oder MFA pro Benutzer, dann gilt MFA für alle Microsoft-Dienste |
+| Bitwarden-App über **Gruppen** zuweisen (inkl. Gruppen-Sync per SCIM) | Formal nur mit P1 | Nutzer einzeln zuweisen (bei 45 Nutzern machbar) oder P1 abwarten |
+| Gerätekonformität als Bedingung | Braucht Intune | Kommt mit der Intune-Einführung |
+
+Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht → Eigenschaften → Sicherheitsstandards verwalten* bzw. unter *Benutzer → MFA pro Benutzer*.
+
+## 7. Verwandte Themen (nicht Teil dieser Entscheidung)
+
+- **RDP-Zugang zu Terminal01 (SAGE):** Anmeldung ohne Passworteingabe per Gruppenrichtlinie. Da alle Client-PCs in der lokalen AD-Domäne sind, ist das sofort und unabhängig vom Entra-Sync umsetzbar. Details: [[RDP Single Sign-On Terminal01]].
+- **KeeperPAM:** Interessant für Admin-Zugänge, z. B. Hyper-V-Host und MCS-Fernzugriff statt TeamViewer, mit Sitzungsaufzeichnung. Aber ca. 85 $ pro Nutzer/Monat und ein eigenes Gateway im Netz. Als eigenes, späteres Projekt betrachten.
+- **AD/Entra-Synchronisierung:** Möglich, ohne neue Benutzerkonten anzulegen; vorhandene Konten werden zugeordnet. Für den Passwortmanager nicht nötig, aber Voraussetzung für eine einheitliche Identität und die volle Nutzung von Intune.
+
+## 8. Nächste Schritte
+
+1. [ ] Entscheidung Bitwarden Enterprise vs. Teams (Budget)
+2. [ ] MFA-Status in Entra prüfen und ggf. Sicherheitsstandards aktivieren
+3. [ ] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
+4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
+5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
+6. [ ] Pilotgruppe (IT plus 3–5 Personen), danach Rollout pro Abteilung mit kurzer Schulung
+7. [ ] Geteilte Admin-Zugänge in den Tresor übernehmen und dabei die Passwörter ändern
+8. [ ] Danach: [[M365 Lizenzbereinigung]] und Intune-Einführung
+
+## 9. Offene Punkte / Annahmen
+
+- Keeper-Preise sind in den Quellen widersprüchlich; ein verbindliches Angebot gibt es nur über den Vertrieb.
+- Alle Preise sind Listenpreise. Händlerpreise (CSP) können abweichen.
+- ~~Ob alle Client-PCs in der Domäne sind~~ – geklärt: Alle Clients sind in der lokalen AD-Domäne, aber nicht mit Entra synchronisiert.
+- ~~Exchange-Plan-2-Preis~~ – geklärt: 6,90 €/Nutzer/Monat (Microsoft-Listenpreis DE, jährliche Abrechnung).
+- Postfachgrößen über 50 GB: Wie man das prüft, steht in [[M365 Lizenzbereinigung]].
+
+---
+
+## Quellen
+
+- [Bitwarden – Business-Preise](https://bitwarden.com/pricing/business/)
+- [Keeper – Business & Enterprise](https://www.keepersecurity.com/pricing/business-and-enterprise.html)
+- [Keeper – Preisänderungen 2026 (PricingSaaS)](https://pricingsaas.com/companies/keepersecurity/diffs/2026W10)
+- [Keeper SSO Connect Cloud – Dokumentation](https://docs.keeper.io/sso-connect-cloud/readme.md)
+- [Keeper mit Entra ID](https://docs.keeper.io/sso-connect-cloud/identity-provider-setup/azure-o365-keeper)
+- [KeeperPAM (FitGap)](https://us.fitgap.com/products/keeperpam)
+- [Vaultwarden SSO (server.camp)](https://docs.server.camp/en/services/vaultwarden/vaultwarden-sso/)
+- [Microsoft 365 Preiserhöhung 2026 (Hagel IT)](https://www.hagel-it.de/microsoft-365-insights/microsoft-365-preiserhoehung-2026)
+- [Microsoft 365 Business Price Increase 2026 (Office Watch)](https://office-watch.com/2026/microsoft-365-business-price-increase-2026/)
+- [Exchange Online – Pläne und Preise (Microsoft DE)](https://www.microsoft.com/de-de/microsoft-365/exchange/exchange-online-business-plans-and-pricing?market=de)
+- [Microsoft 365 Copilot License (Petri)](https://petri.com/microsoft-365-copilot-license/)
+- [Entra Connect vs Cloud Sync 2026 (TechyGeeksHome)](https://techygeekshome.info/entra-connect-vs-cloud-sync-2026/)
