@@ -54,12 +54,12 @@ tags: [it-security, passwortmanager, entra, m365]
 
 Die vorliegende Anleitung beschreibt ausdrücklich einen **privaten Zwei-Personen-Haushalt**: je eine persönliche `.kdbx`-Datei plus eine gemeinsame, abgelegt in SharePoint/OneDrive. KeePassXC selbst ist ein solides, quelloffenes Werkzeug. Das Modell skaliert aber nicht auf ein Unternehmen.
 
-| Anforderung | KeePassXC | Problem bei alkitronic |
-|---|---|---|
-| Integrationen | Browser-Erweiterung, Passkeys; iOS/Android nur über Fremd-Apps (KeePassium, Strongbox) | Mehrere Apps pro Plattform, teils mit kostenpflichtigen Zusatzfunktionen |
-| Verwaltungsaufwand | Keine zentrale Verwaltung | Installation und Updates auf jedem PC von Hand (noch kein Intune). Pro Berechtigungsgruppe eine eigene Datei (IT, MCS, jede Abteilung) |
-| Kosten | 0 € | Dafür hoher interner Aufwand |
-| SSO mit Microsoft | Nicht vorhanden | Jede gemeinsame Datei hat ein **geteiltes Master-Passwort**, das alle Berechtigten kennen |
+| Anforderung        | KeePassXC                                                                              | Problem bei alkitronic                                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Integrationen      | Browser-Erweiterung, Passkeys; iOS/Android nur über Fremd-Apps (KeePassium, Strongbox) | Mehrere Apps pro Plattform, teils mit kostenpflichtigen Zusatzfunktionen                                                               |
+| Verwaltungsaufwand | Keine zentrale Verwaltung                                                              | Installation und Updates auf jedem PC von Hand (noch kein Intune). Pro Berechtigungsgruppe eine eigene Datei (IT, MCS, jede Abteilung) |
+| Kosten             | 0 €                                                                                    | Dafür hoher interner Aufwand                                                                                                           |
+| SSO mit Microsoft  | Nicht vorhanden                                                                        | Jede gemeinsame Datei hat ein **geteiltes Master-Passwort**, das alle Berechtigten kennen                                              |
 
 **Kritische Punkte im Unternehmenseinsatz:**
 
