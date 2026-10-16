@@ -34,14 +34,14 @@ tags: [it-security, passwortmanager, entra, m365]
 
 ## 3. Betrachtete Optionen
 
-| | **Bitwarden (Cloud)** | **Keeper** | **Vaultwarden (selbst gehostet)** |
-|---|---|---|---|
-| Kosten pro Nutzer/Monat | Teams 4 $, Enterprise 6 $ | Business ca. 3,75–4 $, Enterprise ca. 5–6 $, Zusatzmodule extra | Lizenz 0 $, dafür eigener Betrieb |
-| SSO mit Entra ID | Enterprise; Anmeldung ohne Master-Passwort über „Trusted Devices“ | Enterprise; Gerätefreigabe durch Nutzer oder Admin, automatisch nur mit selbst betriebenem Zusatzdienst | Per OIDC; Master-Passwort bleibt nötig |
-| Kontoübernahme aus Entra (SCIM) | Ja, ab Teams | Ja, Enterprise | Nein |
-| Integrationen | Browser, Desktop, Mobil, Kommandozeile, sicheres Teilen per „Send“, Secrets Manager (gegen Aufpreis) | Browser, Desktop, Mobil, Kommandozeile, KeeperPAM (separat) | Nutzt die offiziellen Bitwarden-Apps |
-| Verwaltungsaufwand | Sehr gering | Sehr gering | Hoch: Updates, TLS, Backup, Erreichbarkeit von außen |
-| Weitere Punkte | Open Source, regelmäßig auditiert, EU-Region, kostenloser Familien-Tarif für alle Mitarbeitenden | Geschlossener Code, ausgereifte Admin-Oberfläche, EU-Region | Inoffizielles Community-Projekt, kein Support, keine Audits |
+|                                 | **Bitwarden (Cloud)**                                                                                | **Keeper**                                                                                              | **Vaultwarden (selbst gehostet)**                           |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Kosten pro Nutzer/Monat         | Teams 4 $, Enterprise 6 $                                                                            | Business ca. 3,75–4 $, Enterprise ca. 5–6 $, Zusatzmodule extra                                         | Lizenz 0 $, dafür eigener Betrieb                           |
+| SSO mit Entra ID                | Enterprise; Anmeldung ohne Master-Passwort über „Trusted Devices“                                    | Enterprise; Gerätefreigabe durch Nutzer oder Admin, automatisch nur mit selbst betriebenem Zusatzdienst | Per OIDC; Master-Passwort bleibt nötig                      |
+| Kontoübernahme aus Entra (SCIM) | Ja, ab Teams                                                                                         | Ja, Enterprise                                                                                          | Nein                                                        |
+| Integrationen                   | Browser, Desktop, Mobil, Kommandozeile, sicheres Teilen per „Send“, Secrets Manager (gegen Aufpreis) | Browser, Desktop, Mobil, Kommandozeile, KeeperPAM (separat)                                             | Nutzt die offiziellen Bitwarden-Apps                        |
+| Verwaltungsaufwand              | Sehr gering                                                                                          | Sehr gering                                                                                             | Hoch: Updates, TLS, Backup, Erreichbarkeit von außen        |
+| Weitere Punkte                  | Open Source, regelmäßig auditiert, EU-Region, kostenloser Familien-Tarif für alle Mitarbeitenden     | Geschlossener Code, ausgereifte Admin-Oberfläche, EU-Region                                             | Inoffizielles Community-Projekt, kein Support, keine Audits |
 
 ### Bewertung
 
@@ -64,11 +64,11 @@ Funktionskonten wie info@ oder werkstatt@ brauchen keinen eigenen Platz. Ihre Zu
 
 ### Kosten pro Jahr (Listenpreise USD, netto)
 
-| Variante | Pro Jahr | Einschränkung |
-|---|---|---|
-| **Bitwarden Enterprise** (45 × 6 $ × 12) | **3.240 $** | – |
-| Bitwarden Teams (45 × 4 $ × 12) | 2.160 $ | Kein SSO; Umstieg auf Enterprise später ohne Migration möglich |
-| Vaultwarden | 0 $ Lizenz, dafür ca. 1.000–2.000 € interne Arbeitszeit | Plus Betriebs- und Sicherheitsrisiko |
+| Variante                                 | Pro Jahr                                      | Einschränkung                                                                                       |
+| ---------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Bitwarden Enterprise** (45 × 6 $ × 12) | **3.240 $**                                   | –                                                                                                   |
+| Bitwarden Teams (45 × 4 $ × 12)          | 2.160 $                                       | Kein SSO; Umstieg auf Enterprise später ohne Migration möglich                                      |
+| Vaultwarden                              | 0 $ Lizenz, dafür regelmäßiger Arbeitsaufwand | Plus Betriebs- und Sicherheitsrisiko. (Sicherheits-) Updates, PKI Infrastruktur, Serverwartung, ... |
 
 Die Microsoft-365-Lizenzbereinigung ist hier bewusst nicht eingerechnet, weil sie ein eigenes, nachgelagertes Projekt ist (siehe 6.).
 
@@ -126,8 +126,6 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 - Keeper-Preise sind in den Quellen widersprüchlich; ein verbindliches Angebot gibt es nur über den Vertrieb.
 - Alle Preise sind Listenpreise. Händlerpreise (CSP) können abweichen.
 - ~~Ob alle Client-PCs in der Domäne sind~~ – geklärt: Alle Clients sind in der lokalen AD-Domäne, aber nicht mit Entra synchronisiert.
-- ~~Exchange-Plan-2-Preis~~ – geklärt: 6,90 €/Nutzer/Monat (Microsoft-Listenpreis DE, jährliche Abrechnung).
-- Postfachgrößen über 50 GB: Wie man das prüft, steht in [[M365 Lizenzbereinigung]].
 
 ---
 

@@ -111,6 +111,9 @@ Relevant sind Postfächer, die sich **40–50 GB** nähern. Die müssen vor dem 
 4. Bedingter Zugriff für alle, danach Intune-Einführung
 5. Parallel bzw. danach: AD/Entra-Synchronisierung
 
+## 6. Offene Fragen / Annahmen
+
+- ~~Exchange-Plan-2-Preis~~ – geklärt: 6,90 €/Nutzer/Monat (Microsoft-Listenpreis DE, jährliche Abrechnung).
 ## Quellen
 
 - [Microsoft 365 Preiserhöhung 2026 (Hagel IT)](https://www.hagel-it.de/microsoft-365-insights/microsoft-365-preiserhoehung-2026)
