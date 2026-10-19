@@ -99,7 +99,7 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 
 ## Rollout
 
-- [ ] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
+- [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
 - [ ] **Maßnahme 1:** „Rate chats“ abschalten und mit Testkonto prüfen
 - [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
 - [ ] **Maßnahme 2:** Rundmail mit Anleitung zur Migration, Frist ca. 2 Wochen
@@ -115,10 +115,29 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 - Wie viele Lizenzen sind aktuell vergeben, und wer nutzt Claude? (alkiINFRA nennt IT und Rechnungswesen)
 - Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben?
 - Wie wird die Org-UUID am einfachsten ermittelt?
-- Lohnt Enterprise später, z. B. für eigene Löschfristen, Domain-Übernahme und SSO?
+- Lohnt Enterprise später? Bewertung siehe unten: **derzeit nein**.
 - Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
 
+## Bewertung Enterprise-Plan (Stand 10/2026)
+
+**Preise:** Enterprise kostet 20 $ pro Platz und Monat bei jährlicher Abrechnung, **mindestens 20 Plätze**. Die Nutzung wird **zusätzlich nach API-Preisen** abgerechnet. Team kostet 20–25 $ (Standard) bzw. 100–125 $ (Premium) pro Platz und Monat, 2 bis 150 Plätze, Nutzung inklusive.
+
+| Funktion | Team | Enterprise | Nutzen für alkitronic |
+|---|---|---|---|
+| SSO (Entra ID) + Domain-Verifizierung | ✓ | ✓ | Geht schon mit Team, **umsetzen** |
+| Verwaltung der Desktop-App per Richtlinie | ✓ | ✓ | Geht schon mit Team (siehe Maßnahme 3) |
+| **Domain Capture** / private Konten übernehmen | – | ✓ | Würde Maßnahme 2 erzwingen statt anordnen |
+| **SCIM** (Benutzer automatisch aus Entra) | – | ✓ | Automatisches Deaktivieren beim Austritt. Bei wenigen Nutzern auch manuell machbar |
+| **Audit-Logs**, Compliance-API | – | ✓ | Nachvollziehbarkeit, wer was getan hat |
+| **Eigene Löschfristen** | – | ✓ | z. B. Chats nach 90 Tagen automatisch löschen |
+| Rollen und feine Berechtigungen | – | ✓ | Bei wenigen Nutzern kaum relevant |
+| IP-Allowlisting / Netzwerkzugriff | – | ✓ | Zugriff nur aus dem Firmennetz |
+
+**Fazit:** Bei wenigen Nutzern (IT, Rechnungswesen) sprechen die Mindestabnahme von 20 Plätzen und die schwer planbaren Nutzungskosten dagegen. Die Lücken des Team-Plans lassen sich organisatorisch schließen: SSO über Entra ID, Maßnahmen 1–3 und Offboarding über die Checkliste. **Neu bewerten**, wenn ca. 20 oder mehr Mitarbeitende Claude nutzen oder Audit-Logs bzw. Löschfristen verpflichtend werden (z. B. durch den Datenschutzbeauftragten oder Kundenanforderungen).
+
 ## Quellen
+- [Claude Plans & Pricing](https://claude.com/pricing)
+- [Setting up SSO for Claude](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso-for-claude-and-claude-console)
 
 - [Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)
 - [Manage user feedback settings on Team and Enterprise plans](https://support.claude.com/en/articles/10504844-manage-user-feedback-settings-on-team-and-enterprise-plans)
