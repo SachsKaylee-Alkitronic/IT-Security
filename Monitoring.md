@@ -64,6 +64,17 @@ Defender for Business ist **Sicherheit** (Virenschutz, EDR, Schwachstellen), kei
 - Alarme per M365-Mail und Teams-Webhook, bei kritischen Fällen zusätzlich Push oder SMS
 - Ein externer Heartbeat (Totmannschalter) meldet, wenn das Monitoring selbst ausfällt
 
+## TLS für das Webinterface
+
+**Entscheidung:** Ein öffentliches Zertifikat von **Let's Encrypt über die DNS-Prüfung (DNS-01)**, **keine** eigene AD-CA.
+- Name unter der öffentlichen Domain, z. B. `zabbix.int.alkitronic.com`. Er wird nur intern aufgelöst (DNS-Eintrag auf dem DC).
+- Der Server muss nicht aus dem Internet erreichbar sein. Das Zertifikat ist auf allen Geräten gültig, auch auf Intune-Geräten ohne Domäne, auf Handys und bei MCS.
+- Hat der DNS-Anbieter keine API: `_acme-challenge` einmalig per CNAME an einen Anbieter mit API delegieren (acme-dns, deSEC, Hetzner DNS).
+- Der Hostname erscheint in den öffentlichen Certificate-Transparency-Logs. Alternative: Wildcard `*.int.alkitronic.com`.
+- nginx mit TLS 1.2/1.3, Port 80 nur als Weiterleitung, HSTS; automatische Erneuerung mit acme.sh oder certbot und anschließendem Neustart von nginx.
+
+**Warum keine eigene CA:** Stand 2026-10-19 gibt es keine AD-CS-CA in der Domäne (`certutil -TCAInfo`). Eine Enterprise-CA wäre automatisch für die Anmeldung an der Domäne vertrauenswürdig (NTAuth). Fehlkonfigurationen (ESC1, ESC4, ESC8) führen deshalb direkt zu Domain Admin, und ausgestellte Zertifikate überleben einen Passwortwechsel. Das sind vermeidbare Risiken für vergleichsweise wenig Nutzen. Eine eigene PKI wird erst neu bewertet, wenn sie wirklich gebraucht wird (z. B. 802.1X, LDAPS).
+
 ## Rollout
 
 ### Phase 1 – Terminal01
