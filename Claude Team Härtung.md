@@ -1,0 +1,129 @@
+---
+title: Claude Team Härtung
+datum: 2026-10-19
+autor: Kaylee Sachs (IT)
+status: Plan, umsetzbar
+tags: [it-security, claude, ki, datenschutz, gpo]
+---
+
+# Claude (Team-Plan) absichern
+
+> [!summary] Kernaussage
+> Firmendaten in Claude sollen nur im **Team-Konto** von alkitronic landen und nicht als Feedback bei Anthropic.
+> Dafür sind drei Maßnahmen nötig:
+> 1. **Feedback zentral abschalten**: eine Einstellung im Admin-Bereich.
+> 2. **Private Claude-Konten mit Firmenadresse auflösen**: Mitarbeitende migrieren sie ins Team-Konto.
+> 3. **Desktop-App per Gruppenrichtlinie auf die Firmenorganisation festlegen** (`forceLoginOrgUUID`). Falls Claude Code im Einsatz ist, dort zusätzlich Feedback und Telemetrie abschalten.
+> Kostet nichts. Der Aufwand liegt überwiegend in der Kommunikation mit den Mitarbeitenden.
+
+## Ausgangslage
+
+- alkitronic nutzt Claude im **Team-Plan** (laut alkiINFRA: Firmenlizenzen ohne Datenweitergabe, genutzt von IT und Rechnungswesen).
+- Einige Mitarbeitende sehen in der App eine Auswahl „Persönlich“ / „Team“, andere nicht. **Ursache:** Diese Mitarbeitenden hatten vorher schon ein **privates Claude-Konto mit derselben Firmen-E-Mail**. Beim Team-Beitritt haben sie „Keep both accounts“ gewählt, deshalb laufen beide Konten parallel.
+- Das private Konto gehört dem Mitarbeitenden, nicht alkitronic. Für dieses Konto gelten die Verbraucherbedingungen. Training mit den Daten steuert der Nutzer selbst, es gibt keinen DPA und keine Kontrolle durch die Admins.
+
+### Was der Team-Plan zusagt
+
+| Thema | Zusage |
+|---|---|
+| Modelltraining | **Kein Training** mit Chats, Prompts und Dateien (Commercial Terms) |
+| DSGVO | DPA inkl. EU-Standardvertragsklauseln **automatisch** Teil der Commercial Terms, keine separate Unterschrift |
+| Chats | Bleiben gespeichert, bis Nutzer oder Admin sie löschen. Gelöschte Chats werden im Backend innerhalb von 30 Tagen entfernt |
+| **Feedback** (Daumen hoch/runter) | Der **ganze Chat** wird mitgeschickt und **5 Jahre** gespeichert |
+| Von den Sicherheitssystemen markierte Chats | Inhalte bis zu 2 Jahre, Klassifizierungswerte bis zu 7 Jahre |
+| Eigene Löschfristen, Zero Data Retention | **Nur Enterprise**, nicht im Team-Plan |
+
+**Größte Lücke im Team-Plan:** das Feedback. Ein Klick auf den Daumen gibt vertrauliche Chats für 5 Jahre an Anthropic weiter.
+
+## Maßnahmen
+
+### 1. Feedback zentral abschalten (Admin-Bereich)
+
+- claude.ai → **Organization settings → Data and Privacy → „Rate chats“** deaktivieren
+- Nur **Owner / Primary Owner** können das ändern
+- Danach mit einem Testkonto in **Web, Desktop und Mobile** prüfen, ob die Daumen-Buttons verschwunden sind. Die Doku sagt nicht ausdrücklich, ob die Einstellung überall gilt.
+
+### 2. Private Konten auflösen (Mitarbeitende)
+
+Betroffen sind alle, bei denen unten links in der App zwischen zwei Konten gewechselt werden kann.
+
+Ablauf für jeden betroffenen Mitarbeitenden:
+1. In der App ins **Team-Konto** wechseln. Nur dort gibt es „Close your personal account“.
+2. Wählen:
+   - **Bring your data with you**: Chats, Projekte, Dateien und Memory wandern ins Team-Konto, das private Konto wird geschlossen. **Empfohlen**, wenn dort schon Firmendaten liegen.
+   - **Delete your data**: Das private Konto wird ohne Übernahme geschlossen. Vorher kann man die Daten exportieren.
+3. Ein privat bezahltes Pro- oder Max-Abo wird gekündigt. **Ausnahme:** Ein Abo über den Apple App Store muss man selbst in der Apple-ID kündigen.
+
+Hinweise für die Mitarbeitenden:
+- Eigene Skills, Connectoren, veröffentlichte Artifacts und Share-Links werden **nicht** übertragen
+- Die Migration lässt sich **nicht rückgängig** machen
+- Wer Claude privat weiter nutzen möchte, nutzt dafür eine **private E-Mail-Adresse**, nicht die Firmenadresse
+
+Im Team-Plan lässt sich das **nicht zentral erzwingen**. Nur im Enterprise-Plan können Admins Konten auf der Domain übernehmen. Deshalb: per Mail anweisen und in die IT-Richtlinie aufnehmen.
+
+### 3. Claude Desktop per Gruppenrichtlinie festlegen
+
+Alle Client-PCs sind in der Domäne `alkitronic.local`, die Verteilung läuft also per **GPO (Registry-Einstellungen)** auf die OU der Client-PCs.
+
+**Pfad:** `HKLM\SOFTWARE\Policies\Claude`
+
+| Wert | Typ | Inhalt | Wirkung |
+|---|---|---|---|
+| `forceLoginOrgUUID` | REG_SZ | `<Org-UUID von alkitronic>` | In der Desktop-App ist nur die Anmeldung an der Firmenorganisation möglich, private Konten werden abgewiesen |
+
+- Einen eigenen Schlüssel für Feedback gibt es in der Desktop-App **nicht**. Das regelt Maßnahme 1.
+- **Wichtig:** `forceLoginOrgUUID` wirkt **nur in der Desktop-App** auf verwalteten Clients. Browser (claude.ai) und Handy bleiben offen. Deshalb ist Maßnahme 2 trotzdem nötig.
+- Die App liest die Einstellung beim Start, also nach dem Ausrollen beenden und neu öffnen.
+- Die Org-UUID steht nicht in der Doku. Sie muss im Admin-Bereich bzw. beim Anthropic-Support ermittelt werden.
+
+Weitere Schlüssel zur Prüfung (optional, siehe Quellen): `secureVmFeaturesEnabled` (Cowork), `allowedWorkspaceFolders`, `isLocalDevMcpEnabled`, `isDesktopExtensionEnabled`. Erst entscheiden, wenn klar ist, wer was nutzt.
+
+### 4. Claude Code (nur falls im Einsatz)
+
+Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ):
+
+```json
+{
+  "env": {
+    "DISABLE_FEEDBACK_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}
+```
+
+- Sperrt `/feedback`, `/bug` und `/share`, die Umfragen mit Sitzungs-Upload sowie Telemetrie und Fehlerberichte
+- Alternative ohne GPO: `C:\Program Files\ClaudeCode\managed-settings.json` (gleicher Inhalt)
+- Cloud-Sitzungen lesen die Richtlinie vom Gerät nicht. Dafür gibt es die „Server-managed settings“ im Admin-Bereich.
+- **Achtung:** Ist der JSON-Wert fehlerhaft, startet Claude Code nicht. Vorher an einem Client testen.
+
+## Rollout
+
+- [ ] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
+- [ ] **Maßnahme 1:** „Rate chats“ abschalten und mit Testkonto prüfen
+- [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
+- [ ] **Maßnahme 2:** Rundmail mit Anleitung zur Migration, Frist ca. 2 Wochen
+- [ ] Org-UUID ermitteln
+- [ ] **Maßnahme 3:** GPO an einem Test-Client ausrollen, Anmeldung mit privatem und Team-Konto testen
+- [ ] GPO auf alle Client-PCs ausrollen (ggf. durch MCS)
+- [ ] **Maßnahme 4:** Klären, ob Claude Code genutzt wird; falls ja, `Settings`-Wert testen und ausrollen
+- [ ] KI-Nutzungsregel in die IT-Richtlinie aufnehmen: Firmendaten nur im Team-Konto, kein Firmenkonto für private Nutzung
+- [ ] alkiINFRA-Note `apps/claude` nach Umsetzung aktualisieren (IST-Stand)
+
+## Offene Fragen
+
+- Wie viele Lizenzen sind aktuell vergeben, und wer nutzt Claude? (alkiINFRA nennt IT und Rechnungswesen)
+- Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben?
+- Wie wird die Org-UUID am einfachsten ermittelt?
+- Lohnt Enterprise später, z. B. für eigene Löschfristen, Domain-Übernahme und SSO?
+- Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
+
+## Quellen
+
+- [Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)
+- [Manage user feedback settings on Team and Enterprise plans](https://support.claude.com/en/articles/10504844-manage-user-feedback-settings-on-team-and-enterprise-plans)
+- [Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)
+- [Deploy managed settings (Claude Code)](https://code.claude.com/docs/en/managed-settings)
+- [Data usage (Claude Code)](https://code.claude.com/docs/en/data-usage)
+- [How long do you store my organization's data?](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)
+- [How do I view and sign your DPA?](https://privacy.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa)
