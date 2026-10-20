@@ -91,7 +91,7 @@ Defender for Business ist **Sicherheit** (Virenschutz, EDR, Schwachstellen), kei
 
 ### Phase 2 – Kernsysteme
 - [ ] DC (AD, DNS, DHCP), Hyper-V-Host, SQL, SAGE, DATEV
-- [ ] APC-USV (Batterie, Stromausfall), Synology-NAS (RAID, Speicherplatz)
+- [ ] APC-USV (Batterie, Stromausfall; siehe [[USV Stromversorgung]]), Synology-NAS (RAID, Speicherplatz)
 - [ ] Backups (Erfolg und Alter des letzten Backups)
 
 ### Phase 3 – Netzwerk und Rest
