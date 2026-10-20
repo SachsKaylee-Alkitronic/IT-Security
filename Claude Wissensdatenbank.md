@@ -12,7 +12,7 @@ tags: [it-security, claude, ki, datenschutz, dsgvo, m365, sharepoint]
 > „Ask alki Technik“ ist die Firmensuche in Claude (Enterprise Search). Sie durchsucht die angebundenen M365-Quellen und antwortet mit Quellenangabe.
 > **Technisch sauber gebaut:** Sie beachtet die Berechtigungen jedes Nutzers, und Anthropic baut keinen Index über die Firmendaten auf.
 > **Aber:** Gefundene Inhalte werden in Claude-Chats in den USA **kopiert** und bleiben dort außerhalb der M365-Löschregeln. Im Team-Plan sind Löschung und Auskunft nach DSGVO nicht zentral möglich.
-> **Empfehlung:** Mit einem kleinen Pilotkreis starten, **nur Dokumente** als Quelle, **nur Lesezugriff**. Vorher die SharePoint-Freigaben prüfen und den Datenschutzbeauftragten (ggf. auch den Betriebsrat) einbinden.
+> **Empfehlung:** Mit einem kleinen Pilotkreis starten, **nur Dokumente** als Quelle, **nur Lesezugriff**. Vorher die SharePoint-Freigaben prüfen und den Datenschutzbeauftragten einbinden.
 
 Siehe auch: [[Claude Team Härtung]]
 
@@ -78,7 +78,6 @@ Auch Dokumente enthalten personenbezogene Daten, vor allem Namen von Mitarbeiten
 ## Voraussetzungen vor dem Start
 
 - [ ] Datenschutzbeauftragten einbinden: Transfer, Rechtsgrundlage, Verzeichnis der Verarbeitungstätigkeiten, Folgenabschätzung
-- [ ] Klären, ob ein Betriebsrat besteht, und ihn ggf. einbinden
 - [ ] **SharePoint- und OneDrive-Freigaben prüfen:** „Jeder“-Freigaben, Freigaben für „Alle Mitarbeitenden“, offene Freigabelinks (Berichte im SharePoint Admin Center). Lohnt sich auch für Copilot.
 - [ ] Personaldaten an **einem** Ort mit eingeschränktem Zugriff ablegen (nur Personalabteilung und Geschäftsführung)
 - [ ] Klären, wer in Entra ID als globaler Administrator zustimmt (MCS oder alkitronic)
