@@ -123,6 +123,9 @@ Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
 - [ ] Alle Kopien des alten Intermediate-Schlüssels vernichten
 - [ ] ACME-Provisioner per Policy auf `*.internal.alkitronic.com` beschränken ([[PKI step-ca Betrieb#Policy in step-ca]])
 - [ ] Zone `internal.alkitronic.com`: Recht „Authentifizierte Benutzer – Alle untergeordneten Objekte erstellen“ entfernen (DNS-Manager → Zone → Eigenschaften → Sicherheit → Erweitert)
+  - Nur auf dieser Zone, **nicht** auf `alkitronic.local`: dort registrieren sich die Rechner per dynamischem Update selbst.
+  - Admins verlieren nichts: Domänen-Admins, Organisations-Admins und DnsAdmins haben eigene Einträge mit Vollzugriff. Vorher prüfen, dass das eigene Admin-Konto in einer dieser Gruppen ist. „Authentifizierte Benutzer“ behält Lesen.
+  - Hintergrund: ACME prüft nur, ob ein Name auf den Anfragenden zeigt. Das ist nur so vertrauenswürdig wie das DNS. Darum: nur Admins legen Namen an, und ACME nur für die Zone ohne Selbstregistrierung.
 
 **Ablauf:**
 1. GPMC: neue GPO **„PKI – Alkitronic Root CA“**, an die Domäne verknüpfen (Clients **und** Server brauchen die Root).
