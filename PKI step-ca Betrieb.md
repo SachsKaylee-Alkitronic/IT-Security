@@ -236,11 +236,19 @@ curl -sk https://pki.internal.alkitronic.com:9000/health
 
 ## Name Constraints für das Intermediate
 
-*Vorschlag aus der [[PKI step-ca#Bewertung|Bewertung]], noch nicht umgesetzt.* Auf dem **Offline-Rechner** mit der Root ausführen.
+*Anleitung 2026-11-03, noch nicht umgesetzt.* Das bisherige Intermediate wurde ohne Beschränkung ausgestellt (auf Windows, PowerShell):
+`step certificate create "Alkitronic Infrastructure CA" intermediate_ca.crt intermediate_ca.key --profile intermediate-ca --ca .\root_ca.crt --ca-key .\root_ca.key`
+Das Profil `intermediate-ca` setzt nur `certSign`/`crlSign` und `maxPathLen 0`, **keine** Name Constraints.
 
-Vorlage `intermediate-nc.tpl`:
+> [!important] Neuer Schlüssel, alter wird vernichtet
+> Das alte Zertifikat bleibt gültig, weil es keine Sperrliste der Root gibt. Mit dem **alten Schlüssel** könnte man also weiterhin unbeschränkt ausstellen. Deshalb: neues Schlüsselpaar erzeugen (nicht `--key` mit dem alten Schlüssel) und **alle** Kopien des alten Schlüssels löschen. Neue Passphrase vergeben.
 
-```json
+### 1. Vorlage erstellen (Offline-Rechner, PowerShell)
+
+Als ASCII speichern. PowerShell 5.1 schreibt sonst UTF-16 bzw. UTF-8 mit BOM, und step kann die Datei nicht lesen.
+
+```powershell
+@'
 {
   "subject": {{ toJson .Subject }},
   "keyUsage": ["certSign", "crlSign"],
@@ -248,20 +256,99 @@ Vorlage `intermediate-nc.tpl`:
   "nameConstraints": {
     "critical": true,
     "permittedDNSDomains": ["internal.alkitronic.com", "alkitronic.local"],
-    "permittedIPRanges": ["<internes Netz, z. B. 192.168.x.0/24>"]
+    "excludedIPRanges": ["0.0.0.0/0", "::/0"]
   }
 }
+'@ | Set-Content -Encoding ascii .\intermediate-nc.tpl
 ```
+
+- `internal.alkitronic.com` erlaubt die Domain selbst und alle Subdomains.
+- `alkitronic.local` nur für Fälle wie RDP auf `terminal01.alkitronic.local`. Ohne Bedarf weglassen.
+- `excludedIPRanges` verbietet Zertifikate auf IP-Adressen. Ohne IP-Eintrag wären IP-Adressen **unbeschränkt**. Werden IP-Zertifikate gebraucht, stattdessen `"permittedIPRanges": ["<internes Netz>/xx"]`.
+
+### 2. Neues Intermediate ausstellen
+
+```powershell
+step certificate create "Alkitronic Infrastructure CA" `
+  .\intermediate_ca_nc.crt .\intermediate_ca_nc.key `
+  --template .\intermediate-nc.tpl `
+  --ca .\root_ca.crt --ca-key .\root_ca.key `
+  --not-after 43800h
+```
+
+- Fragt nach der Passphrase der Root und nach einer **neuen** Passphrase für den neuen Schlüssel (in Bitwarden ablegen).
+- Laufzeit: `43800h` = 5 Jahre. Nicht länger als die Root.
+
+### 3. Prüfen
+
+```powershell
+step certificate inspect .\intermediate_ca_nc.crt     # "X509v3 Name Constraints: critical"
+step certificate verify .\intermediate_ca_nc.crt --roots .\root_ca.crt
+```
+
+### 4. Auf dem Docker-Host einspielen
+
+Vorher ein Backup des Volumes (siehe [[#Backup]]). Dateien z. B. nach `/root/nc-import/` kopieren (`chmod 700`).
 
 ```bash
-step certificate create "Alkitronic Infrastructure CA" \
-  intermediate_ca.crt intermediate_ca.key \
-  --template intermediate-nc.tpl \
-  --ca root_ca.crt --ca-key root_ca.key \
-  --not-after <Laufzeit, z. B. 43800h = 5 Jahre>
+docker compose down
+
+# UID/GID der vorhandenen Dateien ermitteln (meist 1000:1000)
+docker run --rm -v step_ca_data:/home/step alpine:3.22 ls -ln /home/step/secrets
+
+docker run --rm \
+  -v step_ca_data:/home/step \
+  -v /root/nc-import:/import:ro \
+  alpine:3.22 sh -c '
+    cp /import/intermediate_ca_nc.crt /home/step/certs/intermediate_ca.crt &&
+    cp /import/intermediate_ca_nc.key /home/step/secrets/intermediate_ca_key &&
+    chown 1000:1000 /home/step/certs/intermediate_ca.crt /home/step/secrets/intermediate_ca_key &&
+    chmod 600 /home/step/secrets/intermediate_ca_key'
+
+# Neue Passphrase in die Passwortdatei (ohne Anzeige, ohne Zeilenumbruch)
+docker run --rm -it -v step_ca_data:/home/step alpine:3.22 sh -c '
+  read -rs -p "Neue Passphrase: " P; echo;
+  printf "%s" "$P" > /home/step/secrets/password &&
+  chown 1000:1000 /home/step/secrets/password &&
+  chmod 600 /home/step/secrets/password'
+
+docker compose up -d
+docker compose logs --tail=50 step-ca
 ```
 
-Danach: neues Zertifikat und neuen Schlüssel ins Volume, Passwortdatei anpassen, Neustart, Health/ACME prüfen, Testzertifikat für einen erlaubten **und** einen nicht erlaubten Namen ausstellen (muss scheitern bzw. vom Client abgelehnt werden).
+Die Dateinamen bleiben gleich, `ca.json` muss nicht geändert werden.
+
+### 5. Testen
+
+```bash
+curl --cacert root_ca.crt https://pki.internal.alkitronic.com:9000/health
+
+# Erlaubter Name: muss klappen
+docker exec -it step-ca step ca certificate test.internal.alkitronic.com \
+  /tmp/ok.crt /tmp/ok.key --provisioner it@alkitronic.com
+
+# Nicht erlaubter Name: Ausstellung wird abgelehnt ODER die Prüfung scheitert
+docker exec -it step-ca step ca certificate www.example.com \
+  /tmp/bad.crt /tmp/bad.key --provisioner it@alkitronic.com
+docker exec step-ca sh -c 'cat /tmp/bad.crt' > bad.crt
+openssl verify -CAfile root_ca.crt -untrusted intermediate_ca.crt bad.crt
+# erwartet: "permitted subtree violation" o. ä.
+```
+
+Zum Schluss in einer Windows-Shell auf einem Test-PC mit importierter Root: `certutil -verify -urlfetch ok.crt` (OK) und `bad.crt` (Fehler).
+
+### 6. Alten Schlüssel vernichten
+
+Alle Kopien von `intermediate_ca.key` (alt) löschen:
+- Offline-Rechner (Ordner, in dem das alte Intermediate erstellt wurde)
+- Docker-Host: `/opt/pki/ca/`, `/opt/pki/bootstrap/secrets/`
+- alte Backups des Volumes
+- `/root/nc-import/` nach dem Einspielen
+
+Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist sicheres Löschen nicht garantiert. Entscheidend ist, dass die Datenträger verschlüsselt sind (BitLocker/LUKS).
+
+> [!note] Strengere Variante
+> Die Root ist noch nicht per GPO verteilt. Bestehen Zweifel, ob alle Kopien des alten Schlüssels erwischt wurden, kann man jetzt noch eine **neue Root** erzeugen. Dann ist die alte Kette komplett wertlos.
 
 ## Policy in step-ca
 
