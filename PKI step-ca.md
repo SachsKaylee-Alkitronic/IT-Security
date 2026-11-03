@@ -76,7 +76,10 @@ Intermediate CA, betrieben durch step-ca
 | GPO-Verteilung der Root CA | offen |
 | Produktives Backup | noch einzurichten |
 | Restore-Test | offen |
-| Intermediate mit Name Constraints | **eingespielt und geprüft 2026-11-03** (alter Schlüssel noch zu vernichten) |
+| Intermediate mit Name Constraints | **eingespielt und geprüft 2026-11-03**, alter Schlüssel vernichtet |
+| CA-Policy + ACME-Vorlage | **aktiv und geprüft 2026-11-03** (Log bestätigt Ablehnung von `.local` per ACME) |
+| Bootstrap-Verzeichnis, `/opt/pki/ca` | **entfernt 2026-11-03**, `root_ca.crt` liegt unter `/opt/pki/` auf `docker01` |
+| Root-Key | war nie auf `docker01` (Aussage Kaylee 2026-11-03) |
 | Root manuell auf Test-PC | importiert 2026-11-03, Kette Root → Intermediate → Leaf OK |
 
 ## Geplant: Caddy als Reverse Proxy
@@ -120,7 +123,7 @@ Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
 ## Rollout Root-Zertifikat per GPO
 
 **Vorher erledigen:**
-- [ ] Alle Kopien des alten Intermediate-Schlüssels vernichten
+- [x] Alle Kopien des alten Intermediate-Schlüssels vernichten (erledigt 2026-11-03)
 - [x] ACME-Provisioner auf `*.internal.alkitronic.com` beschränken (erledigt 2026-11-03: CA-Policy + ACME-Vorlage) ([[PKI step-ca Betrieb#Policy in step-ca]])
   - 2026-11-03: Policy für ACME und JWK in `ca.json` eingetragen. JWK-Tests wie erwartet, zweite Ebene (`a.b.internal…`) ist erlaubt. **Aber:** ACME hat trotz Policy ein Zertifikat für `test.alkitronic.local` ausgestellt. Ursache: Das selbst betriebene step-ca kennt nur eine Policy für die ganze CA, `policy` am Provisioner wird ignoriert. Neuer Ansatz (CA-Policy + ACME-Vorlage) siehe Betriebshandbuch, getestet und wirksam. Interne Dienste deshalb immer genau eine Ebene unter `internal.alkitronic.com` benennen.
 - [x] Zone `internal.alkitronic.com` (erledigt 2026-11-03): Recht „Authentifizierte Benutzer – Alle untergeordneten Objekte erstellen“ entfernen (DNS-Manager → Zone → Eigenschaften → Sicherheit → Erweitert)
@@ -161,12 +164,12 @@ Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
 - [ ] Erstes Zertifikat für einen internen Docker-Dienst ausstellen
 - [ ] Laufzeiten für Serverzertifikate festlegen
 - [ ] Renewal-Verhalten testen
-- [ ] Zertifikatsrichtlinien für `internal.alkitronic.com` definieren
+- [x] Zertifikatsrichtlinien für `internal.alkitronic.com` definieren (CA-Policy + ACME-Vorlage, 2026-11-03)
 - [ ] RDP-Zertifikatsprozess definieren
 - [ ] Monitoring für Containerstatus und Zertifikatsablauf einrichten (siehe [[Monitoring]])
 - [ ] Verantwortlichkeiten für Root- und Intermediate-Schlüssel dokumentieren
 - [ ] Upgrade- und Rollback-Prozess für step-ca dokumentieren
-- [ ] Bootstrap-Verzeichnis und doppelte Kopien des Intermediate-Keys nach erfolgreichem Backup entfernen
+- [x] Bootstrap-Verzeichnis und doppelte Kopien des Intermediate-Keys entfernen (erledigt 2026-11-03)
 - [ ] IST-Stand in alkiINFRA nachtragen (Docker-Host, Container, DNS-Zone), sobald die Wartung beendet ist
 
 ---
@@ -237,9 +240,9 @@ In [[Monitoring#TLS für das Webinterface]] war Let's Encrypt (DNS-01) unter `in
 
 ### Zu klären
 
-- Welcher Host ist der Docker-Host? Was läuft dort noch, wer hat root- bzw. Docker-Rechte?
+- Docker-Host ist `docker01`. Was läuft dort noch, Was läuft dort noch, wer hat root- bzw. Docker-Rechte?
 - Wer hat die PKI aufgebaut, wer betreibt sie (intern oder MCS)?
 - Laufzeit und Schlüsseltyp von Root und Intermediate?
 - Wo liegt der Root-Key offline (Medium, Anzahl Kopien), wo die Passphrase, wer hat Zugriff?
-- Wurde die Root auf dem Docker-Host erzeugt oder auf einem getrennten Rechner?
+- ~~Wurde die Root auf dem Docker-Host erzeugt?~~ Nein, der Root-Key war nie auf `docker01`. Root und Intermediate wurden mit `step` auf einem Windows-Rechner erstellt.
 - Wo liegt das Passwort des JWK-Provisioners?
