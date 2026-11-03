@@ -213,6 +213,12 @@ Das Archiv enthält hochsensibles Schlüsselmaterial. Es muss verschlüsselt, zu
 
 *Ergänzt 2026-11-03 im Rahmen der [[PKI step-ca#Bewertung|Bewertung]]. Noch nicht ausgeführt.*
 
+Kette prüfen, die der Server ausliefert (erwartet: zwei Zertifikate, Leaf „Step Online CA“ und „Alkitronic Infrastructure CA“; die Root wird bewusst nicht mitgesendet):
+
+```bash
+openssl s_client -connect pki.internal.alkitronic.com:9000 -showcerts </dev/null 2>/dev/null | grep -E '^ *[0-9] s:|i:'
+```
+
 ```bash
 # Laufzeit, Schlüsseltyp, Beschränkungen von Root und Intermediate
 openssl x509 -in root_ca.crt -noout -subject -dates \
@@ -236,7 +242,7 @@ curl -sk https://pki.internal.alkitronic.com:9000/health
 
 ## Name Constraints für das Intermediate
 
-*Anleitung 2026-11-03, noch nicht umgesetzt.* Das bisherige Intermediate wurde ohne Beschränkung ausgestellt (auf Windows, PowerShell):
+*Anleitung 2026-11-03. **Umgesetzt 2026-11-03**, step-ca läuft mit dem neuen Intermediate.* Das bisherige Intermediate wurde ohne Beschränkung ausgestellt (auf Windows, PowerShell):
 `step certificate create "Alkitronic Infrastructure CA" intermediate_ca.crt intermediate_ca.key --profile intermediate-ca --ca .\root_ca.crt --ca-key .\root_ca.key`
 Das Profil `intermediate-ca` setzt nur `certSign`/`crlSign` und `maxPathLen 0`, **keine** Name Constraints.
 

@@ -76,6 +76,7 @@ Intermediate CA, betrieben durch step-ca
 | GPO-Verteilung der Root CA | offen |
 | Produktives Backup | noch einzurichten |
 | Restore-Test | offen |
+| Intermediate mit Name Constraints | **eingespielt 2026-11-03** (alter Schlüssel noch zu vernichten) |
 
 ## Geplant: Caddy als Reverse Proxy
 
