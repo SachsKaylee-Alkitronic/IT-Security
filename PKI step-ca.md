@@ -73,7 +73,7 @@ Intermediate CA, betrieben durch step-ca
 | Health-Endpunkt | erfolgreich getestet |
 | ACME-Endpunkt | erfolgreich getestet |
 | Caddy-Integration | offen |
-| GPO-Verteilung der Root CA | offen |
+| GPO-Verteilung der Root CA | **ausgerollt 2026-11-03** (GPO „PKI – Alkitronic Root CA“, an die Domäne verknüpft, auf Test-PC geprüft) |
 | Produktives Backup | noch einzurichten |
 | Restore-Test | offen |
 | Intermediate mit Name Constraints | **eingespielt und geprüft 2026-11-03**, alter Schlüssel vernichtet |
@@ -131,12 +131,20 @@ Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
   - Admins verlieren nichts: Domänen-Admins, Organisations-Admins und DnsAdmins haben eigene Einträge mit Vollzugriff. Vorher prüfen, dass das eigene Admin-Konto in einer dieser Gruppen ist. „Authentifizierte Benutzer“ behält Lesen. Das ebenfalls vorhandene Recht „dnsZoneScopeContainer-Objekte erstellen“ auch entfernen (geringes Risiko, aber unnötig). Sind die Einträge vom übergeordneten Container geerbt: auf der Zone die Vererbung deaktivieren (in explizite Rechte umwandeln), **nicht** den Container ändern.
   - Hintergrund: ACME prüft nur, ob ein Name auf den Anfragenden zeigt. Das ist nur so vertrauenswürdig wie das DNS. Darum: nur Admins legen Namen an, und ACME nur für die Zone ohne Selbstregistrierung.
 
+**Status:** ausgerollt 2026-11-03.
+
 **Ablauf:**
 1. GPMC: neue GPO **„PKI – Alkitronic Root CA“**, an die Domäne verknüpfen (Clients **und** Server brauchen die Root).
 2. Bearbeiten: *Computerkonfiguration → Richtlinien → Windows-Einstellungen → Sicherheitseinstellungen → Richtlinien für öffentliche Schlüssel → Vertrauenswürdige Stammzertifizierungsstellen* → Rechtsklick → Importieren → `root_ca.crt`.
 3. Sicherheitsfilterung zuerst nur auf den Test-PC: „Authentifizierte Benutzer“ entfernen, Computerkonto des Test-PCs hinzufügen. Unter Delegierung muss „Domänencomputer“ weiterhin **Lesen** haben, sonst wird die GPO nicht angewendet.
 4. Auf dem Test-PC die manuell importierte Root entfernen, `gpupdate /force`, in `certlm.msc` prüfen, ob die Root wieder erscheint, Browser-Test wiederholen.
 5. Sicherheitsfilterung auf „Authentifizierte Benutzer“ zurücksetzen.
+
+**Prüfen ohne Adminrechte** (`gpresult /scope computer` braucht Admin):
+```powershell
+Get-ChildItem Cert:\LocalMachine\Root | Where-Object Subject -like "*Alkitronic*"
+Get-ChildItem HKLM:\SOFTWARE\Policies\Microsoft\SystemCertificates\Root\Certificates   # nur per GPO verteilte Roots
+```
 
 **Hinweise:**
 - **Nicht** per `certutil -dspublish` ins AD bzw. in den NTAuth-Speicher veröffentlichen. Die GPO berührt NTAuth nicht.
@@ -157,7 +165,7 @@ Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
 
 ## Offene Aufgaben (aus dem Handoff)
 
-- [ ] Root-Zertifikat per Gruppenrichtlinie verteilen
+- [x] Root-Zertifikat per Gruppenrichtlinie verteilen (2026-11-03)
 - [ ] Verschlüsseltes Backup des Named Volumes einrichten
 - [ ] Restore-Verfahren testen und dokumentieren
 - [ ] Caddy installieren und mit dem internen ACME-Endpunkt verbinden
