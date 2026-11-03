@@ -367,6 +367,9 @@ Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist siche
 
 ## Policy in step-ca
 
+> [!danger] Funktioniert so nicht (Test 2026-11-03)
+> Der unten eingetragene Schlüssel `policy` direkt am Provisioner wird von step-ca 0.30.2 offenbar ignoriert. ACME hat trotz frischem Start ein Zertifikat für `test.alkitronic.local` ausgestellt. Korrekte Einrichtung wird geklärt (Versuch: `step ca provisioner update … --x509-allow-dns`).
+
 *Vorschlag, noch nicht umgesetzt.* Zusätzlich zu den Name Constraints, je Provisioner in `ca.json`:
 
 ```json
