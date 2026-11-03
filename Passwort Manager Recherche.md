@@ -1,9 +1,9 @@
 ---
 title: Passwort Manager Recherche
 datum: 2026-10-16
-aktualisiert: 2026-10-16
+aktualisiert: 2026-11-03
 autor: Kaylee Sachs (IT)
-status: Entwurf / Briefing für Präsentation
+status: Angenommen (2026-11-03)
 tags: [it-security, passwortmanager, entra, m365]
 ---
 
@@ -13,6 +13,9 @@ tags: [it-security, passwortmanager, entra, m365]
 > **Empfehlung: Bitwarden Enterprise (EU-Cloud) mit Microsoft-SSO.**
 > Erfüllt alle Anforderungen, praktisch kein Wartungsaufwand, ca. **3.240 $/Jahr** für 45 Nutzer.
 > Umsetzbar **ohne** vorherige Intune-Einführung, AD/Entra-Sync oder Lizenzumstellung. Diese Themen folgen danach.
+
+> [!success] Projektstatus: Angenommen (2026-11-03)
+> Der Vorschlag wurde angenommen. Abweichung vom Briefing: Die Pilotgruppe wird auf **6 Personen** erweitert, weil die **Geschäftsführung** selbst teilnehmen möchte (siehe 8.).
 
 ---
 
@@ -134,12 +137,15 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 
 ## 8. Nächste Schritte
 
-1. [ ] Entscheidung Bitwarden Enterprise vs. Teams (Budget)
+1. [x] Projektentscheidung: angenommen am 2026-11-03 (Empfehlung: Bitwarden Enterprise)
 2. [ ] MFA-Status in Entra prüfen und ggf. Sicherheitsstandards aktivieren
 3. [ ] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
 4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
 5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
-6. [ ] Pilotgruppe (IT plus 3–5 Personen), danach Rollout pro Abteilung mit kurzer Schulung
+6. [ ] Pilotgruppe mit **6 Personen**, darunter IT und Geschäftsführung; danach Rollout pro Abteilung mit kurzer Schulung
+   - Teilnehmende benennen und Pilotzeitraum festlegen
+   - Für die Konten der Geschäftsführung vor dem Start prüfen, dass MFA aktiv ist (besonders schützenswerte Zugänge)
+   - Feedback der Pilotgruppe vor dem Rollout auswerten
 7. [ ] Geteilte Admin-Zugänge in den Tresor übernehmen und dabei die Passwörter ändern
 8. [ ] Danach: [[M365 Lizenzbereinigung]] und Intune-Einführung
 
