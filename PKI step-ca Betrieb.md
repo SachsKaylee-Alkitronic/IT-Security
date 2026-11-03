@@ -389,9 +389,15 @@ docker run --rm -v step_ca_data:/home/step -v "$PWD":/work alpine:3.22 \
   cp /home/step/config/ca.json /work/ca.json
 cp ca.json ca.json.bak
 
-jq '(.authority.provisioners[] | select(.type=="ACME")).policy =
-    {"x509":{"allow":{"dns":["*.internal.alkitronic.com"]},"allowWildcardNames":false}}' \
-  ca.json > ca.new.json && jq -e . ca.new.json >/dev/null && echo "JSON OK"
+jq '
+  (.authority.provisioners[] | select(.type=="ACME")).policy =
+    {"x509":{"allow":{"dns":["*.internal.alkitronic.com"]},"allowWildcardNames":false}}
+| (.authority.provisioners[] | select(.type=="JWK" and .name=="it@alkitronic.com")).policy =
+    {"x509":{"allow":{"dns":["*.internal.alkitronic.com","*.alkitronic.local"]},"allowWildcardNames":false}}
+' ca.json > ca.new.json && jq -e . ca.new.json >/dev/null && echo "JSON OK"
+
+# Kontrolle: nur die Policies sollen neu sein
+jq '.authority.provisioners[] | {type, name, policy}' ca.new.json
 
 docker compose down
 docker run --rm -v step_ca_data:/home/step -v "$PWD":/work:ro alpine:3.22 sh -c \
@@ -401,6 +407,21 @@ docker compose up -d && docker compose logs --tail=30 step-ca
 shred -u ca.json ca.json.bak ca.new.json   # enthält den verschlüsselten JWK-Schlüssel
 ```
 
-Test: ACME-Zertifikat für `test.internal.alkitronic.com` muss klappen, für `test.alkitronic.local` muss step-ca ablehnen. Auch eine zweite Ebene testen (`a.b.internal.alkitronic.com`), falls solche Namen geplant sind.
+Tests (die Policy greift schon bei der Bestellung, vor der Namensprüfung):
 
-Für den JWK-Provisioner ggf. zusätzlich `*.alkitronic.local` (RDP). Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
+```bash
+# ACME: .local muss abgelehnt werden
+docker exec -it step-ca step ca certificate test.alkitronic.local /tmp/a.crt /tmp/a.key --provisioner acme
+# JWK: erlaubt
+docker exec -it step-ca step ca certificate test.internal.alkitronic.com /tmp/b.crt /tmp/b.key --provisioner it@alkitronic.com
+docker exec -it step-ca step ca certificate test.alkitronic.local /tmp/c.crt /tmp/c.key --provisioner it@alkitronic.com
+# JWK: abgelehnt
+docker exec -it step-ca step ca certificate www.example.com /tmp/d.crt /tmp/d.key --provisioner it@alkitronic.com
+# Zweite Ebene, falls solche Namen geplant sind
+docker exec -it step-ca step ca certificate a.b.internal.alkitronic.com /tmp/e.crt /tmp/e.key --provisioner it@alkitronic.com
+docker exec step-ca sh -c 'rm -f /tmp/?.crt /tmp/?.key'
+```
+
+Ein erfolgreicher ACME-Test für einen erlaubten Namen folgt mit Caddy.
+
+ACME nur `internal.alkitronic.com` (dort legen nur Admins Namen an), JWK zusätzlich `*.alkitronic.local` (manuell durch Admins, z. B. RDP). Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
