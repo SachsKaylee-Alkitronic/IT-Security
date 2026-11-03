@@ -76,7 +76,8 @@ Intermediate CA, betrieben durch step-ca
 | GPO-Verteilung der Root CA | offen |
 | Produktives Backup | noch einzurichten |
 | Restore-Test | offen |
-| Intermediate mit Name Constraints | **eingespielt 2026-11-03** (alter Schlüssel noch zu vernichten) |
+| Intermediate mit Name Constraints | **eingespielt und geprüft 2026-11-03** (alter Schlüssel noch zu vernichten) |
+| Root manuell auf Test-PC | importiert 2026-11-03, Kette Root → Intermediate → Leaf OK |
 
 ## Geplant: Caddy als Reverse Proxy
 
@@ -115,6 +116,25 @@ Ein RDP-Serverzertifikat braucht:
 - eine gültige Kette zur Alkitronic Root CA
 
 Automatische Ausstellung und Bindung sind noch nicht umgesetzt.
+
+## Rollout Root-Zertifikat per GPO
+
+**Vorher erledigen:**
+- [ ] Alle Kopien des alten Intermediate-Schlüssels vernichten
+- [ ] ACME-Provisioner per Policy auf `*.internal.alkitronic.com` beschränken ([[PKI step-ca Betrieb#Policy in step-ca]])
+- [ ] Zone `internal.alkitronic.com`: Recht „Authentifizierte Benutzer – Alle untergeordneten Objekte erstellen“ entfernen (DNS-Manager → Zone → Eigenschaften → Sicherheit → Erweitert)
+
+**Ablauf:**
+1. GPMC: neue GPO **„PKI – Alkitronic Root CA“**, an die Domäne verknüpfen (Clients **und** Server brauchen die Root).
+2. Bearbeiten: *Computerkonfiguration → Richtlinien → Windows-Einstellungen → Sicherheitseinstellungen → Richtlinien für öffentliche Schlüssel → Vertrauenswürdige Stammzertifizierungsstellen* → Rechtsklick → Importieren → `root_ca.crt`.
+3. Sicherheitsfilterung zuerst nur auf den Test-PC: „Authentifizierte Benutzer“ entfernen, Computerkonto des Test-PCs hinzufügen. Unter Delegierung muss „Domänencomputer“ weiterhin **Lesen** haben, sonst wird die GPO nicht angewendet.
+4. Auf dem Test-PC die manuell importierte Root entfernen, `gpupdate /force`, in `certlm.msc` prüfen, ob die Root wieder erscheint, Browser-Test wiederholen.
+5. Sicherheitsfilterung auf „Authentifizierte Benutzer“ zurücksetzen.
+
+**Hinweise:**
+- **Nicht** per `certutil -dspublish` ins AD bzw. in den NTAuth-Speicher veröffentlichen. Die GPO berührt NTAuth nicht.
+- Firefox: übernimmt die Windows-Roots, falls nötig per Firefox-Richtlinie `Certificates → ImportEnterpriseRoots`.
+- Nicht abgedeckt: Geräte außerhalb der Domäne (MCS, Handys, künftig Intune-Geräte), Container, Java-Truststores.
 
 ## Sicherheitsregeln
 

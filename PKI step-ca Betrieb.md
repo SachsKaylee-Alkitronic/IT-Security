@@ -382,4 +382,25 @@ Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist siche
 }
 ```
 
+Umsetzung ohne Handbearbeitung (auf dem Docker-Host):
+
+```bash
+docker run --rm -v step_ca_data:/home/step -v "$PWD":/work alpine:3.22 \
+  cp /home/step/config/ca.json /work/ca.json
+cp ca.json ca.json.bak
+
+jq '(.authority.provisioners[] | select(.type=="ACME")).policy =
+    {"x509":{"allow":{"dns":["*.internal.alkitronic.com"]},"allowWildcardNames":false}}' \
+  ca.json > ca.new.json && jq -e . ca.new.json >/dev/null && echo "JSON OK"
+
+docker compose down
+docker run --rm -v step_ca_data:/home/step -v "$PWD":/work:ro alpine:3.22 sh -c \
+  'cp /work/ca.new.json /home/step/config/ca.json && chown 1000:1000 /home/step/config/ca.json'
+docker compose up -d && docker compose logs --tail=30 step-ca
+
+shred -u ca.json ca.json.bak ca.new.json   # enthält den verschlüsselten JWK-Schlüssel
+```
+
+Test: ACME-Zertifikat für `test.internal.alkitronic.com` muss klappen, für `test.alkitronic.local` muss step-ca ablehnen. Auch eine zweite Ebene testen (`a.b.internal.alkitronic.com`), falls solche Namen geplant sind.
+
 Für den JWK-Provisioner ggf. zusätzlich `*.alkitronic.local` (RDP). Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
