@@ -240,7 +240,7 @@ In [[Monitoring#TLS für das Webinterface]] war Let's Encrypt (DNS-01) unter `in
 
 ### Zu klären
 
-- Docker-Host ist `docker01`. Was läuft dort noch, Was läuft dort noch, wer hat root- bzw. Docker-Rechte?
+- Docker-Host ist `docker01`. Was läuft dort noch, wer hat root- bzw. Docker-Rechte?
 - Wer hat die PKI aufgebaut, wer betreibt sie (intern oder MCS)?
 - Laufzeit und Schlüsseltyp von Root und Intermediate?
 - Wo liegt der Root-Key offline (Medium, Anzahl Kopien), wo die Passphrase, wer hat Zugriff?
