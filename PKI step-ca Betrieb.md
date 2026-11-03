@@ -288,7 +288,16 @@ step certificate verify .\intermediate_ca_nc.crt --roots .\root_ca.crt
 
 ### 4. Auf dem Docker-Host einspielen
 
-Vorher ein Backup des Volumes (siehe [[#Backup]]). Dateien z. B. nach `/root/nc-import/` kopieren (`chmod 700`).
+Vorher ein Backup des Volumes (siehe [[#Backup]]).
+
+Übertragung vom Windows-Rechner (OpenSSH ist ab Windows 10 enthalten):
+
+```powershell
+ssh <user>@<docker-host> "mkdir -m 700 ~/nc-import"
+scp .\intermediate_ca_nc.crt .\intermediate_ca_nc.key <user>@<docker-host>:~/nc-import/
+```
+
+Auf dem Docker-Host im Verzeichnis der `docker-compose.yml` (unten steht `/root/nc-import` für das Importverzeichnis, ggf. anpassen):
 
 ```bash
 docker compose down
@@ -343,7 +352,7 @@ Alle Kopien von `intermediate_ca.key` (alt) löschen:
 - Offline-Rechner (Ordner, in dem das alte Intermediate erstellt wurde)
 - Docker-Host: `/opt/pki/ca/`, `/opt/pki/bootstrap/secrets/`
 - alte Backups des Volumes
-- `/root/nc-import/` nach dem Einspielen
+- Importverzeichnis `~/nc-import/` nach dem Einspielen (`shred -u`)
 
 Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist sicheres Löschen nicht garantiert. Entscheidend ist, dass die Datenträger verschlüsselt sind (BitLocker/LUKS).
 
