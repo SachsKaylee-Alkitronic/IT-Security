@@ -367,7 +367,7 @@ Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist siche
 
 ## Policy in step-ca
 
-*Stand 2026-11-03: neu aufgesetzt, Test ausstehend.*
+*Stand 2026-11-03: **umgesetzt und getestet.***
 
 **Erkenntnis aus dem Test:** Das selbst betriebene step-ca kennt Policies **nur auf Ebene der gesamten CA** (`authority.policy`). Policies je Provisioner gibt es nur im gehosteten Smallstep Certificate Manager. Ein Schlüssel `policy` am Provisioner wird ohne Fehlermeldung ignoriert. Die CLI-Befehle (`step ca policy …`, `--x509-allow-dns`) brauchen Remote-Management. Ein Wildcard in der Policy deckt **genau eine** Ebene ab: `*.internal.alkitronic.com` erlaubt `a.internal…`, aber nicht `a.b.internal…` und nicht `internal.alkitronic.com` selbst. Geprüft wird direkt vor dem Signieren, bei ACME also beim Abschluss der Bestellung.
 
@@ -430,5 +430,11 @@ Tests (Hosts-Trick für ACME: Namen im Container auf 127.0.0.1, Test als root; z
 | `test.alkitronic.local` | it@alkitronic.com | ausgestellt |
 | `www.example.com` | it@alkitronic.com | abgelehnt (Policy) |
 | `a.b.internal.alkitronic.com` | it@alkitronic.com | abgelehnt (nur eine Ebene) |
+
+**Testergebnis 2026-11-03:** alle Erwartungen erfüllt.
+- ACME `test.alkitronic.local`: abgelehnt. Der Client meldet nur „The server experienced an internal error“, so erscheint ein `fail` aus der Vorlage bei ACME. Der eigentliche Grund steht im step-ca-Log.
+- JWK `a.b.internal…`: „dns name … not allowed“, die CA-Policy wirkt.
+- JWK `www.example.com`: wird schon von den Name Constraints abgelehnt („not permitted by any constraint“).
+- `step certificate inspect` auf im Container als root erzeugte Dateien ebenfalls mit `-u 0` ausführen.
 
 Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
