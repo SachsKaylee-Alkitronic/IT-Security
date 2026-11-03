@@ -208,3 +208,76 @@ Das Archiv enthält hochsensibles Schlüsselmaterial. Es muss verschlüsselt, zu
 6. Container starten
 7. Health-Endpunkt und ACME-Verzeichnis prüfen
 8. Testzertifikat ausstellen und validieren
+
+## Bestandsaufnahme
+
+*Ergänzt 2026-11-03 im Rahmen der [[PKI step-ca#Bewertung|Bewertung]]. Noch nicht ausgeführt.*
+
+```bash
+# Laufzeit, Schlüsseltyp, Beschränkungen von Root und Intermediate
+openssl x509 -in root_ca.crt -noout -subject -dates \
+  -ext basicConstraints,keyUsage,nameConstraints
+openssl x509 -in intermediate_ca.crt -noout -subject -issuer -dates \
+  -ext basicConstraints,keyUsage,nameConstraints
+openssl x509 -in intermediate_ca.crt -noout -text | grep "Public Key Algorithm"
+
+# Liegen noch Schlüsselkopien auf dem Host?
+sudo find / -xdev \( -name '*root_ca*key*' -o -name '*intermediate_ca*key*' \
+  -o -path '*/secrets/password' \) 2>/dev/null
+
+# Wer hat Docker-Rechte? Hat ein Container den Docker-Socket?
+getent group docker
+docker ps -q | xargs docker inspect \
+  --format '{{.Name}} {{range .Mounts}}{{.Source}} {{end}}' | grep docker.sock
+
+# Ist Port 9000 von außerhalb des Server-Netzes erreichbar? (von einem Client aus)
+curl -sk https://pki.internal.alkitronic.com:9000/health
+```
+
+## Name Constraints für das Intermediate
+
+*Vorschlag aus der [[PKI step-ca#Bewertung|Bewertung]], noch nicht umgesetzt.* Auf dem **Offline-Rechner** mit der Root ausführen.
+
+Vorlage `intermediate-nc.tpl`:
+
+```json
+{
+  "subject": {{ toJson .Subject }},
+  "keyUsage": ["certSign", "crlSign"],
+  "basicConstraints": { "isCA": true, "maxPathLen": 0 },
+  "nameConstraints": {
+    "critical": true,
+    "permittedDNSDomains": ["internal.alkitronic.com", "alkitronic.local"],
+    "permittedIPRanges": ["<internes Netz, z. B. 192.168.x.0/24>"]
+  }
+}
+```
+
+```bash
+step certificate create "Alkitronic Infrastructure CA" \
+  intermediate_ca.crt intermediate_ca.key \
+  --template intermediate-nc.tpl \
+  --ca root_ca.crt --ca-key root_ca.key \
+  --not-after <Laufzeit, z. B. 43800h = 5 Jahre>
+```
+
+Danach: neues Zertifikat und neuen Schlüssel ins Volume, Passwortdatei anpassen, Neustart, Health/ACME prüfen, Testzertifikat für einen erlaubten **und** einen nicht erlaubten Namen ausstellen (muss scheitern bzw. vom Client abgelehnt werden).
+
+## Policy in step-ca
+
+*Vorschlag, noch nicht umgesetzt.* Zusätzlich zu den Name Constraints, je Provisioner in `ca.json`:
+
+```json
+{
+  "type": "ACME",
+  "name": "acme",
+  "policy": {
+    "x509": {
+      "allow": { "dns": ["*.internal.alkitronic.com"] },
+      "allowWildcardNames": false
+    }
+  }
+}
+```
+
+Für den JWK-Provisioner ggf. zusätzlich `*.alkitronic.local` (RDP). Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.

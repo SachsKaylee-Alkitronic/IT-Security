@@ -66,6 +66,9 @@ Defender for Business ist **Sicherheit** (Virenschutz, EDR, Schwachstellen), kei
 
 ## TLS für das Webinterface
 
+> [!note] Neu bewerten (2026-11-03)
+> Inzwischen gibt es eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.com`. Die Gründe gegen AD CS unten gelten für step-ca nicht. Abwägung und Vorschlag: [[PKI step-ca#Verhältnis zur Monitoring-Entscheidung]]. Subdomain vereinheitlichen (`internal.` statt `int.`).
+
 **Entscheidung:** Ein öffentliches Zertifikat von **Let's Encrypt über die DNS-Prüfung (DNS-01)**, **keine** eigene AD-CA.
 - Name unter der öffentlichen Domain, z. B. `zabbix.int.alkitronic.com`. Er wird nur intern aufgelöst (DNS-Eintrag auf dem DC).
 - Der Server muss nicht aus dem Internet erreichbar sein. Das Zertifikat ist auf allen Geräten gültig, auch auf Intune-Geräten ohne Domäne, auf Handys und bei MCS.
@@ -93,6 +96,7 @@ Defender for Business ist **Sicherheit** (Virenschutz, EDR, Schwachstellen), kei
 - [ ] DC (AD, DNS, DHCP), Hyper-V-Host, SQL, SAGE, DATEV
 - [ ] APC-USV (Batterie, Stromausfall; siehe [[USV Stromversorgung]]), Synology-NAS (RAID, Speicherplatz)
 - [ ] Backups (Erfolg und Alter des letzten Backups)
+- [ ] PKI: step-ca-Container (Health-Endpunkt), Ablauf von Intermediate und Root, Zertifikate der internen Dienste (siehe [[PKI step-ca]])
 
 ### Phase 3 – Netzwerk und Rest
 - [ ] Switches, LANCOM-Firewall, WLAN-APs
