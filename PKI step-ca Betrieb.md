@@ -367,25 +367,35 @@ Linux: `shred -u <datei>`. Windows: `sdelete` (Sysinternals). Auf SSDs ist siche
 
 ## Policy in step-ca
 
-> [!danger] Funktioniert so nicht (Test 2026-11-03)
-> Der unten eingetragene Schlüssel `policy` direkt am Provisioner wird von step-ca 0.30.2 offenbar ignoriert. ACME hat trotz frischem Start ein Zertifikat für `test.alkitronic.local` ausgestellt. Korrekte Einrichtung wird geklärt (Versuch: `step ca provisioner update … --x509-allow-dns`).
+*Stand 2026-11-03: neu aufgesetzt, Test ausstehend.*
 
-*Vorschlag, noch nicht umgesetzt.* Zusätzlich zu den Name Constraints, je Provisioner in `ca.json`:
+**Erkenntnis aus dem Test:** Das selbst betriebene step-ca kennt Policies **nur auf Ebene der gesamten CA** (`authority.policy`). Policies je Provisioner gibt es nur im gehosteten Smallstep Certificate Manager. Ein Schlüssel `policy` am Provisioner wird ohne Fehlermeldung ignoriert. Die CLI-Befehle (`step ca policy …`, `--x509-allow-dns`) brauchen Remote-Management. Ein Wildcard in der Policy deckt **genau eine** Ebene ab: `*.internal.alkitronic.com` erlaubt `a.internal…`, aber nicht `a.b.internal…` und nicht `internal.alkitronic.com` selbst. Geprüft wird direkt vor dem Signieren, bei ACME also beim Abschluss der Bestellung.
 
-```json
+**Umsetzung in zwei Schichten:**
+1. **Policy für die ganze CA:** nur `*.internal.alkitronic.com` und `*.alkitronic.local`, keine Wildcard-Zertifikate.
+2. **Vorlage am ACME-Provisioner:** lehnt alles außer `*.internal.alkitronic.com` ab und stellt nur Serverzertifikate aus (`serverAuth`).
+
+Vorlage `acme.tpl`:
+
+```
+{{- range .SANs }}
+  {{- if not (and (eq .Type "dns") (hasSuffix ".internal.alkitronic.com" .Value)) }}
+    {{- fail (printf "Name %s ist fuer ACME nicht erlaubt" .Value) }}
+  {{- end }}
+{{- end }}
 {
-  "type": "ACME",
-  "name": "acme",
-  "policy": {
-    "x509": {
-      "allow": { "dns": ["*.internal.alkitronic.com"] },
-      "allowWildcardNames": false
-    }
-  }
+  "subject": {{ toJson .Subject }},
+  "sans": {{ toJson .SANs }},
+{{- if typeIs "*rsa.PublicKey" .Insecure.CR.PublicKey }}
+  "keyUsage": ["keyEncipherment", "digitalSignature"],
+{{- else }}
+  "keyUsage": ["digitalSignature"],
+{{- end }}
+  "extKeyUsage": ["serverAuth"]
 }
 ```
 
-Umsetzung ohne Handbearbeitung (auf dem Docker-Host):
+Umsetzung auf dem Docker-Host (Vorlage als `acme.tpl` im aktuellen Verzeichnis):
 
 ```bash
 docker run --rm -v step_ca_data:/home/step -v "$PWD":/work alpine:3.22 \
@@ -393,38 +403,32 @@ docker run --rm -v step_ca_data:/home/step -v "$PWD":/work alpine:3.22 \
 cp ca.json ca.json.bak
 
 jq '
-  (.authority.provisioners[] | select(.type=="ACME")).policy =
-    {"x509":{"allow":{"dns":["*.internal.alkitronic.com"]},"allowWildcardNames":false}}
-| (.authority.provisioners[] | select(.type=="JWK" and .name=="it@alkitronic.com")).policy =
-    {"x509":{"allow":{"dns":["*.internal.alkitronic.com","*.alkitronic.local"]},"allowWildcardNames":false}}
+  .authority.policy = {"x509":{"allow":{"dns":["*.internal.alkitronic.com","*.alkitronic.local"]},"allowWildcardNames":false}}
+| .authority.provisioners |= map(del(.policy))
+| (.authority.provisioners[] | select(.type=="ACME")).options.x509.templateFile = "/home/step/templates/x509/acme.tpl"
 ' ca.json > ca.new.json && jq -e . ca.new.json >/dev/null && echo "JSON OK"
 
-# Kontrolle: nur die Policies sollen neu sein
-jq '.authority.provisioners[] | {type, name, policy}' ca.new.json
+jq '{policy: .authority.policy, prov: [.authority.provisioners[] | {type, name, options}]}' ca.new.json
 
-docker compose down
-docker run --rm -v step_ca_data:/home/step -v "$PWD":/work:ro alpine:3.22 sh -c \
-  'cp /work/ca.new.json /home/step/config/ca.json && chown 1000:1000 /home/step/config/ca.json'
-docker compose up -d && docker compose logs --tail=30 step-ca
+docker run --rm -v step_ca_data:/home/step -v "$PWD":/work:ro alpine:3.22 sh -c '
+  mkdir -p /home/step/templates/x509 &&
+  cp /work/acme.tpl /home/step/templates/x509/acme.tpl &&
+  cp /work/ca.new.json /home/step/config/ca.json &&
+  chown -R 1000:1000 /home/step/templates /home/step/config/ca.json'
 
-shred -u ca.json ca.json.bak ca.new.json   # enthält den verschlüsselten JWK-Schlüssel
+docker compose logs step-ca > /root/step-ca-$(date +%F-%H%M).log
+docker compose restart step-ca && docker compose logs --tail=20 step-ca
+shred -u ca.json ca.json.bak ca.new.json
 ```
 
-Tests (die Policy greift schon bei der Bestellung, vor der Namensprüfung):
+Tests (Hosts-Trick für ACME: Namen im Container auf 127.0.0.1, Test als root; zum Schluss `docker compose down && up -d`):
 
-```bash
-# ACME: .local muss abgelehnt werden
-docker exec -it step-ca step ca certificate test.alkitronic.local /tmp/a.crt /tmp/a.key --provisioner acme
-# JWK: erlaubt
-docker exec -it step-ca step ca certificate test.internal.alkitronic.com /tmp/b.crt /tmp/b.key --provisioner it@alkitronic.com
-docker exec -it step-ca step ca certificate test.alkitronic.local /tmp/c.crt /tmp/c.key --provisioner it@alkitronic.com
-# JWK: abgelehnt
-docker exec -it step-ca step ca certificate www.example.com /tmp/d.crt /tmp/d.key --provisioner it@alkitronic.com
-# Zweite Ebene, falls solche Namen geplant sind
-docker exec -it step-ca step ca certificate a.b.internal.alkitronic.com /tmp/e.crt /tmp/e.key --provisioner it@alkitronic.com
-docker exec step-ca sh -c 'rm -f /tmp/?.crt /tmp/?.key'
-```
+| Test | Provisioner | Erwartung |
+|---|---|---|
+| `test.alkitronic.local` | acme | abgelehnt (Vorlage) |
+| `test2.internal.alkitronic.com` | acme | ausgestellt, nur `serverAuth` |
+| `test.alkitronic.local` | it@alkitronic.com | ausgestellt |
+| `www.example.com` | it@alkitronic.com | abgelehnt (Policy) |
+| `a.b.internal.alkitronic.com` | it@alkitronic.com | abgelehnt (nur eine Ebene) |
 
-Ein erfolgreicher ACME-Test für einen erlaubten Namen folgt mit Caddy.
-
-ACME nur `internal.alkitronic.com` (dort legen nur Admins Namen an), JWK zusätzlich `*.alkitronic.local` (manuell durch Admins, z. B. RDP). Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
+Die Policy wirkt nur, solange step-ca nicht umgangen wird. Bei gestohlenem Schlüssel schützen nur die Name Constraints.
