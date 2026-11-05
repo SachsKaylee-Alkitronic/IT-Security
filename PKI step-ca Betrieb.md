@@ -167,6 +167,67 @@ curl --cacert /pfad/zu/root_ca.crt https://pki.internal.alkitronic.com:9000/acme
 
 Beide Tests waren erfolgreich. Das ACME-Verzeichnis liefert u. a. `newNonce`, `newAccount`, `newOrder`, `revokeCert`.
 
+## Backup-Konzept
+
+*Vorschlag 2026-11-05, noch nicht umgesetzt.*
+
+`docker01` läuft als VM auf dem Hyper-V-Server, der bereits automatisch gesichert wird. Damit steckt das Volume `step_ca_data` schon im VM-Backup. Geplant sind zwei Schichten:
+
+| Schicht | Was | Wofür | Häufigkeit |
+|---|---|---|---|
+| 1. VM-Backup (vorhanden) | ganze VM `docker01` inkl. Volume, Compose-Datei, `root_ca.crt` | normaler Restore (VM defekt, Fehlbedienung) | automatisch |
+| 2. Verschlüsselte CA-Kopie (neu) | nur `config`, `certs`, `secrets`, `templates` aus dem Volume, ohne Datenbank | Totalverlust inkl. Hyper-V-Backups (z. B. Ransomware), Umzug der CA auf eine andere VM | nach jeder Änderung an der CA, offline bei der Root |
+
+**Warum die Datenbank in Schicht 2 fehlen darf:** Sie enthält nur ausgestellte Zertifikate und ACME-Konten. Fehlt sie, legt step-ca eine neue an (im Restore-Test bestätigen). Caddy holt sich dann einfach neue Zertifikate.
+
+**Zu Schicht 1 klären (MCS):**
+- Welche Software, wohin wird gesichert, wie oft, wie lange aufbewahrt?
+- Sind die Sicherungen verschlüsselt, und wer hat Zugriff? Das VM-Backup enthält Intermediate-Schlüssel **und** Passwortdatei. Wer an die Sicherungen kommt, kann Zertifikate für interne Namen ausstellen (durch die Name Constraints auf `internal.alkitronic.com` und `alkitronic.local` begrenzt).
+- Gibt es eine Kopie offline oder unveränderbar?
+- Sind die Hyper-V-Integrationsdienste in `docker01` aktiv (`systemctl status hv-vss-daemon`)? Dann ist die Sicherung dateisystemkonsistent, sonst nur absturzkonsistent. Für die CA-Dateien unkritisch, für die Datenbank meist auch.
+
+### Schicht 2: verschlüsselte CA-Kopie erstellen
+
+Kein Stoppen nötig, die Dateien ändern sich nur bei Konfigurationsänderungen. `age` ggf. installieren (`apt install age`).
+
+```bash
+cd /opt/pki
+docker run --rm -v step_ca_data:/source:ro -v "$PWD":/backup alpine:3.22 \
+  sh -c 'cd /source && tar czf /backup/step-ca-config.tar.gz config certs secrets templates'
+age -p -o "step-ca-config-$(date +%F).tar.gz.age" step-ca-config.tar.gz
+shred -u step-ca-config.tar.gz
+```
+
+- Passphrase in Bitwarden (IT) ablegen, **nicht** dieselbe wie für den Intermediate-Schlüssel.
+- Die `.age`-Datei zusammen mit der Root offline ablegen, danach auf `docker01` löschen.
+
+### Restore-Tests
+
+**Schicht 1:** VM-Backup von `docker01` als **Kopie** an einem isolierten virtuellen Switch (privat, ohne Verbindung zum Firmennetz) wiederherstellen, damit IP und Name nicht mit dem echten `docker01` kollidieren. Dann in der Kopie:
+
+```bash
+cd /opt/pki && docker compose up -d && docker compose ps
+curl --resolve pki.internal.alkitronic.com:9000:127.0.0.1 \
+  --cacert /opt/pki/root_ca.crt https://pki.internal.alkitronic.com:9000/health
+docker exec -it step-ca step ca certificate test.internal.alkitronic.com /tmp/t.crt /tmp/t.key \
+  --provisioner it@alkitronic.com --ca-url https://127.0.0.1:9000
+```
+
+Danach die wiederhergestellte VM samt Dateien löschen, sie enthält eine Kopie des Schlüssels.
+
+**Schicht 2:** In derselben Test-VM ein leeres Volume anlegen, die entschlüsselte Kopie einspielen und starten:
+
+```bash
+age -d -o step-ca-config.tar.gz step-ca-config-<datum>.tar.gz.age
+docker compose down
+docker volume rm step_ca_data && docker volume create step_ca_data   # nur in der Test-VM!
+docker run --rm -v step_ca_data:/target -v "$PWD":/backup:ro alpine:3.22 \
+  sh -c 'cd /target && tar xzf /backup/step-ca-config.tar.gz && chown -R 1000:1000 /target'
+docker compose up -d && docker compose logs --tail=30 step-ca
+```
+
+Danach Health-Check und Testzertifikat wie oben.
+
 ## Backup
 
 Das Volume enthält die komplette operative CA. Zu sichern: `/home/step/config/`, `/home/step/certs/`, `/home/step/secrets/`, `/home/step/db/`
