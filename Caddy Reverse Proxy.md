@@ -1,0 +1,167 @@
+---
+title: Caddy Reverse Proxy
+datum: 2026-11-05
+autor: Kaylee Sachs (IT)
+status: In Umsetzung – erster Dienst pgAdmin
+tags: [it-security, caddy, reverse-proxy, tls, docker, pki]
+---
+
+# Caddy als Reverse Proxy auf docker01
+
+> [!summary] Kernaussage
+> **Caddy** nimmt auf `docker01` alle HTTPS-Anfragen an (Port 443) und leitet sie an die internen Docker-Dienste weiter. Die Zertifikate holt Caddy automatisch per ACME von der internen CA ([[PKI step-ca]]).
+> Die Dienste selbst veröffentlichen danach **keine eigenen Ports** mehr, sie sind nur noch über Caddy erreichbar.
+> Erster Dienst: **pgAdmin** (`pgadmin.internal.alkitronic.com`), bisher per HTTP-Port direkt erreichbar.
+
+## Aufbau
+
+```text
+Client (vertraut der Root per GPO)
+   |  https://pgadmin.internal.alkitronic.com
+   v
+docker01:443  Caddy  ──(Docker-Netz "proxy")──>  pgadmin:80
+   |
+   |  ACME (Zertifikat holen/erneuern, 24 h Laufzeit)
+   v
+step-ca  (im Netz "proxy" unter dem Alias pki.internal.alkitronic.com)
+```
+
+- Gemeinsames Docker-Netz `proxy` für Caddy, step-ca und alle Dienste hinter Caddy.
+- step-ca bekommt im Netz `proxy` den Alias `pki.internal.alkitronic.com`. Caddy erreicht die CA damit direkt im Docker-Netz. Später kann Port 9000 nach außen eingeschränkt werden.
+- Die Namensprüfung (http-01) läuft von step-ca über DNS → `docker01:80` → Caddy.
+- Benennung: Dienste immer genau eine Ebene unter `internal.alkitronic.com` (Vorgabe der CA-Policy).
+
+## Einrichtung
+
+### 0. Vorbereitung
+
+```bash
+ss -ltnp | grep -E ':(80|443) '        # Ports 80/443 müssen frei sein
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
+docker inspect <pgadmin-container> --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}'
+```
+
+DNS (Admin-Konto): A-Record `pgadmin.internal.alkitronic.com` → IP von `docker01`.
+
+### 1. Gemeinsames Netz
+
+```bash
+docker network create proxy
+```
+
+### 2. step-ca ins Netz `proxy` hängen
+
+Ergänzung in `/opt/pki/docker-compose.yml`:
+
+```yaml
+services:
+  step-ca:
+    # ... bisherige Einstellungen unverändert ...
+    networks:
+      default:
+      proxy:
+        aliases:
+          - pki.internal.alkitronic.com
+
+networks:
+  proxy:
+    external: true
+```
+
+```bash
+cd /opt/pki && docker compose up -d && docker compose ps
+```
+
+### 3. Caddy
+
+Verzeichnis `/opt/caddy`.
+
+`docker-compose.yml`:
+
+```yaml
+services:
+  caddy:
+    image: caddy:2.11.1
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/pki/root_ca.crt:/etc/caddy/root_ca.crt:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - proxy
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  proxy:
+    external: true
+```
+
+`Caddyfile`:
+
+```
+{
+	acme_ca https://pki.internal.alkitronic.com:9000/acme/acme/directory
+	acme_ca_root /etc/caddy/root_ca.crt
+}
+
+pgadmin.internal.alkitronic.com {
+	reverse_proxy <pgadmin-container>:80
+}
+```
+
+```bash
+cd /opt/caddy && docker compose up -d
+docker compose logs -f caddy      # warten auf "certificate obtained successfully"
+```
+
+- `caddy_data` enthält die privaten Schlüssel der Dienstzertifikate.
+- Image-Version festgelegt wie bei step-ca. Updates bewusst einspielen.
+
+### 4. pgAdmin hinter Caddy
+
+Erst testen, solange der alte Port noch offen ist. Dafür pgAdmin ins Netz `proxy` hängen (Compose-Datei von pgAdmin):
+
+```yaml
+services:
+  pgadmin:
+    # ...
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+```
+
+Falls die Compose-Datei bisher kein `networks` hat, zusätzlich `default` eintragen, wenn pgAdmin mit anderen Containern im selben Projekt sprechen muss (z. B. einer Datenbank).
+
+### 5. Test
+
+- Im Browser `https://pgadmin.internal.alkitronic.com`: keine Warnung, Kette Root → Infrastructure CA → pgadmin.
+- Im Zertifikat: erweiterte Schlüsselverwendung nur „Serverauthentifizierung“.
+- `http://pgadmin.internal.alkitronic.com` leitet auf HTTPS um.
+- Nach ca. 16 h prüfen, ob Caddy das Zertifikat erneuert hat (Log: „certificate obtained successfully“, neues Ablaufdatum).
+
+### 6. Alten Port schließen
+
+In der Compose-Datei von pgAdmin den Abschnitt `ports:` entfernen, `docker compose up -d`. Danach ist pgAdmin nur noch über Caddy erreichbar. Lesezeichen/Verknüpfungen der Nutzer auf die neue Adresse umstellen.
+
+## Offene Punkte
+
+- [ ] DNS-Record `pgadmin.internal.alkitronic.com`
+- [ ] Netz `proxy`, step-ca mit Alias
+- [ ] Caddy aufsetzen, erstes Zertifikat
+- [ ] pgAdmin umziehen, alten Port schließen
+- [ ] Erneuerung nach ca. 16 h prüfen
+- [ ] n8n und weitere Dienste umziehen
+- [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)
+- [ ] Caddy ins Monitoring
+- [ ] IST-Stand in alkiINFRA nachtragen
