@@ -39,8 +39,11 @@ step-ca  (im Netz "proxy" unter dem Alias pki.internal.alkitronic.com)
 | PKI | `/opt/pki/compose.yaml` | `step-ca` |
 | Proxy | `/opt/proxy/compose.yaml`, `/opt/proxy/Caddyfile` | `caddy` (`caddy:2.11.1`) |
 | Postgres | `/opt/postgres/compose.yaml` | `postgres` (18), `pgadmin` (`dpage/pgadmin4:9.19`, lauscht intern auf 5050) |
+| alkiINFRA | `/opt/alkiinfra/deploy/compose.yaml`, `deploy/.env` | `alkiinfra` (lauscht intern auf 3000) |
 
-- `postgres` hängt **nicht** im Netz `proxy`, nur `pgadmin`.
+- `docker01` läuft mit Ubuntu Server 26.04.1 LTS.
+- Im Netz `proxy` hängen `caddy`, `step-ca`, `pgadmin` und `alkiinfra`. `postgres` hängt **nicht** darin.
+- Ein zweites gemeinsames Netz `postgres` (ohne feste IP-Bereiche) verbindet `postgres`, `pgadmin` und `alkiinfra`.
 - Das Volume `caddy_data` enthält die privaten Schlüssel der Dienstzertifikate.
 - Die Image-Version von Caddy ist festgelegt, Updates werden bewusst eingespielt.
 
@@ -179,6 +182,7 @@ done
 
 cd /opt/proxy && docker compose down
 cd /opt/postgres && docker compose down
+cd /opt/alkiinfra && docker compose -f deploy/compose.yaml down
 cd /opt/pki && docker compose down
 
 docker network rm proxy
@@ -186,6 +190,7 @@ docker network create --subnet 172.20.0.0/24 --ip-range 172.20.0.128/25 proxy
 
 cd /opt/pki && docker compose up -d
 cd /opt/postgres && docker compose up -d
+cd /opt/alkiinfra && docker compose -f deploy/compose.yaml up -d
 cd /opt/proxy && docker compose up -d
 ```
 
