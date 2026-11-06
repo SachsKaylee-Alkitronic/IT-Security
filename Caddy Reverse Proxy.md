@@ -2,7 +2,7 @@
 title: Caddy Reverse Proxy
 datum: 2026-11-05
 autor: Kaylee Sachs (IT)
-status: In Umsetzung – erster Dienst pgAdmin
+status: In Betrieb – pgAdmin läuft über Caddy
 tags: [it-security, caddy, reverse-proxy, tls, docker, pki]
 ---
 
@@ -144,6 +144,8 @@ networks:
     external: true
 ```
 
+**Wichtig:** `proxy` muss auch hier unter `networks:` als `external: true` stehen. Sonst legt Compose ein eigenes Netz `<projekt>_proxy` an, und Caddy erreicht den Dienst nicht (so passiert bei pgAdmin).
+
 Falls die Compose-Datei bisher kein `networks` hat, zusätzlich `default` eintragen, wenn pgAdmin mit anderen Containern im selben Projekt sprechen muss (z. B. einer Datenbank).
 
 ### 5. Test
@@ -169,10 +171,10 @@ Der direkte Port von pgAdmin (5050) ist bereits entfernt. pgAdmin wird noch nich
 
 ## Offene Punkte
 
-- [ ] DNS-Record `pgadmin.internal.alkitronic.com`
+- [x] DNS-Record `pgadmin.internal.alkitronic.com`
 - [x] Netz `proxy`, step-ca mit Alias
-- [ ] Caddy aufsetzen, erstes Zertifikat
-- [ ] pgAdmin umziehen (alter Port bereits geschlossen)
+- [x] Caddy aufsetzen, erstes Zertifikat (2026-11-06)
+- [x] pgAdmin umziehen, alter Port geschlossen (2026-11-06)
 - [ ] Erneuerung nach ca. 16 h prüfen
 - [ ] n8n und weitere Dienste umziehen
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)

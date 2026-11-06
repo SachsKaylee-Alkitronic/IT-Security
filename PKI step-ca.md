@@ -72,7 +72,7 @@ Intermediate CA, betrieben durch step-ca
 | Named Volume | `step_ca_data`, extern verwaltet |
 | Health-Endpunkt | erfolgreich getestet |
 | ACME-Endpunkt | erfolgreich getestet |
-| Caddy-Integration | offen |
+| Caddy-Integration | **in Betrieb 2026-11-06**, erster Dienst pgAdmin, siehe [[Caddy Reverse Proxy]] |
 | GPO-Verteilung der Root CA | **ausgerollt 2026-11-03** (GPO „PKI – Alkitronic Root CA“, an die Domäne verknüpft, auf Test-PC geprüft) |
 | Produktives Backup | noch einzurichten |
 | Restore-Test | offen |
@@ -168,8 +168,8 @@ Get-ChildItem HKLM:\SOFTWARE\Policies\Microsoft\SystemCertificates\Root\Certific
 - [x] Root-Zertifikat per Gruppenrichtlinie verteilen (2026-11-03)
 - [ ] Verschlüsseltes Backup des Named Volumes einrichten
 - [ ] Restore-Verfahren testen und dokumentieren
-- [ ] Caddy installieren und mit dem internen ACME-Endpunkt verbinden
-- [ ] Erstes Zertifikat für einen internen Docker-Dienst ausstellen
+- [x] Caddy installieren und mit dem internen ACME-Endpunkt verbinden (2026-11-06)
+- [x] Erstes Zertifikat für einen internen Docker-Dienst ausstellen (pgAdmin, 2026-11-06)
 - [ ] Laufzeiten für Serverzertifikate festlegen
 - [ ] Renewal-Verhalten testen
 - [x] Zertifikatsrichtlinien für `internal.alkitronic.com` definieren (CA-Policy + ACME-Vorlage, 2026-11-03)
