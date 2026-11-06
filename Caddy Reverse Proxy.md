@@ -165,7 +165,8 @@ In der Compose-Datei von pgAdmin den Abschnitt `ports:` entfernen, `docker compo
 
 - Feste IPs gehen in Docker nur in Netzen mit **selbst festgelegtem Subnetz**. Das Netz `proxy` wurde ohne Subnetz angelegt und muss neu erstellt werden.
 - `--ip-range` begrenzt die automatische Vergabe auf die obere Hälfte. Die feste IP von Caddy kann so nie doppelt vergeben werden.
-- Subnetz darf sich nicht mit Firmennetz, VPN oder Standorten überschneiden (am besten das bisher automatisch vergebene beibehalten).
+- Bisher automatisch vergeben: `172.20.0.0/16`. Geplant: verkleinert auf `172.20.0.0/24` (weniger Überschneidungsrisiko mit Firmennetz/VPN), Caddy fest auf `172.20.0.10`, automatische Vergabe ab `172.20.0.128`.
+- Vor dem Umbau prüfen, welche Container im Netz hängen, und alle zugehörigen Compose-Projekte stoppen.
 - Caddy ignoriert von Clients mitgeschickte `X-Forwarded-*`-Header standardmäßig (keine `trusted_proxies` gesetzt) und setzt eigene. Das passt.
 
 ```bash
@@ -177,7 +178,7 @@ cd /opt/postgres && docker compose down
 cd /opt/pki && docker compose down
 
 docker network rm proxy
-docker network create --subnet 172.30.0.0/24 --ip-range 172.30.0.128/25 proxy   # Beispiel-Subnetz
+docker network create --subnet 172.20.0.0/24 --ip-range 172.20.0.128/25 proxy
 
 cd /opt/pki && docker compose up -d
 cd /opt/postgres && docker compose up -d
@@ -189,10 +190,10 @@ In `/opt/proxy/compose.yaml`:
 ```yaml
     networks:
       proxy:
-        ipv4_address: 172.30.0.10
+        ipv4_address: 172.20.0.10
 ```
 
-Im Dienst dann nur `172.30.0.10` als vertrauenswürdigen Proxy eintragen.
+Im Dienst dann nur `172.20.0.10` als vertrauenswürdigen Proxy eintragen.
 
 ## Stand docker01 (2026-11-06)
 
