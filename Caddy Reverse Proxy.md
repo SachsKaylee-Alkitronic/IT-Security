@@ -159,6 +159,41 @@ Falls die Compose-Datei bisher kein `networks` hat, zusätzlich `default` eintra
 
 In der Compose-Datei von pgAdmin den Abschnitt `ports:` entfernen, `docker compose up -d`. Danach ist pgAdmin nur noch über Caddy erreichbar. Lesezeichen/Verknüpfungen der Nutzer auf die neue Adresse umstellen.
 
+## Feste IP für Caddy (für X-Forwarded-For)
+
+*Vorschlag 2026-11-06, noch nicht umgesetzt.* Dienste hinter Caddy, die `X-Forwarded-For` auswerten, sollen **nur Caddy** als Proxy vertrauen, nicht dem ganzen Netz `proxy`. Sonst könnte jeder Container im Netz (pgAdmin, step-ca, …) falsche Client-IPs vortäuschen.
+
+- Feste IPs gehen in Docker nur in Netzen mit **selbst festgelegtem Subnetz**. Das Netz `proxy` wurde ohne Subnetz angelegt und muss neu erstellt werden.
+- `--ip-range` begrenzt die automatische Vergabe auf die obere Hälfte. Die feste IP von Caddy kann so nie doppelt vergeben werden.
+- Subnetz darf sich nicht mit Firmennetz, VPN oder Standorten überschneiden (am besten das bisher automatisch vergebene beibehalten).
+- Caddy ignoriert von Clients mitgeschickte `X-Forwarded-*`-Header standardmäßig (keine `trusted_proxies` gesetzt) und setzt eigene. Das passt.
+
+```bash
+docker network inspect proxy --format '{{json .IPAM.Config}}'   # bisheriges Subnetz
+
+# alle Projekte im Netz stoppen (Volumes bleiben erhalten)
+cd /opt/proxy && docker compose down
+cd /opt/postgres && docker compose down
+cd /opt/pki && docker compose down
+
+docker network rm proxy
+docker network create --subnet 172.30.0.0/24 --ip-range 172.30.0.128/25 proxy   # Beispiel-Subnetz
+
+cd /opt/pki && docker compose up -d
+cd /opt/postgres && docker compose up -d
+cd /opt/proxy && docker compose up -d
+```
+
+In `/opt/proxy/compose.yaml`:
+
+```yaml
+    networks:
+      proxy:
+        ipv4_address: 172.30.0.10
+```
+
+Im Dienst dann nur `172.30.0.10` als vertrauenswürdigen Proxy eintragen.
+
 ## Stand docker01 (2026-11-06)
 
 | Projekt | Compose-Datei | Container |
