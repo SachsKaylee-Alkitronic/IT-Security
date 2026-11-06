@@ -19,7 +19,7 @@ tags: [it-security, caddy, reverse-proxy, tls, docker, pki]
 Client (vertraut der Root per GPO)
    |  https://pgadmin.internal.alkitronic.com
    v
-docker01:443  Caddy  ──(Docker-Netz "proxy")──>  pgadmin:80
+docker01:443  Caddy  ──(Docker-Netz "proxy")──>  pgadmin:5050
    |
    |  ACME (Zertifikat holen/erneuern, 24 h Laufzeit)
    v
@@ -51,7 +51,7 @@ docker network create proxy
 
 ### 2. step-ca ins Netz `proxy` hängen
 
-Ergänzung in `/opt/pki/docker-compose.yml`:
+Ergänzung in `/opt/pki/compose.yaml`:
 
 ```yaml
 services:
@@ -74,9 +74,9 @@ cd /opt/pki && docker compose up -d && docker compose ps
 
 ### 3. Caddy
 
-Verzeichnis `/opt/caddy`.
+Verzeichnis `/opt/proxy`.
 
-`docker-compose.yml`:
+`compose.yaml`:
 
 ```yaml
 services:
@@ -110,15 +110,18 @@ networks:
 {
 	acme_ca https://pki.internal.alkitronic.com:9000/acme/acme/directory
 	acme_ca_root /etc/caddy/root_ca.crt
+	ocsp_stapling off
 }
 
 pgadmin.internal.alkitronic.com {
-	reverse_proxy <pgadmin-container>:80
+	reverse_proxy pgadmin:5050
 }
 ```
 
+`ocsp_stapling off`: step-ca hat keinen OCSP-Dienst, ohne die Option warnt Caddy bei jedem Zertifikat „stapling OCSP“.
+
 ```bash
-cd /opt/caddy && docker compose up -d
+cd /opt/proxy && docker compose up -d
 docker compose logs -f caddy      # warten auf "certificate obtained successfully"
 ```
 
@@ -154,12 +157,22 @@ Falls die Compose-Datei bisher kein `networks` hat, zusätzlich `default` eintra
 
 In der Compose-Datei von pgAdmin den Abschnitt `ports:` entfernen, `docker compose up -d`. Danach ist pgAdmin nur noch über Caddy erreichbar. Lesezeichen/Verknüpfungen der Nutzer auf die neue Adresse umstellen.
 
+## Stand docker01 (2026-11-06)
+
+| Projekt | Compose-Datei | Container |
+|---|---|---|
+| PKI | `/opt/pki/compose.yaml` | `step-ca` |
+| Proxy | `/opt/proxy/compose.yaml` | `caddy` |
+| Postgres | `/opt/postgres/compose.yaml` | `postgres` (18), `pgadmin` (`dpage/pgadmin4:9.19`, lauscht intern auf **5050**) |
+
+Der direkte Port von pgAdmin (5050) ist bereits entfernt. pgAdmin wird noch nicht genutzt.
+
 ## Offene Punkte
 
 - [ ] DNS-Record `pgadmin.internal.alkitronic.com`
-- [ ] Netz `proxy`, step-ca mit Alias
+- [x] Netz `proxy`, step-ca mit Alias
 - [ ] Caddy aufsetzen, erstes Zertifikat
-- [ ] pgAdmin umziehen, alten Port schließen
+- [ ] pgAdmin umziehen (alter Port bereits geschlossen)
 - [ ] Erneuerung nach ca. 16 h prüfen
 - [ ] n8n und weitere Dienste umziehen
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)
