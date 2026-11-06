@@ -174,6 +174,7 @@ Der direkte Port von pgAdmin (5050) ist bereits entfernt. pgAdmin wird noch nich
 - [x] DNS-Record `pgadmin.internal.alkitronic.com`
 - [x] Netz `proxy`, step-ca mit Alias
 - [x] Caddy aufsetzen, erstes Zertifikat (2026-11-06)
+  - Zertifikat geprüft: ECDSA P-256, 24 h, nur `serverAuth`, SAN `pgadmin.internal.alkitronic.com` (kritisch, Subject leer, wie von Caddy angefordert), Provisioner `acme`. Netz `proxy` sauber, kein Rest-Netz.
 - [x] pgAdmin umziehen, alter Port geschlossen (2026-11-06)
 - [ ] Erneuerung nach ca. 16 h prüfen
 - [ ] n8n und weitere Dienste umziehen
