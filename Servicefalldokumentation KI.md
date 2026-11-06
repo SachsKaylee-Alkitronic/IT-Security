@@ -1,18 +1,21 @@
 ---
 title: KI-gestützte Servicefalldokumentation
 datum: 2026-11-03
+aktualisiert: 2026-11-06
 autor: Kaylee Sachs (IT)
 status: Idee – Bewertung, nicht entschieden
-tags: [ki, service, sage, alkiagent, datenschutz]
+tags: [ki, service, sage, alkiagent, norizon, datenschutz]
 ---
 
 # KI-gestützte Servicefalldokumentation
 
 > [!summary] Kernaussage
-> Servicetechniker dokumentieren ihre Reparaturen mündlich, eine KI macht daraus einen strukturierten Servicebericht. Getestet wird gerade das Tool „Norizen“, die Lizenz wird voraussichtlich teuer.
+> Servicetechniker dokumentieren ihre Reparaturen mündlich, eine KI macht daraus einen strukturierten Servicebericht. Getestet wird gerade das Tool von **Norizon**, die Lizenz wird voraussichtlich teuer.
 > **Plan:** Selbst nachbauen über den alkiAGENT und direkt in SAGE integrieren.
-> **Bewertung:** Sinnvoll. Der eigentliche Mehrwert ist die **SAGE-Integration** (kein manueller Übertrag mehr), nicht das Sprachmodell. Vorher müssen mit **Inside Sales** Zielformat und Pflichtfelder feststehen, und die **SAGE-Schnittstelle** muss geklärt sein.
+> **Hauptziel laut Termin am 05.11.:** Rückfragen minimieren und schnell dokumentieren. Größter Hebel ist die **Reibung im Alltag** (Login, extra Tab, Standardfälle, Tippen), nicht die KI.
+> **Bewertung:** Ein Eigenbau ist nur sinnvoll, wenn er **in die neue Reparaturverwaltung** eingebettet wird statt ein weiteres Tool zu sein. Vorher müssen Zielformat (intern/extern) und die Schnittstelle der Reparaturverwaltung bzw. SAGE geklärt sein.
 
+Protokoll: [[Servicefalldokumentation Termin 2026-11-05]]
 Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigung]] (Intune)
 
 ## IST
@@ -22,12 +25,15 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 - Oft werden Daten vergessen.
 - Die Qualität unterscheidet sich von Mitarbeiter zu Mitarbeiter.
 
-### Testphase „Norizen“
-- Anbieter online kaum auffindbar (Suchen werden zu „Notizen“ korrigiert).
+### Testphase Norizon
+- Anbieter: Norizon (norizon.de), „Das Gedächtnis für Ihren technischen Service“. Positioniert sich als **Wissenserfassung** für den Maschinenbau-Service (Maschine, Fehlerbild, Ursache, Lösungsweg), nicht als Abrechnungsdoku.
+- Laut Website: EU-Hosting, Betrieb auch in der Cloud des Kunden oder On-Premise möglich, „DSGVO-konform“. Keine Angaben zu KI-Modellen, API oder ERP-Anbindung.
+- Web-App, passwortlose Anmeldung per Code. Geführter Modus (mit teils deterministischen Verzweigungen) und einfacher Diktiermodus.
 - Testphase endet bald, Lizenzkosten voraussichtlich relativ hoch.
 - Die Techniker haben das mündliche Dokumentieren **sehr gut angenommen**.
 - **Inside Sales** (schreibt aus der Doku die Rechnung) ist noch nicht überzeugt. Das Team soll stärker einbezogen werden, damit der Output ihrem Format entspricht.
-- Daten liegen in einer eigenen Datenbank des Tools und werden **manuell ins SAGE übertragen**.
+- Daten liegen in einer eigenen Datenbank des Tools und werden **manuell ins SAGE übertragen** (Button „Für SAGE kopieren“).
+- In SAGE gibt es pro Fall nur **zwei Textfelder (intern/extern)**. Die **neue Reparaturverwaltung** bringt mehr Felder. Die Trennung intern/extern ist essenziell.
 
 ### Eigene Einschätzung
 - Die Idee ist gut, technisch „macht das Tool nicht viel“: im Kern ein Wrapper um ein Sprachmodell und ein Audio-Modell.
@@ -35,6 +41,7 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 ## SOLL: Geplanter Eigenbau
 
 - KI läuft über den **alkiAGENT** und kann so Unternehmenswissen einbeziehen.
+  - alkiAGENT (laut alkiINFRA): Azure OpenAI, von **Gofore** entwickelt und betrieben. **Keine Berechtigungsprüfung nach der Teams-App**, wer die App nutzen darf, sieht alle angebundenen Quellen.
 - Die KI arbeitet mit einem **Skript bzw. einer Checkliste der Pflichtangaben** und stellt Rückfragen.
 - Rückfragen laufen **asynchron**, kein Echtzeit-Sprachdialog.
 - Techniker wechseln frei zwischen **Text und Audio**. Falsch verstandene Fachbegriffe können eingetippt werden.
@@ -47,17 +54,28 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 3. App zeigt Zusammenfassung und fehlende Pflichtfelder an.
 4. Techniker ergänzt und bestätigt → **Entwurf** in SAGE.
 
+## Bewertung nach dem Termin (06.11.)
+
+- **Das Ziel hat sich verschoben.** Nicht die Rechnung (Inside Sales) steht im Vordergrund, sondern schnelles Dokumentieren, weniger Rückfragen und Wissen für den Customer Service.
+- **Rückfragen aus dem Büro: maximal ca. 1 pro Tag.** Das ist wenig. Der Zeitgewinn liegt eher bei der Dokumentationszeit (manchmal länger als die Reparatur) und beim Frontdesk. Die 80/20-Analyse sollte zeigen, ob sich der Aufwand lohnt.
+- **Nutzungshürden sind überwiegend keine KI-Themen:** Login, extra Tab, kein Autostart, Standardfälle, kein Tablet. Ein Eigenbau löst sie nur, wenn er in die Reparaturverwaltung eingebettet ist und Entra-ID-SSO nutzt. Ein weiteres eigenständiges Tool hätte dieselben Probleme.
+- **Standardfälle** (Wartung) brauchen keine KI, sondern einen Button „alles in Ordnung“ mit Checkliste in der Reparaturverwaltung.
+- **Intern/extern ist auch ein Sicherheitsthema:** Die KI darf interne Infos nie in den externen Text mischen. Getrennte, strukturierte Felder; der externe Text wird vor der Weitergabe von einem Menschen bestätigt.
+- **Der Wert von Norizon** liegt laut Termin auch in der Gesprächsführung (wie Fragen gestellt werden, deterministischer geführter Modus). Das ist Fachwissen über die Fragen, nicht Technik, und beim Eigenbau nicht automatisch vorhanden.
+- **alkiAGENT als Basis ist in seinem heutigen Zustand problematisch:** Er wird von Gofore betrieben (nicht im Haus), und ohne Berechtigungsprüfung wären Servicefälle, interne Notizen und ggf. Aufnahmen für jeden App-Nutzer abrufbar. Vorher Autorisierung nachrüsten oder Servicedaten getrennt halten.
+
 ## Vorgehen
 
 > [!important] Zeitkritisch
 > Die Testphase endet bald. Schritt 1 sollte sofort laufen, die anderen danach bzw. parallel.
 
 1. **Zeit gewinnen:** Testphase verlängern oder Lizenz für wenige Monate nachverhandeln. Beim Anbieter nach API und Datenexport fragen. Eine Übergangslösung (Anbieter-Erfassung + eigener SAGE-Connector) ist legitim.
-2. **Workshop mit Inside Sales:** Zielformat und Pflichtfelder festlegen. Das Ergebnis ist das Datenmodell für SAGE und gilt unabhängig von Kaufen oder Bauen.
-3. **SAGE-Spike:** SAGE-Variante klären. Prüfen, ob eine nutzbare Schnittstelle für Serviceaufträge existiert (Lesen, Schreiben, Fortsetzen). **Go/No-go-Risiko.**
-4. **Messgrößen festlegen:** z. B. Nacharbeit bei Inside Sales pro Fall, Anteil fehlender Pflichtangaben, Zeit bis zur Rechnung. Werte aus der Testphase als Vergleich.
-5. **TCO-Vergleich:** Lizenz vs. Entwicklungszeit + Betrieb (Tokens, STT, Hosting) + Wartung.
-6. **MVP in Stufen:** zuerst nur *neue* Fälle als Entwurf in SAGE anlegen, „Fall fortsetzen“ erst in Stufe 2.
+2. **Format festlegen:** Die ca. 20 Beispielnotizen (für Norizon) sind auch das Zielformat für einen Eigenbau. Getrennt nach intern und extern, mit Angi und Inside Sales abgestimmt.
+3. **Reparaturverwaltung und SAGE klären:** Welche Felder hat die neue Reparaturverwaltung, wann kommt sie, gibt es eine Schnittstelle (Lesen, Schreiben, Fortsetzen, Fotos)? **Go/No-go-Risiko.**
+4. **80/20-Analyse:** Tickets nach Art und Rückfragen (intern/extern) auswerten, sofern die Daten vorliegen.
+5. **Messgrößen festlegen:** z. B. Nacharbeit bei Inside Sales pro Fall, Anteil fehlender Pflichtangaben, Zeit bis zur Rechnung. Werte aus der Testphase als Vergleich.
+6. **TCO-Vergleich:** Lizenz vs. Entwicklungszeit + Betrieb (Tokens, STT, Hosting) + Wartung.
+7. **MVP in Stufen:** zuerst nur *neue* Fälle als Entwurf in SAGE anlegen, „Fall fortsetzen“ erst in Stufe 2.
 
 ## Aufwände, die leicht unterschätzt werden
 
@@ -87,7 +105,7 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 
 ### Sprachaufnahmen
 - Sprachaufnahmen sind personenbezogene Daten der Techniker, ggf. auch von Kunden im Hintergrund.
-- **Datensparsamkeit:** Audio nicht dauerhaft aufheben, sondern mit fester Löschfrist (z. B. bis Rechnung gestellt und Reklamationsfrist abgelaufen). Das bestätigte Transkript bleibt.
+- **Datensparsamkeit:** Audio nicht dauerhaft aufheben, sondern mit fester Löschfrist (z. B. bis die Rechnung gestellt und Reklamationsfrist abgelaufen). Das bestätigte Transkript bleibt.
 - **Zweckbindung schriftlich festhalten:** Aufnahmen dienen nur der Dokumentation, nicht der Leistungs- oder Verhaltenskontrolle. Es gibt keinen Betriebsrat, die Mitarbeitenden sollten trotzdem transparent informiert werden (Art. 13 DSGVO).
 - Regel für Techniker: Keine Gespräche mit Kunden aufnehmen, nur eigene Diktate.
 - Eintrag im Verzeichnis der Verarbeitungstätigkeiten, Zugriffsregelung auf die Aufnahmen.
@@ -110,8 +128,10 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 
 - [ ] Welche SAGE-Variante ist im Einsatz (z. B. Sage 100 oder Sage X3)? Gibt es eine Schnittstelle für Serviceaufträge?
 - [ ] Wie liegen Servicefälle heute in SAGE (eigenes Service-Modul, Auftrag, Vorgang)?
-- [ ] Testphase verlängerbar? API oder Export bei Norizen?
+- [ ] Testphase verlängerbar? API oder Export bei Norizon? Betrieb in eigener Azure-Umgebung möglich (laut Website)?
 - [ ] Welche Pflichtfelder und welches Format braucht Inside Sales?
-- [ ] alkiAGENT: Wo läuft er, welches Sprachmodell, wo liegen die Daten?
+- [ ] Was ist die neue Reparaturverwaltung (SAGE-Modul oder eigene Software), und wann kommt sie?
+- [ ] Wer baut den Eigenbau: IT intern oder Gofore (über alkiAGENT)?
+- [ ] Gibt es einen AV-Vertrag mit Norizon? Die ca. 20 Beispielnotizen vorher anonymisieren (Kundendaten).
 - [ ] Firmenhandys oder Privatgeräte bei den Technikern?
 - [ ] Löschfrist für Sprachaufnahmen (mit Datenschutzbeauftragtem)
