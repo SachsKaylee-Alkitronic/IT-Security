@@ -8,7 +8,7 @@ tags: [ki, service, norizon, protokoll]
 
 # Vor-Ort-Termin mit Norizon am 05.11.2026
 
-Teilnehmende von Norizon: Nina, Lisa. Bewertung und Konsequenzen: [[Servicefalldokumentation KI]].
+Teilnehmende von Norizon: Nina, Lisa (Ansprechpartnerinnen). Nora = KI von Norizon, Toni Torque = Außenname des alkiAGENT, alkiBib = interne, ungepflegte Wissens-DB, Andi = Leiter Customer Service, Angi = Inside Sales. Bewertung und Konsequenzen: [[Servicefalldokumentation KI]].
 
 ## Stand des Tools
 

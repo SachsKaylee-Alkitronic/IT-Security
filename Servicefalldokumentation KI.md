@@ -33,7 +33,17 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 - Die Techniker haben das mündliche Dokumentieren **sehr gut angenommen**.
 - **Inside Sales** (schreibt aus der Doku die Rechnung) ist noch nicht überzeugt. Das Team soll stärker einbezogen werden, damit der Output ihrem Format entspricht.
 - Daten liegen in einer eigenen Datenbank des Tools und werden **manuell ins SAGE übertragen** (Button „Für SAGE kopieren“).
-- In SAGE gibt es pro Fall nur **zwei Textfelder (intern/extern)**. Die **neue Reparaturverwaltung** bringt mehr Felder. Die Trennung intern/extern ist essenziell.
+- In SAGE gibt es pro Fall nur **zwei Textfelder (intern/extern)**. Die Trennung intern/extern ist essenziell.
+- **Neue Reparaturverwaltung:** ein neues **SAGE-Modul** mit besserer, anpassbarer Web-Oberfläche und mehr Feldern. Fertigstellung angesetzt für **Q1 2027**.
+
+### Beteiligte
+- **Andi:** Leiter Customer Service, hat Norizon ins Haus geholt.
+- **Angi:** Inside Sales, schreibt die Texte in SAGE und stimmt das Format ab.
+- **Nina, Lisa:** Ansprechpartnerinnen bei Norizon.
+- **Nora:** Name der KI von Norizon.
+- **Toni Torque:** nach außen präsentierter Name des alkiAGENT.
+- **alkiBib:** interne Wissensdatenbank, wird nicht gepflegt. Inhalt und Technik der IT noch unbekannt.
+- Mit Norizon besteht ein **AV-Vertrag**.
 
 ### Eigene Einschätzung
 - Die Idee ist gut, technisch „macht das Tool nicht viel“: im Kern ein Wrapper um ein Sprachmodell und ein Audio-Modell.
@@ -58,7 +68,7 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 
 - **Das Ziel hat sich verschoben.** Nicht die Rechnung (Inside Sales) steht im Vordergrund, sondern schnelles Dokumentieren, weniger Rückfragen und Wissen für den Customer Service.
 - **Rückfragen aus dem Büro: maximal ca. 1 pro Tag.** Das ist wenig. Der Zeitgewinn liegt eher bei der Dokumentationszeit (manchmal länger als die Reparatur) und beim Frontdesk. Die 80/20-Analyse sollte zeigen, ob sich der Aufwand lohnt.
-- **Nutzungshürden sind überwiegend keine KI-Themen:** Login, extra Tab, kein Autostart, Standardfälle, kein Tablet. Ein Eigenbau löst sie nur, wenn er in die Reparaturverwaltung eingebettet ist und Entra-ID-SSO nutzt. Ein weiteres eigenständiges Tool hätte dieselben Probleme.
+- **Nutzungshürden sind überwiegend keine KI-Themen:** Login, extra Tab, kein Autostart, Standardfälle, kein Tablet. Ein Eigenbau löst sie nur, wenn er in die Reparaturverwaltung (SAGE-Modul, Q1 2027) eingebettet ist und Entra-ID-SSO nutzt. Das spricht dafür, bis Q1 2027 mit Norizon zu überbrücken und den Eigenbau auf die neue Oberfläche auszurichten. Ein weiteres eigenständiges Tool hätte dieselben Probleme.
 - **Standardfälle** (Wartung) brauchen keine KI, sondern einen Button „alles in Ordnung“ mit Checkliste in der Reparaturverwaltung.
 - **Intern/extern ist auch ein Sicherheitsthema:** Die KI darf interne Infos nie in den externen Text mischen. Getrennte, strukturierte Felder; der externe Text wird vor der Weitergabe von einem Menschen bestätigt.
 - **Der Wert von Norizon** liegt laut Termin auch in der Gesprächsführung (wie Fragen gestellt werden, deterministischer geführter Modus). Das ist Fachwissen über die Fragen, nicht Technik, und beim Eigenbau nicht automatisch vorhanden.
@@ -127,11 +137,11 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 ## Offene Fragen
 
 - [ ] Welche SAGE-Variante ist im Einsatz (z. B. Sage 100 oder Sage X3)? Gibt es eine Schnittstelle für Serviceaufträge?
+- [ ] alkiBib: Wo liegt sie, was steht drin? Kandidat als Ziel für das Servicewissen oder ablösen?
 - [ ] Wie liegen Servicefälle heute in SAGE (eigenes Service-Modul, Auftrag, Vorgang)?
 - [ ] Testphase verlängerbar? API oder Export bei Norizon? Betrieb in eigener Azure-Umgebung möglich (laut Website)?
 - [ ] Welche Pflichtfelder und welches Format braucht Inside Sales?
-- [ ] Was ist die neue Reparaturverwaltung (SAGE-Modul oder eigene Software), und wann kommt sie?
-- [ ] Wer baut den Eigenbau: IT intern oder Gofore (über alkiAGENT)?
-- [ ] Gibt es einen AV-Vertrag mit Norizon? Die ca. 20 Beispielnotizen vorher anonymisieren (Kundendaten).
+- [ ] Lässt sich die Web-Oberfläche der neuen Reparaturverwaltung erweitern (eigene Komponenten, API), und wer entwickelt das Modul?
+- [ ] Wer baut den Eigenbau: IT intern (Kaylee) oder Gofore? Entscheidung, sobald der Norizon-Preis bekannt ist.
 - [ ] Firmenhandys oder Privatgeräte bei den Technikern?
 - [ ] Löschfrist für Sprachaufnahmen (mit Datenschutzbeauftragtem)
