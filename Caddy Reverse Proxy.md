@@ -161,7 +161,7 @@ In der Compose-Datei von pgAdmin den Abschnitt `ports:` entfernen, `docker compo
 
 ## Feste IP für Caddy (für X-Forwarded-For)
 
-*Vorschlag 2026-11-06, noch nicht umgesetzt.* Dienste hinter Caddy, die `X-Forwarded-For` auswerten, sollen **nur Caddy** als Proxy vertrauen, nicht dem ganzen Netz `proxy`. Sonst könnte jeder Container im Netz (pgAdmin, step-ca, …) falsche Client-IPs vortäuschen.
+*Umgesetzt 2026-11-06.* Dienste hinter Caddy, die `X-Forwarded-For` auswerten, sollen **nur Caddy** als Proxy vertrauen, nicht dem ganzen Netz `proxy`. Sonst könnte jeder Container im Netz (pgAdmin, step-ca, …) falsche Client-IPs vortäuschen.
 
 - Feste IPs gehen in Docker nur in Netzen mit **selbst festgelegtem Subnetz**. Das Netz `proxy` wurde ohne Subnetz angelegt und muss neu erstellt werden.
 - `--ip-range` begrenzt die automatische Vergabe auf die obere Hälfte. Die feste IP von Caddy kann so nie doppelt vergeben werden.
@@ -194,6 +194,13 @@ In `/opt/proxy/compose.yaml`:
 ```
 
 Im Dienst dann nur `172.20.0.10` als vertrauenswürdigen Proxy eintragen.
+
+### pgAdmin hinter Caddy
+
+pgAdmin vertraut Proxys nicht nach IP, sondern nach **Anzahl der Stufen** (Werkzeug ProxyFix). Standard laut Doku: `PROXY_X_FOR_COUNT = 1`, `PROXY_X_PROTO_COUNT = 0`, `PROXY_X_HOST_COUNT = 0`, `PROXY_X_PORT_COUNT = 1`, `PROXY_X_PREFIX_COUNT = 0`. Für eine Proxystufe passt das bereits.
+
+- Das Stufenmodell vertraut dem, der direkt verbindet. Deshalb muss pgAdmin **ohne eigenen Port** bleiben, sonst könnte jeder im Netz eine Client-IP vortäuschen.
+- Optional, damit pgAdmin weiß, dass außen HTTPS läuft: `PGADMIN_CONFIG_PROXY_X_PROTO_COUNT: 1` in `/opt/postgres/compose.yaml` (Umgebungsvariablen mit Präfix `PGADMIN_CONFIG_` überschreiben `config.py`).
 
 ## Stand docker01 (2026-11-06)
 
