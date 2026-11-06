@@ -154,7 +154,6 @@ Vorschlag:
 - [ ] Upgrade- und Rollback-Prozess für step-ca festlegen
 - [ ] Notfallablauf „Intermediate kompromittiert“ in den Notfallplan übernehmen ([[Offene Themen Onboarding#5. Notfallplan und Desasterplan]])
 - [ ] RDP-Zertifikatsprozess (bei Bedarf)
-- [ ] IST-Stand in alkiINFRA nachtragen (`docker01`, Container, DNS-Zone)
 
 ## Offene Fragen
 

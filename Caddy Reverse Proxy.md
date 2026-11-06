@@ -195,4 +195,3 @@ cd /opt/proxy && docker compose up -d
 - [ ] n8n und weitere Dienste hinter Caddy stellen
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)
 - [ ] Caddy ins [[Monitoring]]
-- [ ] IST-Stand in alkiINFRA nachtragen
