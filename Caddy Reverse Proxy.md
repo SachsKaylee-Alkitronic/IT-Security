@@ -11,7 +11,7 @@ tags: [it-security, caddy, reverse-proxy, tls, docker, pki]
 > [!summary] Kernaussage
 > **Caddy** nimmt auf `docker01` alle HTTPS-Anfragen an (Port 443) und leitet sie an die internen Docker-Dienste weiter. Die Zertifikate holt Caddy automatisch per ACME von der internen CA ([[PKI step-ca]]).
 > Die Dienste veröffentlichen **keine eigenen Ports**, sie sind nur über Caddy erreichbar.
-> Dienste hinter Caddy: **pgAdmin** (`pgadmin.internal.alkitronic.com`).
+> Dienste hinter Caddy: **pgAdmin** (`pgadmin.internal.alkitronic.com`), **n8n** (`n8n.internal.alkitronic.com`).
 
 ## Aufbau
 
@@ -40,10 +40,11 @@ step-ca  (im Netz "proxy" unter dem Alias pki.internal.alkitronic.com)
 | Proxy | `/opt/proxy/compose.yaml`, `/opt/proxy/Caddyfile` | `caddy` (`caddy:2.11.1`) |
 | Postgres | `/opt/postgres/compose.yaml` | `postgres` (18), `pgadmin` (`dpage/pgadmin4:9.19`, lauscht intern auf 5050) |
 | alkiINFRA | `/opt/alkiinfra/deploy/compose.yaml`, `deploy/.env` | `alkiinfra` (lauscht intern auf 3000) |
+| n8n | `/opt/n8n/compose.yaml`, `.env` | `n8n` (lauscht intern auf 5678, Datenbank auf `postgres`) |
 
 - `docker01` läuft mit Ubuntu Server 26.04.1 LTS.
-- Im Netz `proxy` hängen `caddy`, `step-ca`, `pgadmin` und `alkiinfra`. `postgres` hängt **nicht** darin.
-- Ein zweites gemeinsames Netz `postgres` (ohne feste IP-Bereiche) verbindet `postgres`, `pgadmin` und `alkiinfra`.
+- Im Netz `proxy` hängen `caddy`, `step-ca`, `pgadmin`, `alkiinfra` und `n8n`. `postgres` hängt **nicht** darin.
+- Ein zweites gemeinsames Netz `postgres` (ohne feste IP-Bereiche) verbindet `postgres`, `pgadmin`, `alkiinfra` und `n8n`.
 - Das Volume `caddy_data` enthält die privaten Schlüssel der Dienstzertifikate.
 - Die Image-Version von Caddy ist festgelegt, Updates werden bewusst eingespielt.
 
@@ -100,6 +101,10 @@ networks:
 
 pgadmin.internal.alkitronic.com {
 	reverse_proxy pgadmin:5050
+}
+
+n8n.internal.alkitronic.com {
+	reverse_proxy n8n:5678
 }
 ```
 
@@ -183,6 +188,7 @@ done
 cd /opt/proxy && docker compose down
 cd /opt/postgres && docker compose down
 cd /opt/alkiinfra && docker compose -f deploy/compose.yaml down
+cd /opt/n8n && docker compose down
 cd /opt/pki && docker compose down
 
 docker network rm proxy
@@ -191,12 +197,13 @@ docker network create --subnet 172.20.0.0/24 --ip-range 172.20.0.128/25 proxy
 cd /opt/pki && docker compose up -d
 cd /opt/postgres && docker compose up -d
 cd /opt/alkiinfra && docker compose -f deploy/compose.yaml up -d
+cd /opt/n8n && docker compose up -d
 cd /opt/proxy && docker compose up -d
 ```
 
 ## Offene Punkte
 
 - [ ] Automatische Erneuerung des pgAdmin-Zertifikats einmal im Log bestätigen
-- [ ] n8n und weitere Dienste hinter Caddy stellen
+- [x] n8n hinter Caddy stellen (2026-11-09, `N8N_PROXY_HOPS=1`, kein eigener Port)
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)
 - [ ] Caddy ins [[Monitoring]]
