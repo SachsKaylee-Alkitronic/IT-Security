@@ -11,7 +11,7 @@ tags: [it-security, caddy, reverse-proxy, tls, docker, pki]
 > [!summary] Kernaussage
 > **Caddy** nimmt auf `docker01` alle HTTPS-Anfragen an (Port 443) und leitet sie an die internen Docker-Dienste weiter. Die Zertifikate holt Caddy automatisch per ACME von der internen CA ([[PKI step-ca]]).
 > Die Dienste veröffentlichen **keine eigenen Ports**, sie sind nur über Caddy erreichbar.
-> Dienste hinter Caddy: **pgAdmin** (`pgadmin.internal.alkitronic.com`), **n8n** (`n8n.internal.alkitronic.com`).
+> Dienste hinter Caddy: **pgAdmin** (`pgadmin.internal.alkitronic.com`), **n8n** (`n8n.internal.alkitronic.com`), **Activepieces** (`activepieces.internal.alkitronic.com`).
 
 ## Aufbau
 
@@ -41,10 +41,11 @@ step-ca  (im Netz "proxy" unter dem Alias pki.internal.alkitronic.com)
 | Postgres | `/opt/postgres/compose.yaml` | `postgres` (18), `pgadmin` (`dpage/pgadmin4:9.19`, lauscht intern auf 5050) |
 | alkiINFRA | `/opt/alkiinfra/deploy/compose.yaml`, `deploy/.env` | `alkiinfra` (lauscht intern auf 3000) |
 | n8n | `/opt/n8n/compose.yaml`, `.env` | `n8n` (lauscht intern auf 5678, Datenbank auf `postgres`) |
+| Activepieces | `/opt/activepieces/compose.yaml`, `.env` | `activepieces` (lauscht intern auf 80, Datenbank auf `postgres`), eigener Dienst `redis` |
 
 - `docker01` läuft mit Ubuntu Server 26.04.1 LTS.
-- Im Netz `proxy` hängen `caddy`, `step-ca`, `pgadmin`, `alkiinfra` und `n8n`. `postgres` hängt **nicht** darin.
-- Ein zweites gemeinsames Netz `postgres` (ohne feste IP-Bereiche) verbindet `postgres`, `pgadmin`, `alkiinfra` und `n8n`.
+- Im Netz `proxy` hängen `caddy`, `step-ca`, `pgadmin`, `alkiinfra`, `n8n` und `activepieces`. `postgres` hängt **nicht** darin.
+- Ein zweites gemeinsames Netz `postgres` (ohne feste IP-Bereiche) verbindet `postgres`, `pgadmin`, `alkiinfra`, `n8n` und `activepieces`.
 - Das Volume `caddy_data` enthält die privaten Schlüssel der Dienstzertifikate.
 - Die Image-Version von Caddy ist festgelegt, Updates werden bewusst eingespielt.
 
@@ -105,6 +106,10 @@ pgadmin.internal.alkitronic.com {
 
 n8n.internal.alkitronic.com {
 	reverse_proxy n8n:5678
+}
+
+activepieces.internal.alkitronic.com {
+	reverse_proxy activepieces:80
 }
 ```
 
@@ -205,5 +210,6 @@ cd /opt/proxy && docker compose up -d
 
 - [ ] Automatische Erneuerung des pgAdmin-Zertifikats einmal im Log bestätigen
 - [x] n8n hinter Caddy stellen (2026-11-09, `N8N_PROXY_HOPS=1`, kein eigener Port)
+- [x] Activepieces hinter Caddy stellen (2026-11-09, kein eigener Port)
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)
 - [ ] Caddy ins [[Monitoring]]
