@@ -165,6 +165,7 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 - Wer reagiert außerhalb der Arbeitszeit?
 - Hat Windows Server bei uns Software Assurance? (Relevant für kostenlose Arc-Funktionen)
 - Zabbix Cloud: Kostet ein eigener Proxy extra? Funktionieren Webhooks an interne Ziele?
+- Zabbix Cloud: **AVV nach Art. 28 DSGVO** bei Zabbix anfragen (Stand 2026-11-10 nicht öffentlich auffindbar), **bevor** echte Daten angebunden werden. Bekannt: Anbieter Zabbix SIA (Riga, Lettland, lettisches Recht), Hosting bei AWS als Unterauftragsverarbeiter, Kundendaten in der gewählten Region (Frankfurt), Kontodaten in EU-Rechenzentren. Monitoring-Daten enthalten personenbezogene Daten (Benutzernamen, Gerätenamen wie „Laptop – Name“, IPs, Ereignisprotokolle).
 - Auf welchen Servern laufen MySQL und MSSQL?
 
 ## Quellen
@@ -178,3 +179,5 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 - [Zabbix Summit 2024 – Zabbix Cloud](https://assets.zabbix.com/files/events/2024/zabbix_summit_2024/day1/3_Dmitrijs_Lamberts.pdf)
 - [Zabbix Blog – What's new in Zabbix Cloud](https://blog.zabbix.com/you-asked-we-delivered-whats-new-in-zabbix-cloud/33608/)
 - [Zabbix API](https://www.zabbix.com/documentation/8.0/en/manual/api)
+- [Zabbix Cloud Privacy Policy](https://cloud.zabbix.com/privacy)
+- [Zabbix Cloud Terms of Service](https://cloud.zabbix.com/terms)
