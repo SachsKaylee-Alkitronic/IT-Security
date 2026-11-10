@@ -142,7 +142,7 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 3. [ ] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
 4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
 5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
-   - [ ] **AVV (Art. 28 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen.
+   - [ ] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Als Nachweis zu den TOMs zusätzlich den SOC-2-Type-II-Bericht und das ISO-27001-Zertifikat anfordern. Unterlagen an den Datenschützer geben.
 6. [ ] Pilotgruppe mit **6 Personen**, darunter IT und Geschäftsführung; danach Rollout pro Abteilung mit kurzer Schulung
    - Teilnehmende benennen und Pilotzeitraum festlegen
    - Für die Konten der Geschäftsführung vor dem Start prüfen, dass MFA aktiv ist (besonders schützenswerte Zugänge)
