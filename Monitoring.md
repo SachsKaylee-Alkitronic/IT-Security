@@ -76,12 +76,12 @@ Stand 2026-11-10, Listenpreise. Cloud-Preise sind Einstiegspreise, Speicher komm
 - 10 % Rabatt bei jährlicher Zahlung, 5 Tage kostenlos testen, Tarif jederzeit wechselbar
 - Region **Frankfurt** verfügbar
 - Support deckt nur die Plattform ab (Node anlegen, Zugang). Hilfe bei der Konfiguration kostet extra.
-- **API** (`api_jsonrpc.php`) vorhanden, Zugriff per IP-Filter auf „Frontend/API“ einschränkbar. Damit kann @alkiINFRA Hosts und Störungen abrufen (`host.get`, `problem.get`). Zabbix kann alkiINFRA nicht per Skript anstoßen, nur per Webhook (in der Testphase prüfen).
+- **API** (`api_jsonrpc.php`) vorhanden, Zugriff per IP-Filter auf „Frontend/API“ einschränkbar. Damit kann alkiINFRA Hosts und Störungen abrufen (`host.get`, `problem.get`). Zabbix kann alkiINFRA nicht per Skript anstoßen, nur per Webhook (in der Testphase prüfen).
 - Einschränkungen gegenüber On-Prem: keine Alert- und External-Skripte, keine Remote-Commands auf dem Server, keine SNMP-Traps auf dem Server-Node, ODBC auf dem Server nur für PostgreSQL und MySQL. Ohne Internetverbindung kein Monitoring.
 
 **Interne Systeme in der Cloud überwachen**
 - **Server mit Agent 2** (aktiver Modus): Der Agent verbindet sich von innen nach außen zur Cloud. Kein Proxy und keine eingehende Firewall-Regel nötig.
-- **Geräte ohne Agent** (Switches, USV, Drucker, Firewall, APs, Hyper-V über SNMP/ICMP): brauchen einen **lokalen Zabbix-Proxy**, z. B. als Container auf @docker01. Er fragt intern ab und schickt die Daten nach außen. Die Cloud unterstützt aktive und passive Proxies sowie Proxy-Gruppen. Ob ein eigener Proxy extra kostet: in der Testphase oder im Preisrechner prüfen.
+- **Geräte ohne Agent** (Switches, USV, Drucker, Firewall, APs, Hyper-V über SNMP/ICMP): brauchen einen **lokalen Zabbix-Proxy**, z. B. als Container auf docker01. Er fragt intern ab und schickt die Daten nach außen. Die Cloud unterstützt aktive und passive Proxies sowie Proxy-Gruppen. Ob ein eigener Proxy extra kostet: in der Testphase oder im Preisrechner prüfen.
 
 **On-Prem-Support (für selbst betriebenes Zabbix)**
 
