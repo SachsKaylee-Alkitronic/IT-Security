@@ -65,6 +65,6 @@ Wo möglich: statt neuem geteiltem Passwort auf persönliche Konten bzw. SSO (En
 - **AVV fehlt oder ist offen** laut Liste: Power Partners (Zugriff ja, AVV nein), MCS und FDI (AV/TOM im Juli 2025 angefordert, Status unbekannt), Bauknecht (DSB-Kontakt fehlt).
 - „Kamerasoftware Produktion/Warenausgang“: Liste fordert eine **DSFA** – ungeklärt.
 - IP-Liste: feste IP 192.168.0.90 „Marina Fisch – Feste IP RDP Homeoffice“. Stand 2026-11-11: keine DHCP-Reservierung, keine Portweiterleitung nach außen; Zugriff vermutlich über VPN, evtl. durch Umstieg auf Laptops entfallen. Offen: lokal fest konfiguriert und noch aktiv?
-- `webapi.alkitronic.com` (aus der Domain-Liste): antwortet mit IIS; Betreiber/Standort unbekannt.
+- `webapi.alkitronic.com` (aus der Domain-Liste) zeigt auf unsere öffentliche IP und antwortet mit einem IIS. Es gibt also eine Weiterleitung vom LANCOM auf einen internen IIS, Ziel unbekannt. → Portweiterleitungen im LANCOM inventarisieren: Was ist von außen erreichbar?
 - Infranor-Messstation: Admin-Oberfläche über unverschlüsseltes HTTP (Port 8080).
 - „Interne Prüfung zum Datenschutz“ wurde laut Spaltenüberschrift per „Check über Google/ChatGPT“ gemacht; die Speicherort- und Backup-Angaben der Cloud-Dienste sind daher allgemeine Herstellerangaben und nicht geprüft.
