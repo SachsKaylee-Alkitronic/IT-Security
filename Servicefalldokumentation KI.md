@@ -121,6 +121,7 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 - Eintrag im Verzeichnis der Verarbeitungstätigkeiten, Zugriffsregelung auf die Aufnahmen.
 
 ### Anbieter
+- **Azure Speech, Free-Tier F0** (Stand 11/2026, laut Microsoft-Doku): 5 Audiostunden STT pro Monat (Standard und Custom zusammen), **1 gleichzeitige Anfrage**, kein Batch und kein Fast Transcription, 1 Custom-Speech-Modell (wird nach 7 Tagen ohne Nutzung entfernt), TTS 0,5 Mio. Zeichen pro Monat bei 20 Anfragen pro 60 s. Limits nicht erhöhbar. Reicht für einen Prototyp, nicht für den Betrieb. Für den Betrieb S0 (nutzungsbasiert).
 - **AV-Verträge** mit STT- und LLM-Anbietern, Datenstandort klären.
 - Option für STT ohne Drittanbieter: selbst gehostetes Open-Source-Modell (z. B. Whisper). Das Audio verlässt dann das Haus nicht, das Vokabular lässt sich über einen Kontext-Prompt mitgeben.
 
