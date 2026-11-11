@@ -122,6 +122,9 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 
 ### Anbieter
 - **Azure Speech, Free-Tier F0** (Stand 11/2026, laut Microsoft-Doku): 5 Audiostunden STT pro Monat (Standard und Custom zusammen), **1 gleichzeitige Anfrage**, kein Batch und kein Fast Transcription, 1 Custom-Speech-Modell (wird nach 7 Tagen ohne Nutzung entfernt), TTS 0,5 Mio. Zeichen pro Monat bei 20 Anfragen pro 60 s. Limits nicht erhöhbar. Reicht für einen Prototyp, nicht für den Betrieb. Für den Betrieb S0 (nutzungsbasiert).
+- **Azure Speech S0, Preise** (Preisseite, Stand 11/2026, EUR): Echtzeit-STT Standard **0,898 €/h**, Custom **1,078 €/h** (Abrechnung pro Sekunde). Endpoint-Hosting für Custom-Modelle wird zusätzlich berechnet, Preis auf der Seite nicht angezeigt. Batch und Fast Transcription ohne Preisangabe. Commitment Tiers erst ab 2.000 h/Monat (ab ca. 1.436 €), für uns irrelevant.
+  - Beispiel 15 h/Monat: ca. 13,50 € (Standard) bzw. 16,20 € (Custom). **STT ist kein relevanter Kostenfaktor.** Der TCO wird von Entwicklung, Wartung und Betrieb bestimmt.
+  - Voice Live (Echtzeit-Sprachdialog) wird nicht benötigt, da Rückfragen asynchron laufen. TTS ebenfalls nicht.
 - **AV-Verträge** mit STT- und LLM-Anbietern, Datenstandort klären.
 - Option für STT ohne Drittanbieter: selbst gehostetes Open-Source-Modell (z. B. Whisper). Das Audio verlässt dann das Haus nicht, das Vokabular lässt sich über einen Kontext-Prompt mitgeben.
 
