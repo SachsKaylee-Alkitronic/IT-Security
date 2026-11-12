@@ -1,0 +1,116 @@
+---
+title: CyberRisikoCheck nach DIN SPEC 27076
+datum: 2026-11-12
+autor: Kaylee Sachs (IT)
+status: Vorgespräch geführt, Entscheidung zur Durchführung offen
+tags: [it-security, cyberrisikocheck, din-spec-27076, bsi, förderung, protokoll]
+---
+
+# CyberRisikoCheck (CRC) nach DIN SPEC 27076
+
+Kostenfreies, strukturiertes Assessment des IT-Sicherheitsniveaus für Klein- und Kleinstunternehmen (bis 50 MA), angeboten über das **Enterprise Europe Network (EEN)** bei **Bayern Innovativ**. Ergebnis ist ein BSI-Bericht mit Scoring, Handlungsempfehlungen und Hinweisen auf Förderprogramme.
+
+Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pdf|Folien Kurzvorstellung]] · [[Anhänge/CyberRisikoCheck/Datenschutzrechtliche_Hinweise_CRC.pdf|Datenschutzhinweise]]
+
+> [!summary] Auf einen Blick
+> - Vorgespräch am 12.11.2026 geführt.
+> - **Guter Startpunkt, kein Audit:** keine technische Tiefenprüfung; auch volle Erfüllung bedeutet keinen umfassenden Schutz.
+> - **Nächster Schritt:** intern entscheiden, dann Termin für den Haupttermin bei Fr. Hußnätter anfragen (online, **ab KW 10/2027**, 2. Märzwoche).
+> - **Pflicht:** Geschäftsführung (Hr. Kipfelsberger) muss dabei sein, externer IT-Dienstleister erwünscht.
+> - **Förderung:** Digitalbonus Bayern für daraus abgeleitete *neue* Maßnahmen.
+
+## Vorgespräch 12.11.2026
+
+**Bayern Innovativ / EEN**
+- Anne-Marie Hußnätter – seit Oktober fest bei EEN, neu im Thema CyberRisikoCheck
+- Robin Hesch – seit 2017 bei Bayern Innovativ (dort als Student angefangen), EEN; der CRC läuft über das EEN
+
+**alkitronic**
+- Kaylee Sachs – IT-Managerin
+- Kreiti – Compliance-Manager, Datenschutz, SAGE-Key-User *(siehe offene Fragen)*
+- Philipp Textor – Marketingleiter, Key User Webseite
+- Andi – Leiter Customer Service; KI-Erfahrung, Ansprechpartner für AVV
+
+### Rahmen
+- EEN: weltweit größtes Unterstützungsnetzwerk für KMU, EU-kofinanziert (581 Organisationen, 53 Länder, 182,5 Mio. € für 3 Jahre).
+- 27 Anforderungen in 6 Dimensionen:
+  1. Organisation & Sensibilisierung
+  2. Identitäts- & Berechtigungsmanagement
+  3. Datensicherung
+  4. Patch- und Änderungsmanagement
+  5. Schutz vor Schadprogrammen
+  6. IT-Systeme und Netzwerke
+- Erhebung als **Interview**; neben Technik viele Fragen zu Struktur und Verantwortlichkeiten → deshalb GF oder Vertretung **verpflichtend** (Verantwortung, von der SPEC vorgeschrieben).
+- Externer Dienstleister empfohlen, um „die andere Seite“ zu hören.
+
+### Ablauf
+| # | Schritt | Dauer | Status |
+|---|---|---|---|
+| 1 | Vorgespräch & Vorbereitung | ca. 1 h | erledigt 12.11.2026 |
+| 2 | Assessment (Haupttermin, online) | max. 3 h | offen, ab KW 10/2027 |
+| 3 | Report & Analyse (durch Bayern Innovativ) | – | – |
+| 4 | Ergebnisbesprechung & Aktionsplan | ca. 1–1,5 h, eigener Termin | – |
+| 5 | Optional: Follow-up nach 3–4 Monaten | ca. 1 h | – |
+
+### Unternehmensdaten (fürs Erstgespräch)
+- Unternehmen: alki TECHNIK GmbH, **35 MA**, alle mit eigenem Endgerät
+- Verantwortlicher GF: Hr. Kipfelsberger *(Vorname bestätigen)*
+- Branche: Entwicklung, Produktion und Vertrieb von Schraubsystemen; ca. 70–80 % des Umsatzes Eigenentwicklung/-produktion
+- **WZ-Code (WZ 2008): noch zu klären**
+- IT-Sicherheitsorganisation: IT-Managerin intern, Tagesgeschäft über externe Dienstleister (v. a. MCS)
+
+## Vorbereitung Haupttermin
+
+Die Unterlagen dienen „zur eigenen Information“ im Interview – sie werden nicht eingereicht. Wo nichts existiert, ist das ein ehrliches Ergebnis, kein Grund zum Verschieben.
+
+| # | Benötigt | Stand bei uns | Bezug im Vault |
+|---|---|---|---|
+| 1 | Back-up-Konzepte | nur PKI-Backup-Konzept; Gesamtkonzept liegt bei MCS, Details offen | [[PKI step-ca Betrieb]], [[Offene Themen Onboarding]] |
+| 2 | Sicherheitsrichtlinien | ? | [[Claude Team Härtung]] (KI-Richtlinie) |
+| 3 | Vertraulichkeitserklärungen | ? (Arbeitsverträge/HR, Dienstleister-AVV teils offen) | [[Passwort-Rotation Altlisten]] |
+| 4 | Betriebsanweisungen für die IT | ? | [[PKI step-ca Betrieb]] |
+| 5 | Notfallpläne | nur USV und Notfallkonto | [[USV Stromversorgung]], [[Offene Themen Onboarding]] |
+| 6 | Rollenkonzepte | ? | – |
+| 7 | Zugriffs- und Zutrittsrechte | ? | [[Passwort-Rotation Altlisten]] (Zugangsliste) |
+| 8 | Übersicht Hard- und Software | weitgehend in alkiINFRA (IST) | alkiINFRA |
+| 9 | Mitarbeitertrainings & Awareness | ? | – |
+
+Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
+
+### Teilnehmerkreis (Vorschlag, zu bestätigen)
+- Geschäftsführung: Hr. Kipfelsberger (Pflicht)
+- IT: Kaylee Sachs
+- Externer IT-Dienstleister: MCS?
+- Compliance/Datenschutz: Kreiti
+- ggf. weitere Fachabteilungen
+
+## Förderung
+
+- **EEN stellt keine Anträge**, gibt nur Empfehlungen.
+- **Digitalbonus Bayern** (laut Gespräch bis Ende 2027): Zuschuss bis **50 %** der förderfähigen Ausgaben für Digitalisierung und IT-Sicherheit.
+  - Standard: bis 7.500 € · Digitalbonus Plus: bis 30.000 €
+  - Nur für **Neueinführungen** (z. B. neues Firewall-Konzept), **keine** Ersatzbeschaffung oder Updates.
+  - Darüber sind auch Zertifizierungen förderfähig.
+- **Förderlotse Bayern Innovativ:** kostenfreie Erstberatung zu Förderprogrammen (Land, Bund, EU); zusätzlich Förderfinder zur Selbstrecherche.
+- Kandidaten aus laufenden Projekten prüfen (Neueinführung!): [[Monitoring]], [[Passwort Manager Recherche|Passwortmanager]], ggf. Firewall-/Netzkonzept.
+
+## Datenschutz
+
+- BSI und CRC-Berater sind **gemeinsam Verantwortliche** (Art. 26 DSGVO).
+- Verarbeitet werden Name der verantwortlichen GF und bis zu 5 weitere IT-Sicherheits-Beteiligte, ggf. Namen in Bemerkungsfeldern.
+- Befragungsplattform: SUXEDO GmbH & Co. KG als Auftragsverarbeiter des BSI.
+- Keine Übermittlung in Drittländer durch das BSI; **automatische Löschung nach 40 Tagen**.
+- Teilnahme an EEN-Leistungen = Zustimmung zu den Nutzungsbedingungen der EEN-Services von Bayern Innovativ.
+- Haftung: Ergebnis rein empfehlend, BSI haftet nicht für Korrektheit/Vollständigkeit.
+
+## Nächste Schritte
+- [ ] Intern entscheiden (GF), ob der CRC durchgeführt wird
+- [ ] Teilnehmerkreis festlegen, MCS anfragen
+- [ ] Termin bei Fr. Hußnätter vereinbaren (ab KW 10/2027)
+- [ ] WZ-Code klären
+- [ ] Unterlagen 1–9 sichten bzw. Lücken ehrlich dokumentieren
+- [ ] Förderlotse für Digitalbonus kontaktieren, sobald Maßnahmen feststehen
+
+## Offene Fragen
+- Rolle von Kreiti: Notiz „Geschäftsführer seit einem Jahr bei Vollnhals“ – ist Kreiti GF bei Vollnhals, und wie steht alki TECHNIK zu Vollnhals?
+- Gehört alki TECHNIK zu einem Unternehmensverbund? Relevant für die KMU-Einstufung (max. 50 MA) bei CRC und Digitalbonus.
