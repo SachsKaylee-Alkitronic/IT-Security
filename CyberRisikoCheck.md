@@ -27,7 +27,7 @@ Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pd
 
 **alkitronic**
 - Kaylee Sachs – IT-Managerin
-- Kreiti – Compliance-Manager, Datenschutz, SAGE-Key-User *(siehe offene Fragen)*
+- Kreiti – Compliance-Manager, Datenschutzbeauftragter der alki TECHNIK, SAGE-Key-User; zugleich GF der Schwesterfirma Vollnhals
 - Philipp Textor – Marketingleiter, Key User Webseite
 - Andi – Leiter Customer Service; KI-Erfahrung, Ansprechpartner für AVV
 
@@ -54,10 +54,20 @@ Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pd
 
 ### Unternehmensdaten (fürs Erstgespräch)
 - Unternehmen: alki TECHNIK GmbH, **35 MA**, alle mit eigenem Endgerät
-- Verantwortlicher GF: Hr. Kipfelsberger *(Vorname bestätigen)*
+- Unternehmensverbund: Die Holding der alki TECHNIK hat Vollnhals gekauft, beide sind Schwesterunternehmen. Im Verbund knapp unter 50 MA – Teilnahmeberechtigung im Vorgespräch geklärt.
+- Verantwortlicher GF: Alexander Kipfelsberger
 - Branche: Entwicklung, Produktion und Vertrieb von Schraubsystemen; ca. 70–80 % des Umsatzes Eigenentwicklung/-produktion
 - **WZ-Code (WZ 2008): noch zu klären**
 - IT-Sicherheitsorganisation: IT-Managerin intern, Tagesgeschäft über externe Dienstleister (v. a. MCS)
+
+### WZ-Code – Kandidaten (Bestätigung durch Buchhaltung ausstehend)
+Verbindlich ist der Code, unter dem wir bereits geführt werden (z. B. im Schreiben der Bundesagentur für Arbeit zur Betriebsnummer oder in IHK-/Statistik-Meldungen). Seit 2025 gibt es die WZ 2025; der CRC fragt nach WZ 2008.
+
+| WZ 2008 | Bezeichnung | Passt, wenn … |
+|---|---|---|
+| **28.24** | Herstellung von handgeführten Werkzeugen mit Motorantrieb | Schwerpunkt auf hydraulischen, pneumatischen oder elektrischen Schraubern – wahrscheinlichster Kandidat |
+| 28.12 | Herstellung von hydraulischen und pneumatischen Komponenten und Systemen | Hydraulikaggregate/Pumpen den Umsatz dominieren |
+| 25.73 | Herstellung von Werkzeugen | Schwerpunkt auf manuellen Werkzeugen (z. B. Drehmomentvervielfältiger ohne Antrieb) |
 
 ## Vorbereitung Haupttermin
 
@@ -78,9 +88,9 @@ Die Unterlagen dienen „zur eigenen Information“ im Interview – sie werden 
 Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
 
 ### Teilnehmerkreis (Vorschlag, zu bestätigen)
-- Geschäftsführung: Hr. Kipfelsberger (Pflicht)
+- Geschäftsführung: Alexander Kipfelsberger (Pflicht)
 - IT: Kaylee Sachs
-- Externer IT-Dienstleister: MCS?
+- Externer IT-Dienstleister: MCS
 - Compliance/Datenschutz: Kreiti
 - ggf. weitere Fachabteilungen
 
@@ -107,10 +117,6 @@ Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
 - [ ] Intern entscheiden (GF), ob der CRC durchgeführt wird
 - [ ] Teilnehmerkreis festlegen, MCS anfragen
 - [ ] Termin bei Fr. Hußnätter vereinbaren (ab KW 10/2027)
-- [ ] WZ-Code klären
+- [ ] WZ-Code bei der Buchhaltung bestätigen lassen (Kandidaten oben)
 - [ ] Unterlagen 1–9 sichten bzw. Lücken ehrlich dokumentieren
 - [ ] Förderlotse für Digitalbonus kontaktieren, sobald Maßnahmen feststehen
-
-## Offene Fragen
-- Rolle von Kreiti: Notiz „Geschäftsführer seit einem Jahr bei Vollnhals“ – ist Kreiti GF bei Vollnhals, und wie steht alki TECHNIK zu Vollnhals?
-- Gehört alki TECHNIK zu einem Unternehmensverbund? Relevant für die KMU-Einstufung (max. 50 MA) bei CRC und Digitalbonus.
