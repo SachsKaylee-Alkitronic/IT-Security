@@ -150,7 +150,8 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
    - [x] „Signierte Assertions erwarten“ aktiviert und getestet
    - [x] Bitwarden-Richtlinie „Zweistufige Anmeldung erforderlich“ aktiviert
    - [ ] Klären: Bitwarden-2FA-Richtlinie wieder deaktivieren und MFA über Microsoft erzwingen (Bitwarden rät bei reinem SSO von der Richtlinie ab); Bitwarden-2FA nur für Owner/Admins pro Konto
-   - [ ] SCIM-Bereitstellung aus Entra einrichten (in derselben Unternehmensanwendung): Zuordnung `externalId` → `objectId` **vor** der ersten Synchronisierung anpassen, automatische Einladungen aus, nur zugewiesene Benutzer synchronisieren. Hauptnutzen: Konten werden beim Deaktivieren in Entra automatisch in Bitwarden gesperrt. Gruppen-Sync erst mit Entra ID P1 (siehe 6.)
+   - [x] SCIM-Bereitstellung aus Entra eingerichtet (2026-11-12): `externalId` ← `objectId` (Rang 1), `userName` ← `mail` (Rang 2). Zuweisung über die Entra-Gruppe „Bitwarden Zugriff“, die automatisch als Gruppe in Bitwarden angelegt wurde.
+   - [ ] Später (nach [[M365 Lizenzbereinigung]], wenn alle Entra ID P1 haben): Abteilungsgruppen in Entra anlegen, der App zuweisen und in Bitwarden mit den Sammlungen verknüpfen. Dann reicht die Gruppenmitgliedschaft in Entra für Zugriff und Rechte. Bis dahin ist die Gruppenzuweisung lizenzrechtlich nur für Nutzer mit P1 sauber.
 4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
 5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
    - [x] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Unterlagen an den Datenschützer geben. Optional (vom Datenschützer nicht gefordert): ISO-27001-Zertifikat bzw. SOC-2-Type-II-Bericht als unabhängiger Nachweis zu den TOMs.
