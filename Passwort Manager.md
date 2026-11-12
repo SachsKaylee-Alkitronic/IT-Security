@@ -1,7 +1,7 @@
 ---
 title: Passwort Manager
 datum: 2026-10-16
-aktualisiert: 2026-11-03
+aktualisiert: 2026-11-12
 autor: Kaylee Sachs (IT)
 status: Angenommen (2026-11-03)
 tags:
@@ -144,12 +144,17 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 1. [x] Projektentscheidung: angenommen am 2026-11-03 (Empfehlung: Bitwarden Enterprise)
 2. [ ] MFA-Status in Entra prüfen und ggf. Sicherheitsstandards aktivieren
 3. [x] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
-   - [ ] SSO: Enterprise Application in Entra einrichten. **Blockiert** (Stand 2026-11-12): Admin-Zugriff auf den Entra-Tenant bei MCS angefordert, Rückmeldung steht aus.
+   - [x] SSO: Enterprise Application „Bitwarden SSO“ in Entra eingerichtet (SAML 2.0, Namens-ID `user.objectid` / Beständig, Entschlüsselung über vertrauenswürdige Geräte), 2026-11-12.
+   - [x] Anmeldung per SSO getestet; bestehendes Bitwarden-Konto wurde über die E-Mail-Adresse verknüpft
+   - [x] Domain `alkitronic.com` in Bitwarden verifiziert; SSO-Kennung: `alkitronic` (muss wegen der verifizierten Domain nicht eingegeben werden)
+   - [x] „Signierte Assertions erwarten“ aktiviert und getestet
+   - [x] Bitwarden-Richtlinie „Zweistufige Anmeldung erforderlich“ aktiviert
 4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
 5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
    - [x] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Unterlagen an den Datenschützer geben. Optional (vom Datenschützer nicht gefordert): ISO-27001-Zertifikat bzw. SOC-2-Type-II-Bericht als unabhängiger Nachweis zu den TOMs.
      - Stand 2026-11-12: AVV und TOMs von Bitwarden **erhalten**, Prüfung durch den Datenschützer (Kreiti) läuft.
 6. [ ] Pilotgruppe mit **6 Personen**, darunter IT und Geschäftsführung; danach Rollout pro Abteilung mit kurzer Schulung
+   - [x] Pilotgruppe in Entra der App zugewiesen (2026-11-12)
    - Teilnehmende benennen und Pilotzeitraum festlegen
    - Für die Konten der Geschäftsführung vor dem Start prüfen, dass MFA aktiv ist (besonders schützenswerte Zugänge)
    - Feedback der Pilotgruppe vor dem Rollout auswerten
