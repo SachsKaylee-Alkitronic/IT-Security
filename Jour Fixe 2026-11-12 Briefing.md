@@ -8,11 +8,12 @@ tags: [jour-fixe, briefing]
 
 # Briefing IT Jour Fixe – 12.11.2026
 
-Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Security-Vault und Notizen.
+Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Security-Vault, Notizen und erledigte Asana-Aufgaben.
 
 > [!summary] Auf einen Blick
 > - **Neu & dringend:** Altlisten mit Klartext-Passwörtern gefunden, für alle Mitarbeitenden lesbar → Projekt [[Passwort-Rotation Altlisten]] gestartet.
 > - **In Betrieb:** Caddy Reverse Proxy mit Zertifikaten der internen CA (pgAdmin, n8n, Activepieces).
+> - **Blocker:** Bitwarden-SSO wartet auf Entra-Admin-Zugriff von MCS.
 > - **Im Test:** n8n und Activepieces auf docker01 (Automatisierung für einen Kollegen).
 > - **Entscheidungsreif vorbereitet:** Monitoring – Zabbix Cloud vs. On-Prem.
 > - **Servicefalldoku:** Norizon-Termin ausgewertet, Empfehlung: mit Norizon bis zur neuen Reparaturverwaltung (Q1 2027) überbrücken.
@@ -33,9 +34,12 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 
 ## 2. Passwortmanager Bitwarden
 
-- Neuer offener Schritt: **AVV inkl. TOMs** mit Bitwarden abschließen (kein Self-Service-AVV, Anfrage über Account Executive). ISO 27001 / SOC 2 als optionaler Nachweis (vom Datenschützer nicht gefordert).
-- Organisation wird eingerichtet: SSO über Entra (SAML 2.0), vertrauenswürdige Geräte.
+- **AVV und TOMs von Bitwarden erhalten**, Prüfung läuft beim Datenschützer (Kreiti).
+- Organisation wird eingerichtet: SSO über Entra (SAML 2.0), vertrauenswürdige Geräte. DNS-Schritt erledigt (Asana, 09.11.).
+- **Blocker:** Für die Enterprise Application in Entra fehlt der Admin-Zugriff auf den Tenant. Bei MCS angefordert (10.11.), Rückmeldung steht aus.
 - Pilot: 6 Personen inkl. Geschäftsführung, 4 Wochen.
+
+**Für den Jour Fixe:** Admin-Zugriff Entra bei MCS nachhaken.
 
 ## 3. PKI & Caddy Reverse Proxy (06.11.)
 
@@ -77,7 +81,27 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 
 **Für den Jour Fixe:** Norizon-Preis bekannt? Testphase verlängert?
 
-## 7. Sonstiges
+## 7. Erledigt laut Asana (05.–12.11.)
+
+**IT-Security**
+- **SPF-Records überarbeitet** (06.11.), Waldemar informiert.
+- **CyberRisikoCheck (BSI):** Kontakt aufgenommen, Termin vereinbart (laut Kommentar vom 09.11. „Mittwoch“). Neue Unteraufgaben angelegt: weiterverfolgen ja/nein, durchführen, Maßnahmen planen, Folgetermin.
+- **Passwortmanager:** Vorentscheidungen abgehakt (Bedarf, Nutzerkreis, Self-Hosting vs. SaaS, Lösung), DNS erledigt, Admin-Zugriff bei MCS angefordert.
+- **EDV Übersicht Steckbrief IT** durchgelesen → Auslöser für die [[Passwort-Rotation Altlisten]].
+- **SSH-/Zugangsdaten zum Server** erhalten (09.11.).
+- **Zugangsdaten Webseite** geklärt (10.11.).
+- **Cyber Frühschoppen:** Bedarf geklärt.
+
+**Organisation / Sonstiges**
+- **Termin Ziegler** (Ausweichbüro für 2–4 Monate während des Umbaus): wahrgenommen, Vorbereitung eingeschätzt.
+- **Empfang:** Frage nach künftiger IT-Lösung am Empfang abgeschlossen (09.11.).
+- Headset-Empfehlung von Andi mit Christoph bestellt, Termin mit Tatjana nachgeholt.
+- Onboarding: Unterschriften im Einarbeitungsplan nachgetragen (Marina Fisch, Kreiti, Martin, Angi).
+
+**Zur Info, andere Teams**
+- „Finalisierung Gofore Lösung“ (ALKI Wissens- und KI-Plattform, Andreas Breu) am 11.11. abgeschlossen. Relevant für den alkiAGENT und die Servicefalldoku (fehlende Berechtigungsprüfung).
+
+## 8. Sonstiges
 
 - Vault-Pflege: Obsidian-Plugins/Graph in `.gitignore`, einheitliche Zeilenenden (LF).
 
@@ -87,7 +111,9 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 |---|---|---|
 | Altlisten | Zugriff auf Originale beschränken, Rotation planen | IT, MCS |
 | Altlisten | `webapi`-IIS und LANCOM-Portweiterleitungen klären | IT / MCS |
-| AVV | Bitwarden, Zabbix, Power Partners, MCS, FDI | IT / Datenschutz |
+| Bitwarden | Entra-Admin-Zugriff für Enterprise App | MCS |
+| AVV | Bitwarden (in Prüfung bei Kreiti), Zabbix, Power Partners, MCS, FDI | IT / Datenschutz |
+| CyberRisikoCheck | Weiterverfolgen? Durchführung planen | IT |
 | Monitoring | Cloud vs. On-Prem – Test starten | IT |
 | Automatisierung | n8n vs. Activepieces, Ressourcen docker01 | IT + Kollege |
 | Servicefalldoku | Norizon-Preis, Verlängerung, Build-Entscheidung | Customer Service, IT |
