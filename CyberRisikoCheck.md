@@ -102,7 +102,7 @@ Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
   - Nur für **Neueinführungen** (z. B. neues Firewall-Konzept), **keine** Ersatzbeschaffung oder Updates.
   - Darüber sind auch Zertifizierungen förderfähig.
 - **Förderlotse Bayern Innovativ:** kostenfreie Erstberatung zu Förderprogrammen (Land, Bund, EU); zusätzlich Förderfinder zur Selbstrecherche.
-- Kandidaten aus laufenden Projekten prüfen (Neueinführung!): [[Monitoring]], [[Passwort Manager Recherche|Passwortmanager]], ggf. Firewall-/Netzkonzept.
+- Kandidaten aus laufenden Projekten prüfen (Neueinführung!): [[Monitoring]], [[Passwort Manager|Passwortmanager]], ggf. Firewall-/Netzkonzept.
 
 ## Datenschutz
 

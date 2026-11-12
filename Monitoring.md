@@ -15,6 +15,8 @@ tags: [it-security, monitoring, zabbix, defender, azure]
 > - **Sicherheit** mit **Defender for Business** auf Clients und Servern (kommt mit [[M365 Lizenzbereinigung|Business Premium]]).
 > - **Azure Monitor** ist vorerst nicht vorgesehen. Neu bewerten, sobald mehr in Azure läuft oder Sentinel kommt.
 >
+> **Jour Fixe 2026-11-12:** Zabbix wird als sinnvoll gesehen. Vor der Umsetzung soll ein **IT-Fahrplan** mit allen großen geplanten Änderungen erstellt werden, in den das Monitoring eingeordnet wird.
+>
 > **Neu (2026-11-10):** Statt self-hosted wird auch **Zabbix Cloud mit lokalem Proxy** geprüft, siehe [[#Zabbix Cloud vs. On-Prem]].
 
 ## Anlass

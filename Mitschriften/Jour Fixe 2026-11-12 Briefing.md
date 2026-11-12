@@ -16,6 +16,7 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 > - **Blocker:** Bitwarden-SSO wartet auf Entra-Admin-Zugriff von MCS.
 > - **Im Test:** n8n und Activepieces auf docker01 (Automatisierung für einen Kollegen).
 > - **Entscheidungsreif vorbereitet:** Monitoring – Zabbix Cloud vs. On-Prem.
+> - **alkiAGENT:** Berechtigungsprüfung umgesetzt; offen sind OpenAI-kompatibler Endpoint (bei Gofore angefragt) und Token-Kosten über MCS.
 > - **Servicefalldoku:** Norizon-Termin ausgewertet, Empfehlung: mit Norizon bis zur neuen Reparaturverwaltung (Q1 2027) überbrücken.
 
 ## 1. Passwort-Rotation Altlisten (neu, 11.11.)
@@ -53,6 +54,7 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 
 - **n8n** als Testinstallation für einen Kollegen (`n8n.internal.alkitronic.com`). Community Edition bewertet: kein Teilen, kein SSO, keine Rollen. Business ca. 667 €/Monat. Checkliste für Produktivbetrieb erstellt – wichtigster Punkt: **Isolation** von PKI und alkiINFRA.
 - **Activepieces** zum Vergleich installiert (`activepieces.internal.alkitronic.com`). Härtung (Sandbox, Strict Network), kein pgvector nötig (Wissen liegt im alkiAGENT).
+- docker01 ist ein **neuer Server**, ursprünglich eigens für n8n und die PKI erstellt. Die Checkliste empfiehlt für den Produktivbetrieb aber, n8n von der PKI zu trennen.
 - Risiko: docker01 hat nur 2 vCPU / 4 GB / 30 GB – Activepieces empfiehlt das allein.
 - Regel im Test: **keine produktiven Zugangsdaten**.
 
@@ -75,11 +77,19 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 - Hauptziel laut Termin: **Rückfragen minimieren, schneller dokumentieren**. Rückfragen aus dem Büro nur ca. 1/Tag – Gewinn eher bei Dokumentationszeit.
 - Hürden sind überwiegend keine KI-Themen (Login, extra Tab, Standardfälle).
 - **Empfehlung:** bis zur neuen Reparaturverwaltung (SAGE-Modul, Q1 2027) mit Norizon überbrücken, Eigenbau dort einbetten (Entra-SSO).
-- Risiko alkiAGENT: von Gofore betrieben, **keine Berechtigungsprüfung** nach der Teams-App.
+- alkiAGENT: **Berechtigungsprüfung inzwischen implementiert** – Rechte werden aus dem Teams-Account übernommen und angewendet, von uns getestet. Das bisher größte Risiko für den Eigenbau ist damit entschärft. Betrieb weiterhin durch Gofore.
 - Azure Speech gerechnet: STT ~0,90 €/h, bei 15 h/Monat ~14 € → **kein relevanter Kostenfaktor**; TCO bestimmt durch Entwicklung/Betrieb.
 - Wer baut (Kaylee oder Gofore): Entscheidung nach Norizon-Preis.
 
 **Für den Jour Fixe:** Norizon-Preis bekannt? Testphase verlängert?
+
+## 6a. alkiAGENT / Gofore
+
+- **Erledigt:** Berechtigungsprüfung implementiert. Rechte kommen aus dem Teams-Account und werden angewendet; von uns getestet.
+- **Neu offen:** Wir haben bei Gofore Zugriff auf einen **OpenAI-kompatiblen Endpoint** für die Wissens-KI angefordert, Rückmeldung steht aus.
+- **Offen (Kosten):** Die KI-Token-Kosten werden **über MCS abgerechnet**. Zu klären: Was kostet es, und berechnet MCS einen **Aufschlag**?
+
+**Für den Jour Fixe:** Stand der Endpoint-Anfrage bei Gofore? Wer klärt die Token-Abrechnung mit MCS?
 
 ## 7. Erledigt laut Asana (05.–12.11.)
 
@@ -99,7 +109,7 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 - Onboarding: Unterschriften im Einarbeitungsplan nachgetragen (Marina Fisch, Kreiti, Martin, Angi).
 
 **Zur Info, andere Teams**
-- „Finalisierung Gofore Lösung“ (ALKI Wissens- und KI-Plattform, Andreas Breu) am 11.11. abgeschlossen. Relevant für den alkiAGENT und die Servicefalldoku (fehlende Berechtigungsprüfung).
+- „Finalisierung Gofore Lösung“ (ALKI Wissens- und KI-Plattform, Andreas Breu) am 11.11. abgeschlossen. Teil davon: Berechtigungsprüfung im alkiAGENT umgesetzt (siehe 6a).
 
 ## 8. Sonstiges
 
@@ -113,6 +123,8 @@ Zeitraum: seit dem letzten Jour Fixe am 05.11.2026. Grundlage: Commits im IT-Sec
 | Altlisten | `webapi`-IIS und LANCOM-Portweiterleitungen klären | IT / MCS |
 | Bitwarden | Entra-Admin-Zugriff für Enterprise App | MCS |
 | AVV | Bitwarden (in Prüfung bei Kreiti), Zabbix, Power Partners, MCS, FDI | IT / Datenschutz |
+| alkiAGENT | OpenAI-kompatibler Endpoint (bei Gofore angefordert) | Gofore |
+| alkiAGENT | Token-Kosten über MCS: Höhe, Aufschlag? | IT / MCS |
 | CyberRisikoCheck | Weiterverfolgen? Durchführung planen | IT |
 | Monitoring | Cloud vs. On-Prem – Test starten | IT |
 | Automatisierung | n8n vs. Activepieces, Ressourcen docker01 | IT + Kollege |

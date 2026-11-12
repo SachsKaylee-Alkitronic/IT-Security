@@ -105,7 +105,7 @@ Relevant sind Postfächer, die sich **40–50 GB** nähern. Die müssen vor dem 
 
 ## 5. Reihenfolge
 
-1. Passwortmanager einführen ([[Passwort Manager Recherche]])
+1. Passwortmanager einführen ([[Passwort Manager]])
 2. Kontenbereinigung: Anmeldungen sperren, Leichen entfernen, Gäste prüfen. Kostet nichts und sofort möglich.
 3. Lizenzumstellung auf Business Premium (zum Vertragsende)
 4. Bedingter Zugriff für alle, danach Intune-Einführung

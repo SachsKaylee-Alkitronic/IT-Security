@@ -45,7 +45,7 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 
 ### 2. Zugangsdaten und Konten
 - [ ] Pro angebundenem System ein eigenes technisches Konto mit minimalen Rechten, keine persönlichen und keine Admin-Konten
-- [ ] Diese Konten im [[Passwort Manager Recherche|Passwortmanager]] dokumentieren
+- [ ] Diese Konten im [[Passwort Manager|Passwortmanager]] dokumentieren
 - [ ] 2FA für alle n8n-Benutzer
 - [ ] n8n-Konten in die Offboarding-Checkliste aufnehmen
 

@@ -9,7 +9,7 @@ tags: [it-security, passwoerter, rotation, passwortmanager]
 
 > [!summary] Kernaussage
 > In zwei alten IT-Dokumentationen (letzte Pflege Q2/2026) standen Passwörter **im Klartext**, und **jeder Mitarbeitende hat Zugriff** auf diese Dateien.
-> Alle dort genannten Passwörter gelten als **kompromittiert** und werden rotiert. Die neuen Passwörter landen direkt im Passwortmanager ([[Passwort Manager Recherche]]).
+> Alle dort genannten Passwörter gelten als **kompromittiert** und werden rotiert. Die neuen Passwörter landen direkt im Passwortmanager ([[Passwort Manager]]).
 
 ## 1. Anlass
 

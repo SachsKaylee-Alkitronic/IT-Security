@@ -51,7 +51,7 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 ## SOLL: Geplanter Eigenbau
 
 - KI läuft über den **alkiAGENT** und kann so Unternehmenswissen einbeziehen.
-  - alkiAGENT (laut alkiINFRA): Azure OpenAI, von **Gofore** entwickelt und betrieben. **Keine Berechtigungsprüfung nach der Teams-App**, wer die App nutzen darf, sieht alle angebundenen Quellen.
+  - alkiAGENT (laut alkiINFRA): Azure OpenAI, von **Gofore** entwickelt und betrieben. **Berechtigungsprüfung seit 11/2026 implementiert** (Rechte aus dem Teams-Account, von uns getestet). Token-Kosten laufen über MCS.
 - Die KI arbeitet mit einem **Skript bzw. einer Checkliste der Pflichtangaben** und stellt Rückfragen.
 - Rückfragen laufen **asynchron**, kein Echtzeit-Sprachdialog.
 - Techniker wechseln frei zwischen **Text und Audio**. Falsch verstandene Fachbegriffe können eingetippt werden.
@@ -72,7 +72,7 @@ Siehe auch: [[Claude Team Härtung]], [[RemoteApp SAGE]], [[M365 Lizenzbereinigu
 - **Standardfälle** (Wartung) brauchen keine KI, sondern einen Button „alles in Ordnung“ mit Checkliste in der Reparaturverwaltung.
 - **Intern/extern ist auch ein Sicherheitsthema:** Die KI darf interne Infos nie in den externen Text mischen. Getrennte, strukturierte Felder; der externe Text wird vor der Weitergabe von einem Menschen bestätigt.
 - **Der Wert von Norizon** liegt laut Termin auch in der Gesprächsführung (wie Fragen gestellt werden, deterministischer geführter Modus). Das ist Fachwissen über die Fragen, nicht Technik, und beim Eigenbau nicht automatisch vorhanden.
-- **alkiAGENT als Basis ist in seinem heutigen Zustand problematisch:** Er wird von Gofore betrieben (nicht im Haus), und ohne Berechtigungsprüfung wären Servicefälle, interne Notizen und ggf. Aufnahmen für jeden App-Nutzer abrufbar. Vorher Autorisierung nachrüsten oder Servicedaten getrennt halten.
+- **alkiAGENT als Basis:** Er wird von Gofore betrieben (nicht im Haus). Die fehlende Berechtigungsprüfung ist seit 2026-11-12 behoben (Rechte aus dem Teams-Account). Für Servicedaten trotzdem prüfen, dass interne Notizen und Aufnahmen nur für Berechtigte sichtbar sind.
 
 ## Vorgehen
 
@@ -147,5 +147,6 @@ Ein eigenes Modell zu trainieren steht in keinem Verhältnis zum Nutzen. Stattde
 - [ ] Welche Pflichtfelder und welches Format braucht Inside Sales?
 - [ ] Lässt sich die Web-Oberfläche der neuen Reparaturverwaltung erweitern (eigene Komponenten, API), und wer entwickelt das Modul?
 - [ ] Wer baut den Eigenbau: IT intern (Kaylee) oder Gofore? Entscheidung, sobald der Norizon-Preis bekannt ist.
+  - Gofore: 85 €/h, alkiAGENT bisher ca. 6.000–10.000 € gesamt (Jour Fixe 2026-11-12). Offen: Wie viele Stunden hat Gofore investiert?
 - [ ] Firmenhandys oder Privatgeräte bei den Technikern?
 - [ ] Löschfrist für Sprachaufnahmen (mit Datenschutzbeauftragtem)

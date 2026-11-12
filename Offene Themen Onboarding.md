@@ -14,7 +14,7 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 
 | # | Thema | Stand im Vault | Notiz |
 |---|---|---|---|
-| 1 | Passwortmanager | Entschieden (Bitwarden) | [[Passwort Manager Recherche]] |
+| 1 | Passwortmanager | Entschieden (Bitwarden) | [[Passwort Manager]] |
 | 1a | Lokale Admin-Passwörter pro Gerät | **Neu** | unten |
 | 2 | Berechtigungen auf Netzlaufwerken | **Neu** | unten |
 | 3 | Zugriffe auditieren | **Neu** | unten, gehört zu 2 |
@@ -81,7 +81,7 @@ Zwei verschiedene Probleme:
 - **Notfallplan für IT/GF:** Wer entscheidet, wer wird informiert (MCS, Versicherung, Datenschutz, ggf. Polizei), Telefonnummern auf Papier, weil Teams und Mail dann ggf. nicht gehen.
 - **Desasterplan „alles weg“:** Was brauchen wir in welcher Reihenfolge wieder (SAGE, Mail, DATEV …)? Wie lange dauert das? Ist das mit den Backups überhaupt möglich?
 - **Backups:** Grundlage für alles. Mindestens eine Kopie offline oder unveränderbar, damit Ransomware sie nicht mitverschlüsselt. Wiederherstellung regelmäßig testen.
-- Notfallzugänge offline (siehe [[Passwort Manager Recherche]], KeePassXC im Tresor).
+- Notfallzugänge offline (siehe [[Passwort Manager]], KeePassXC im Tresor).
 
 **Fragen an MCS:** Was wird gesichert, wohin, wie oft, wie lange aufbewahrt? Gibt es eine Kopie außer Haus oder offline? Wann wurde zuletzt eine Wiederherstellung getestet?
 

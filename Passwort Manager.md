@@ -1,10 +1,14 @@
 ---
-title: Passwort Manager Recherche
+title: Passwort Manager
 datum: 2026-10-16
 aktualisiert: 2026-11-03
 autor: Kaylee Sachs (IT)
 status: Angenommen (2026-11-03)
-tags: [it-security, passwortmanager, entra, m365]
+tags:
+  - it-security
+  - passwortmanager
+  - entra
+  - m365
 ---
 
 # Passwortmanager für alkitronic – Briefing
@@ -139,11 +143,11 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 
 1. [x] Projektentscheidung: angenommen am 2026-11-03 (Empfehlung: Bitwarden Enterprise)
 2. [ ] MFA-Status in Entra prüfen und ggf. Sicherheitsstandards aktivieren
-3. [ ] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
+3. [x] 14-tägigen Test von Bitwarden Enterprise mit dem Entra-Tenant starten (EU-Region)
    - [ ] SSO: Enterprise Application in Entra einrichten. **Blockiert** (Stand 2026-11-12): Admin-Zugriff auf den Entra-Tenant bei MCS angefordert, Rückmeldung steht aus.
 4. [ ] Struktur der geteilten Sammlungen und Rollen definieren (IT, MCS, Abteilungen)
 5. [ ] Notfallkonto einrichten und Zugang offline hinterlegen
-   - [ ] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Unterlagen an den Datenschützer geben. Optional (vom Datenschützer nicht gefordert): ISO-27001-Zertifikat bzw. SOC-2-Type-II-Bericht als unabhängiger Nachweis zu den TOMs.
+   - [x] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Unterlagen an den Datenschützer geben. Optional (vom Datenschützer nicht gefordert): ISO-27001-Zertifikat bzw. SOC-2-Type-II-Bericht als unabhängiger Nachweis zu den TOMs.
      - Stand 2026-11-12: AVV und TOMs von Bitwarden **erhalten**, Prüfung durch den Datenschützer (Kreiti) läuft.
 6. [ ] Pilotgruppe mit **6 Personen**, darunter IT und Geschäftsführung; danach Rollout pro Abteilung mit kurzer Schulung
    - Teilnehmende benennen und Pilotzeitraum festlegen
