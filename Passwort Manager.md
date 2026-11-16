@@ -157,6 +157,8 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
    - [x] **AVV (Art. 28 DSGVO) inkl. TOMs (Art. 32 DSGVO) mit Bitwarden abschließen:** Auf der Website ist kein Self-Service-AVV zu finden. Beim Account Executive bzw. über bitwarden.com/contact anfragen; Kopie ablegen und ins Verzeichnis der Verarbeitungstätigkeiten aufnehmen. Unterlagen an den Datenschützer geben. Optional (vom Datenschützer nicht gefordert): ISO-27001-Zertifikat bzw. SOC-2-Type-II-Bericht als unabhängiger Nachweis zu den TOMs.
      - Stand 2026-11-12: AVV und TOMs von Bitwarden **erhalten**, Prüfung durch den Datenschützer (Kreiti) läuft.
 6. [ ] Pilotgruppe mit **6 Personen**, darunter IT und Geschäftsführung; danach Rollout pro Abteilung mit kurzer Schulung
+   - [x] GPO „Bitwarden“ an alle Benutzer und Computer ausgerollt (2026-11-16): EU-Server für Edge-Erweiterung (Registry) und Desktop-App (`data.json`). Anlass: Pilotnutzer landeten auf bitwarden.com statt .eu.
+   - [ ] Kurzanleitung für Nutzer: „Single Sign-On verwenden“ statt „Weiter“ klicken; beim ersten Login PIN oder Windows Hello einrichten; Handy-App: Region bitwarden.eu wählen
    - [x] Pilotgruppe in Entra der App zugewiesen (2026-11-12)
    - Teilnehmende benennen und Pilotzeitraum festlegen
    - Für die Konten der Geschäftsführung vor dem Start prüfen, dass MFA aktiv ist (besonders schützenswerte Zugänge)
