@@ -121,6 +121,7 @@ Claude ist über den Team-Plan geregelt. Offen ist der Rahmen für alles andere:
 - Andere Anbieter kosten zusätzlich, Intune ist mit Business Premium schon bezahlt.
 - Kandidaten z. B. baramundi (deutscher Anbieter), Matrix42, NinjaOne, ManageEngine Endpoint Central.
 - Kriterien: Windows und Handys, Softwareverteilung und Updates, Zusammenspiel mit Entra (Bedingter Zugriff), Hosting/Datenstandort, Aufwand für eine Person plus MCS, Erfahrung von MCS mit dem Produkt.
+- Recherche vom 2026-11-18: [[MDM Anbietervergleich]]
 
 ---
 

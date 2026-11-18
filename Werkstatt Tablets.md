@@ -1,0 +1,45 @@
+---
+title: Werkstatt-Tablets
+datum: 2026-11-18
+autor: Kaylee Sachs (IT)
+status: Planung
+tags: [it-security, werkstatt, mdm, intune]
+---
+
+# Werkstatt-Tablets
+
+> [!summary] Kernaussage
+> Die Tablets (Samsung Galaxy Tab Active3, Knox) sind da. Einsatz für die neue Reparaturverwaltung und Norizon. Gleichzeitig erster kleiner **MDM-Pilot**.
+
+Siehe auch: [[Servicefalldokumentation KI]], [[Offene Themen Onboarding]] (Privatgeräte, QA-Fotos), [[MDM Anbietervergleich]], [[Jour Fixe 2026-11-12 Protokoll]]
+
+## Kontomodell
+
+Problem: Viele Schritte (z. B. Warenausgang) erfordern, dass das Tablet weitergereicht wird. Ständiges An- und Abmelden ist unpraktisch, ein gemeinsames Konto ist unsicher.
+
+| Option | Vorteil | Nachteil |
+|---|---|---|
+| Gemeinsames Konto (werkstatt@) | einfachstes Weiterreichen | nicht nachvollziehbar, kein sauberes MFA (siehe [[M365 Lizenzbereinigung]]) |
+| Persönliche Konten, normales An-/Abmelden | sicher | im Alltag zu umständlich |
+| **Entra Shared Device Mode** (Intune, Android dedicated) | persönliche Anmeldung, globales Abmelden, Auto-Abmeldung | Apps müssen Entra-Anmeldung unterstützen |
+
+**Vorschlag:** Shared Device Mode, Anmeldung per **YubiKey über NFC** (passt zu 2FA-Plan „Firmenhandy oder YubiKey“). Im Pilot testen.
+
+## MDM-Pilot
+
+- Android-Geräte lassen sich direkt in Intune/Entra aufnehmen, unabhängig vom lokalen AD.
+- Automatische Einrichtung über Samsung Knox Mobile Enrollment (kostenlos).
+- Admin-Rechte: geklärt, Admin-Konto mit vollen Rechten vorhanden.
+- Alternativen zu Intune: siehe [[MDM Anbietervergleich]].
+
+## Offene Fragen
+
+- [ ] Muss pro Schritt nachvollziehbar sein, **welche Person** ihn gemacht hat?
+- [ ] Lizenzen: Werkstatt-Nutzer ohne Business Premium? Lizenzmodell für Geräte ohne Nutzerzuordnung prüfen.
+- [ ] Patch-Stand der Geräte prüfen. Tab Active3 ist von 2020: Wie lange liefert Samsung noch Sicherheitsupdates?
+- [ ] Welche Apps laufen auf den Tablets (alki App, Norizon, Browser, Kamera)? Unterstützen sie Entra-Anmeldung?
+- [ ] QA-Fotos: direkter Upload nach SharePoint/OneDrive, keine Kopien in der Galerie. Danach Privatgeräte ablösen.
+- [ ] WLAN: `alkitronic`, nicht Crew-WLAN. Später Zertifikat (step-ca, siehe [[PKI step-ca]]).
+- [ ] Verlust/Diebstahl (Fernlöschung), Ladestation, Inventarisierung in alkiINFRA (Anzahl, Seriennummern).
+- [ ] Datenschutz: Kreiti informieren (Nachvollziehbarkeit pro Person).
+- [ ] Anforderungen mit Finki klären (Aufgabe aus Jour Fixe 2026-11-12).
