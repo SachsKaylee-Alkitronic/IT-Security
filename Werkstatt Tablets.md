@@ -37,7 +37,11 @@ Problem: Viele Schritte (z. B. Warenausgang) erfordern, dass das Tablet weiterge
 - [x] Muss pro Schritt nachvollziehbar sein, **welche Person** ihn gemacht hat? → **Ja**, zu Dokumentationszwecken wichtig (2026-11-18). Gemeinsames Konto ohne Personenbezug scheidet damit aus.
 - [ ] Lizenzen: Werkstatt-Nutzer ohne Business Premium? Lizenzmodell für Geräte ohne Nutzerzuordnung prüfen.
 - [ ] Patch-Stand der Geräte prüfen. Tab Active3 ist von 2020: Wie lange liefert Samsung noch Sicherheitsupdates?
-- [ ] Welche Apps laufen auf den Tablets (alki App, Norizon, Browser, Kamera)? Unterstützen sie Entra-Anmeldung?
+- [x] Welche Apps laufen auf den Tablets? Anmeldung heute (2026-11-18):
+  - **Norizon:** Einmal-Code per Mail. → Bei Norizon (Nina/Lisa) Entra-SSO anfragen. Sonst Code über Outlook auf dem Tablet; jeder Wechsel kostet dann einen Mail-Code. Norizon ist ohnehin nur Brücke bis Q1 2027.
+  - **alki App:** keine Anmeldung, konfiguriert lokale Testhardware. Personenbezug hier nicht relevant. Offen: Verteilung (Play Store/APK) und wie sie die Testhardware erreicht (Bluetooth/USB/Netz).
+  - **Neue Reparaturverwaltung:** Anmeldung noch unbekannt. → **Entra-SSO als Muss-Anforderung** an das SAGE-Modul stellen, solange es noch entwickelt wird.
+- [ ] Wer ist Ansprechpartner für die Entwicklung der neuen Reparaturverwaltung?
 - [ ] QA-Fotos: direkter Upload nach SharePoint/OneDrive, keine Kopien in der Galerie. Danach Privatgeräte ablösen.
 - [ ] WLAN: `alkitronic`, nicht Crew-WLAN. Später Zertifikat (step-ca, siehe [[PKI step-ca]]).
 - [ ] Verlust/Diebstahl (Fernlöschung), Ladestation, Inventarisierung in alkiINFRA (Anzahl, Seriennummern).
