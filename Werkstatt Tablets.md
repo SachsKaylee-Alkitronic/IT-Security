@@ -34,7 +34,7 @@ Problem: Viele Schritte (z. B. Warenausgang) erfordern, dass das Tablet weiterge
 
 ## Offene Fragen
 
-- [ ] Muss pro Schritt nachvollziehbar sein, **welche Person** ihn gemacht hat?
+- [x] Muss pro Schritt nachvollziehbar sein, **welche Person** ihn gemacht hat? → **Ja**, zu Dokumentationszwecken wichtig (2026-11-18). Gemeinsames Konto ohne Personenbezug scheidet damit aus.
 - [ ] Lizenzen: Werkstatt-Nutzer ohne Business Premium? Lizenzmodell für Geräte ohne Nutzerzuordnung prüfen.
 - [ ] Patch-Stand der Geräte prüfen. Tab Active3 ist von 2020: Wie lange liefert Samsung noch Sicherheitsupdates?
 - [ ] Welche Apps laufen auf den Tablets (alki App, Norizon, Browser, Kamera)? Unterstützen sie Entra-Anmeldung?
