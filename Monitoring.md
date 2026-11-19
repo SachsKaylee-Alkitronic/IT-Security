@@ -171,6 +171,7 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 ## Offene Fragen
 - ~~Hat MCS ein RMM- oder Monitoring-Tool?~~ → Ja, Monitoring mit Alarmen per E-Mail an MCS (CRM-Modul), kostenpflichtig pro Monitor (2026-11-19). Eigenes Tool ist langfristig sinnvoller.
 - Sollen Alarme aus unserem eigenen Tool (z. B. per E-Mail) zusätzlich an MCS gehen? Welche Reaktionszeiten gelten dann, und kostet das extra?
+  - Termin 2026-11-19: Markus klärt das im Nachgang. Er findet Zabbix sinnvoller als alles über MCS laufen zu lassen. MCS bleibt nur bei den für sie relevanten Grundfunktionen.
 - Was überwacht MCS heute schon bei uns? Doppelte Alarme vermeiden bzw. bewusst ablösen.
 - Wer reagiert außerhalb der Arbeitszeit?
 - Hat Windows Server bei uns Software Assurance? (Relevant für kostenlose Arc-Funktionen)

@@ -40,10 +40,17 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 
 **Antwort MCS (2026-11-19):** Jeder Benutzer hat selbst lokale Adminrechte. Name und Passwort eines gemeinsamen lokalen Admin-Kontos sind damit noch nicht beantwortet.
 
-**Noch offen an MCS:**
-- [ ] Wie bekommen die Benutzer die Adminrechte: per GPO (z. B. „Domänen-Benutzer“ in der lokalen Gruppe Administratoren) oder pro Gerät von Hand?
-- [ ] Gibt es zusätzlich ein aktives lokales Admin-Konto (eingebauter Administrator oder eigenes Konto), mit dem MCS arbeitet? Wenn ja: Name, und ist das Passwort überall gleich?
-- [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag (Software-Installationen, bestimmte Programme, Treiber)? Das ist die Liste, die vor dem Entzug gelöst werden muss.
+**Antworten MCS im Termin 2026-11-19** (siehe [[MCS Termin 2026-11-19]], alkiINFRA `dc` → Clients):
+- [x] Adminrechte und Ersteinrichtung: alles von Hand, keine GPO.
+- [x] Gemeinsames lokales Admin-Konto: **Ja, mit demselben Kennwort wie der Domänenadmin.** Genutzt, wenn ein MA ausscheidet, der DC down ist oder Admin-Aufgaben in Abwesenheit des MA nötig sind.
+- [x] Ziel: alle lokalen Adminrechte entziehen. Markus findet das Ziel sehr gut; vorher war es unrealistisch, weil MCS sonst für alles anfahren müsste. Erster Zwischenschritt laut Markus: UAC aktivieren.
+- [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag? (noch nicht geklärt)
+
+> [!danger] Höchste Priorität
+> Lokales Admin-Konto und Domänenadmin teilen sich ein Kennwort, und jeder Benutzer ist lokaler Admin. Ein einziger kompromittierter Client reicht, um den Hash des lokalen Admin-Kontos auszulesen und damit Domänenadmin zu werden. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
+> - [ ] **Sofort:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen.
+> - [ ] **Danach:** Windows LAPS für das lokale Admin-Konto einführen (eigenes Kennwort pro Gerät, im AD gespeichert). Löst auch den Notfallzugang bei ausgeschiedenen MA und DC-Ausfall.
+> - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen.
 
 **Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.
 
@@ -97,16 +104,20 @@ Zwei verschiedene Probleme:
 2. Hyper Backup kopiert die Sicherung danach verschlüsselt in die Synology C2 Cloud.
 3. Zusätzlich wird das Backup der Vollnhals-NAS über VPN auf unsere NAS gesichert.
 
-Damit gibt es eine Kopie außer Haus (C2). **Noch offen an MCS:**
-- [ ] Wie oft wird gesichert, wie lange aufbewahrt (lokal und in C2)?
-- [ ] Ist die C2-Kopie unveränderbar (Immutable/WORM) bzw. versioniert, sodass Ransomware oder ein kompromittiertes NAS-Konto sie nicht löschen kann?
-- [ ] Wer hat die Zugangsdaten zur NAS, zum C2-Konto und den Verschlüsselungsschlüssel von Hyper Backup? Ohne Schlüssel ist die Cloud-Kopie wertlos → in den Passwortmanager/Notfalltresor.
-- [ ] Welche Rechte hat das Konto, mit dem ABB auf den Hyper-V-Host zugreift? Ist die NAS vom übrigen Netz bzw. von der Domäne getrennt?
-- [ ] Werden Fehler gemeldet, und an wen?
-- [ ] Wann wurde zuletzt eine Wiederherstellung getestet (einzelne VM, Datei, aus C2)?
-- [ ] Ist die NAS die `nas01` (192.168.0.66)?
+Damit gibt es eine Kopie außer Haus (C2). **Antworten MCS im Termin 2026-11-19** (alkiINFRA `hyper-v/Backup`):
+- [x] Backup-NAS ist `nas01` (192.168.0.66). Hyper-V pusht zur NAS.
+- [x] C2-Kopie ist **nicht** schreibgeschützt. Die NAS hat in C2 keine Löschrechte, Zugangsdaten zu C2 hat nur MCS (gutes Kennwort + 2FA).
+- [x] NAS-Zugangsdaten liegen in Bitwarden. **Das Backup ist unverschlüsselt** (widerspricht der Mail: „verschlüsselt in die C2 Cloud“).
+- [x] Fehlgeschlagene Backups werden an MCS gemeldet.
+- [x] Vollständige Desaster-Wiederherstellung wurde getestet. Neuer Test sinnvoll → 2027 Q2/Q3.
+- [x] M365 wird gesichert, inkl. Sicherung pro Postfach, ca. 2 TB.
+- [ ] Wie oft wird gesichert, wie lange aufbewahrt? → Hans fragen.
 - [ ] Was ist die Vollnhals-NAS, und wer ist dafür zuständig?
-- [ ] Was ist mit Daten außerhalb der VMs (M365/SharePoint/OneDrive/Exchange)?
+- [ ] Wie und wohin wird M365 gesichert?
+
+**Einordnung / Folgepunkte:**
+- [ ] **Verschlüsselung klären:** Mail und Termin widersprechen sich. Ist die C2-Kopie unverschlüsselt, liegen alle Firmendaten (inkl. Personal- und Finanzdaten) im Klartext beim Cloudanbieter. Hyper-Backup-Verschlüsselung (clientseitig) aktivieren, Schlüssel in den Notfalltresor.
+- [ ] **Löschschutz:** Das Risiko liegt jetzt beim C2-Konto von MCS. Ein gekapertes MCS-Konto könnte die Cloud-Kopie löschen. Prüfen, ob C2 Storage unveränderbare Sicherungen (Immutable Backup) für unseren Tarif anbietet.
 
 **Prüfen:** Gibt es eine Cyber-Versicherung? Die hat oft eigene Vorgaben und eine Notfall-Hotline.
 
@@ -133,6 +144,7 @@ Claude ist über den Team-Plan geregelt. Offen ist der Rahmen für alles andere:
 - Firmenhandys müssen nicht ins Firmen-WLAN, Gast oder ein eigenes Netz reicht.
 - **QA-Fotos:** Firmengerät für die Werkstatt (z. B. ein Tablet oder Handy) mit Upload direkt nach SharePoint/OneDrive. Erst danach Privatgeräte verbieten, sonst steht der Prozess.
 - Vorher mit MCS klären: Was hängt alles im Crew-WLAN? Wer wäre betroffen?
+  - Antwort MCS (2026-11-19): Wild gemischt. Das Crew-WLAN ist eigentlich für Privatgeräte der MA gedacht, daran hält sich aber niemand. Wird irgendwann abgeschafft. → Geräte selbst erfassen (z. B. über die DHCP-Leases im Crew-WLAN).
 
 ## 9. MDM
 

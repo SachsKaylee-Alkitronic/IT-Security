@@ -173,6 +173,8 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
 - Keeper-Preise sind in den Quellen widersprüchlich; ein verbindliches Angebot gibt es nur über den Vertrieb.
 - Alle Preise sind Listenpreise. Händlerpreise (CSP) können abweichen.
 - ~~Ob alle Client-PCs in der Domäne sind~~ – geklärt: Alle Clients sind in der lokalen AD-Domäne, aber nicht mit Entra synchronisiert.
+- **MCS ist Bitwarden-Reseller** (Termin 2026-11-19): Lizenzen über MCS wären günstiger als direkt. → Angebot bei MCS anfragen.
+- **MCS wünscht ein Funktionskonto** für den Zugriff auf unser Bitwarden (Termin 2026-11-19). Abwägen gegen die bisher geplanten 2 persönlichen MCS-Konten: Ein geteiltes Konto macht nicht nachvollziehbar, wer bei MCS was abgerufen hat.
 
 ---
 

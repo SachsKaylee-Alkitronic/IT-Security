@@ -2,7 +2,7 @@
 title: USV und Stromversorgung
 datum: 2026-10-20
 autor: Kaylee Sachs (IT)
-status: In Umsetzung – USV angeschlossen, Rückfragen an MCS teilweise offen
+status: In Umsetzung – USV angeschlossen, PowerChute und Zugangsdaten offen
 tags: [it-security, verfuegbarkeit, usv, hyper-v, quick-win]
 ---
 
@@ -51,15 +51,17 @@ Messung am USV-Display am 2026-10-20:
 ## Fragen an MCS
 
 - [x] War die USV jemals angeschlossen? → Nein. Inzwischen ist sie angeschlossen (Stand 2026-11-19). Beim Anschließen am 17.11.2026 fiel der Hyper-V-Host kurz aus, siehe alkiINFRA `sage/Nicht-Erreichbar`.
-- [ ] Welche Geräte hängen jetzt an der USV (beide Netzteile des DL560, Router, Switch)?
-- [ ] Welches USV-Modell ist es, wie alt ist der Akku, und reicht die Kapazität für den DL560?
-- [ ] Zugangsdaten für die USV-Netzwerkkarte (192.168.0.247)
-- [ ] Angebot: Umbau (Server, Router, Switch an die USV) und Einrichtung von PowerChute Network Shutdown, außerhalb der Arbeitszeit
+- [x] Welche Geräte hängen jetzt an der USV? → Hyper-V, LANCOM, Switch, also alles außer dem DATEV-Lizenzserver (Termin 2026-11-19).
+- [x] Akku und Kapazität → Akku vor knapp einem Monat getauscht, im Regelbetrieb ca. 1:30 h Laufzeit.
+- [ ] USV-Modell (Typenschild) → selbst ablesen.
+- [ ] Zugangsdaten für die USV-Netzwerkkarte (192.168.0.247) → hat laut Markus Hans, nachfassen.
+- [ ] PowerChute Network Shutdown → MCS prüft, Nachverfolgung im Dezember.
+- [ ] BIOS-Zeitzone des Hyper-V-Hosts (UTC+2) → übernimmt MCS, Nachverfolgung im neuen Jahr. Laut Markus auch über das iLO einstellbar.
 
 ## Umsetzung
 
-- [ ] Antwort von MCS
+- [x] Antwort von MCS (Termin 2026-11-19)
 - [ ] Wartungsfenster festlegen (der Server muss für das Umstecken vermutlich kurz aus, außer die beiden Netzteile werden nacheinander umgesteckt)
-- [ ] Umbau durchführen
+- [x] Umbau durchführen (durch MCS, 17.11.2026)
 - [ ] PowerChute einrichten und den Ablauf einmal testen (simulierter Stromausfall)
 - [ ] alkiINFRA aktualisieren (`usv`, `hyper-v`)
