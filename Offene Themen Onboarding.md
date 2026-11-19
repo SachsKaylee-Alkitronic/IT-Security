@@ -38,6 +38,15 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 
 **Frage an MCS:** Wie heißt das lokale Admin-Konto auf den Clients und ist das Passwort überall gleich?
 
+**Antwort MCS (2026-11-19):** Jeder Benutzer hat selbst lokale Adminrechte. Name und Passwort eines gemeinsamen lokalen Admin-Kontos sind damit noch nicht beantwortet.
+
+**Noch offen an MCS:**
+- [ ] Wie bekommen die Benutzer die Adminrechte: per GPO (z. B. „Domänen-Benutzer“ in der lokalen Gruppe Administratoren) oder pro Gerät von Hand?
+- [ ] Gibt es zusätzlich ein aktives lokales Admin-Konto (eingebauter Administrator oder eigenes Konto), mit dem MCS arbeitet? Wenn ja: Name, und ist das Passwort überall gleich?
+- [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag (Software-Installationen, bestimmte Programme, Treiber)? Das ist die Liste, die vor dem Entzug gelöst werden muss.
+
+**Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.
+
 ## 2. Berechtigungen auf Netzlaufwerken
 
 **IST:** Vermutlich hat jeder Zugriff auf alle Laufwerke, zumindest auf alles innerhalb eines Laufwerks. Privatgeräte werden teilweise angeschlossen (siehe 8). Ein einzelnes infiziertes Gerät kann so per Ransomware alle Freigaben verschlüsseln.
