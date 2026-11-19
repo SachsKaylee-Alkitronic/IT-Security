@@ -59,4 +59,3 @@ Siehe auch: [[Werkstatt Tablets]], [[Monitoring]], [[CyberRisikoCheck]]
 - [ ] Ist Prüfbox 01 tatsächlich im Netz? (Im Scan bisher nicht eindeutig gefunden.)
 - [ ] Wer ist Ansprechpartner beim Hersteller (MQS vs. Wittenstein/Mathias Essig)?
 - [ ] Haben die Boxen Virenschutz / sind sie in der Domäne?
-- [ ] Labeldrucker Werkstatt: Notiz von der Begehung – was ist das Thema? (in alkiINFRA gibt es mehrere Einträge: GoDEX 192.168.0.47–49, Zebra ZD420, ZD421)
