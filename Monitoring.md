@@ -41,7 +41,7 @@ Terminal01 ist wiederholt per RDP nicht erreichbar (14.10. und 19.10.2026, siehe
 | **Checkmk Raw** | kostenlos; sehr gute automatische Erkennung von Diensten und SNMP-Geräten; aus München | kein Vorwissen, müsste neu gelernt werden |
 | **PRTG** | Windows-Tool mit Klick-Oberfläche | Lizenzkosten, Abhängigkeit von einem Anbieter |
 | **Azure Monitor + Arc** | Alarmierung aus der Cloud (meldet auch Totalausfall des Standorts); Linux unterstützt; KQL | **kein SNMP**; **keine internen Port-Checks** (Verfügbarkeitstests laufen aus Azure); laufende Kosten pro GB |
-| **RMM von MCS** | evtl. schon vorhanden | Wissen bliebe beim Dienstleister. **Bei MCS nachfragen.** |
+| **Monitoring von MCS** | vorhanden: Monitoring mit Alarmen per E-Mail an MCS, läuft in einem Modul ihres CRM (Antwort MCS, 2026-11-19) | Jeder einzelne Monitor kostet MCS Geld und würde direkt mit uns abgerechnet; Wissen bliebe beim Dienstleister. **Verworfen:** langfristig ist ein eigenes Tool sinnvoller. |
 
 ### Azure Monitor im Detail (Stand 10/2026, Listenpreise USD)
 
@@ -135,7 +135,7 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 ## Rollout
 
 ### Phase 1 – Terminal01
-- [ ] Bei MCS nachfragen, ob schon ein RMM- oder Monitoring-Tool im Einsatz ist
+- [x] Bei MCS nachfragen, ob schon ein RMM- oder Monitoring-Tool im Einsatz ist → Ja, Monitoring mit Alarmen per E-Mail an MCS (Modul in deren CRM); einzelne Monitore kostenpflichtig. Entscheidung: eigenes Tool.
 - [ ] Entscheidung Zabbix Cloud vs. On-Prem: Cloud 5 Tage testen (Proxy auf docker01, einige Server und Switches, MSSQL-Host per Agent 2, `host.get` von alkiINFRA aus), dabei echte NVPS messen
 - [ ] Nur bei On-Prem: Hardware für den Zabbix-Server beschaffen
 - [ ] Zabbix installieren (aktuelle LTS-Version)
@@ -169,7 +169,9 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 - [ ] Servers-Add-on lizenzieren und Server onboarden
 
 ## Offene Fragen
-- Hat MCS ein RMM- oder Monitoring-Tool? Sollen sie Alarme bekommen? Reaktionszeiten?
+- ~~Hat MCS ein RMM- oder Monitoring-Tool?~~ → Ja, Monitoring mit Alarmen per E-Mail an MCS (CRM-Modul), kostenpflichtig pro Monitor (2026-11-19). Eigenes Tool ist langfristig sinnvoller.
+- Sollen Alarme aus unserem eigenen Tool (z. B. per E-Mail) zusätzlich an MCS gehen? Welche Reaktionszeiten gelten dann, und kostet das extra?
+- Was überwacht MCS heute schon bei uns? Doppelte Alarme vermeiden bzw. bewusst ablösen.
 - Wer reagiert außerhalb der Arbeitszeit?
 - Hat Windows Server bei uns Software Assurance? (Relevant für kostenlose Arc-Funktionen)
 - Zabbix Cloud: Kostet ein eigener Proxy extra? Funktionieren Webhooks an interne Ziele?
