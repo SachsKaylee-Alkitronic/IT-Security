@@ -27,6 +27,7 @@ Problem: Viele Schritte (z. B. Warenausgang) erfordern, dass das Tablet weiterge
 
 ## MDM-Pilot
 
+- **Entscheidung (Jour Fixe 2026-11-19): Intune** als MDM akzeptiert.
 - Android-Geräte lassen sich direkt in Intune/Entra aufnehmen, unabhängig vom lokalen AD.
 - Automatische Einrichtung über Samsung Knox Mobile Enrollment (kostenlos).
 - Admin-Rechte: geklärt, Admin-Konto mit vollen Rechten vorhanden.

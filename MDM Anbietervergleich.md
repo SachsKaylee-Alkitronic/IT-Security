@@ -2,7 +2,7 @@
 title: MDM-Anbietervergleich
 datum: 2026-11-18
 autor: Kaylee Sachs (IT)
-status: Entwurf
+status: Entschieden – Intune (Jour Fixe 2026-11-19)
 tags: [it-security, mdm, intune]
 ---
 

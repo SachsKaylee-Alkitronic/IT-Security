@@ -160,6 +160,8 @@ Vorab prüfen: Ist MFA heute für alle aktiv? Das zeigt Entra unter *Übersicht 
    - [x] GPO „Bitwarden“ an alle Benutzer und Computer ausgerollt (2026-11-16): EU-Server für Edge-Erweiterung (Registry) und Desktop-App (`data.json`). Anlass: Pilotnutzer landeten auf bitwarden.com statt .eu.
    - [ ] Kurzanleitung für Nutzer: „Single Sign-On verwenden“ statt „Weiter“ klicken; beim ersten Login PIN oder Windows Hello einrichten; Handy-App: Region bitwarden.eu wählen
    - [x] Pilotgruppe in Entra der App zugewiesen (2026-11-12)
+   - Stand Jour Fixe 2026-11-19: Pilot wird von allen Pilot-Usern gut akzeptiert. Onboarding von Christian Regensburger fehlt noch.
+   - [ ] Kirk (neuer Mitarbeiter) in den Pilot aufnehmen (Entscheidung Alex, Jour Fixe 2026-11-19), damit er es von Anfang an richtig macht
    - Teilnehmende benennen und Pilotzeitraum festlegen
    - Für die Konten der Geschäftsführung vor dem Start prüfen, dass MFA aktiv ist (besonders schützenswerte Zugänge)
    - Feedback der Pilotgruppe vor dem Rollout auswerten

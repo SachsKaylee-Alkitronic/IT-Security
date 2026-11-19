@@ -2,7 +2,7 @@
 title: CyberRisikoCheck nach DIN SPEC 27076
 datum: 2026-11-12
 autor: Kaylee Sachs (IT)
-status: Vorgespräch geführt, Entscheidung zur Durchführung offen
+status: Entschieden – wird durchgeführt (Jour Fixe 2026-11-19)
 tags: [it-security, cyberrisikocheck, din-spec-27076, bsi, förderung, protokoll]
 ---
 
@@ -14,6 +14,7 @@ Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pd
 
 > [!summary] Auf einen Blick
 > - Vorgespräch am 12.11.2026 geführt.
+> - **Entscheidung (Jour Fixe 2026-11-19): weitermachen.** Termin bestätigen, Alex informieren (Teilnahme verpflichtend), MCS einladen.
 > - **Guter Startpunkt, kein Audit:** keine technische Tiefenprüfung; auch volle Erfüllung bedeutet keinen umfassenden Schutz.
 > - **Nächster Schritt:** intern entscheiden, dann Termin für den Haupttermin bei Fr. Hußnätter anfragen (online, **ab KW 10/2027**, 2. Märzwoche).
 > - **Pflicht:** Geschäftsführung (Hr. Kipfelsberger) muss dabei sein, externer IT-Dienstleister erwünscht.
