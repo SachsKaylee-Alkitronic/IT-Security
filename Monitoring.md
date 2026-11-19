@@ -149,8 +149,14 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 
 ### Phase 2 – Kernsysteme
 - [ ] DC (AD, DNS, DHCP), Hyper-V-Host, SQL, SAGE, DATEV
+  - [ ] SAGE-DMS (Lehre aus dem Incident vom 2026-11-17, siehe alkiINFRA `sage/Nicht-Erreichbar`):
+    - [ ] Dienst `dlservice` (d.ecs license server) ist Running (Alarm, wenn länger als 5 Minuten nicht)
+    - [ ] Port 3400 (d.3 gateway) auf sage erreichbar
+  - [ ] Zeitabweichung aller Server zum DC (Alarm ab ca. 1 Minute)
+  - [ ] Unerwartete Neustarts (Event-ID 41, 6008) auch für Hyper-V-Host und sage
 - [ ] APC-USV (Batterie, Stromausfall; siehe [[USV Stromversorgung]]), Synology-NAS (RAID, Speicherplatz)
 - [ ] Backups (Erfolg und Alter des letzten Backups)
+  - Hinweis (2026-11-17): Auf sage ist der SQL Server-Agent (`SQLAgent$SAGESQL`) deaktiviert. Geplante SQL-Backup-Jobs laufen also nicht über den Agent. Klären, wie das „SQL Backup“ der Sage-Datenbanken tatsächlich läuft und was hier überwacht werden muss.
 - [ ] PKI: step-ca-Container (Health-Endpunkt), Ablauf von Intermediate und Root, Zertifikate der internen Dienste (siehe [[PKI step-ca]])
 
 ### Phase 3 – Netzwerk und Rest
