@@ -2,7 +2,7 @@
 title: USV und Stromversorgung
 datum: 2026-10-20
 autor: Kaylee Sachs (IT)
-status: Offen – Rückfrage an MCS ausstehend
+status: In Umsetzung – USV angeschlossen, Rückfragen an MCS teilweise offen
 tags: [it-security, verfuegbarkeit, usv, hyper-v, quick-win]
 ---
 
@@ -50,7 +50,8 @@ Messung am USV-Display am 2026-10-20:
 
 ## Fragen an MCS
 
-- [ ] War die USV jemals angeschlossen? Warum hängt nichts daran?
+- [x] War die USV jemals angeschlossen? → Nein. Inzwischen ist sie angeschlossen (Stand 2026-11-19). Beim Anschließen am 17.11.2026 fiel der Hyper-V-Host kurz aus, siehe alkiINFRA `sage/Nicht-Erreichbar`.
+- [ ] Welche Geräte hängen jetzt an der USV (beide Netzteile des DL560, Router, Switch)?
 - [ ] Welches USV-Modell ist es, wie alt ist der Akku, und reicht die Kapazität für den DL560?
 - [ ] Zugangsdaten für die USV-Netzwerkkarte (192.168.0.247)
 - [ ] Angebot: Umbau (Server, Router, Switch an die USV) und Einrichtung von PowerChute Network Shutdown, außerhalb der Arbeitszeit

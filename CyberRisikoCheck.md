@@ -75,7 +75,7 @@ Die Unterlagen dienen „zur eigenen Information“ im Interview – sie werden 
 
 | # | Benötigt | Stand bei uns | Bezug im Vault |
 |---|---|---|---|
-| 1 | Back-up-Konzepte | nur PKI-Backup-Konzept; Gesamtkonzept liegt bei MCS, Details offen | [[PKI step-ca Betrieb]], [[Offene Themen Onboarding]] |
+| 1 | Back-up-Konzepte | PKI-Backup-Konzept; VM-Backup laut MCS: Active Backup for Business → Backup-NAS → Hyper Backup verschlüsselt in Synology C2 (Details wie Aufbewahrung, Restore-Test offen) | [[PKI step-ca Betrieb]], [[Offene Themen Onboarding]] |
 | 2 | Sicherheitsrichtlinien | ? | [[Claude Team Härtung]] (KI-Richtlinie) |
 | 3 | Vertraulichkeitserklärungen | ? (Arbeitsverträge/HR, Dienstleister-AVV teils offen) | [[Passwort-Rotation Altlisten]] |
 | 4 | Betriebsanweisungen für die IT | ? | [[PKI step-ca Betrieb]] |

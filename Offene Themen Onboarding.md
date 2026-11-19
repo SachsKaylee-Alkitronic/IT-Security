@@ -83,7 +83,21 @@ Zwei verschiedene Probleme:
 - **Backups:** Grundlage für alles. Mindestens eine Kopie offline oder unveränderbar, damit Ransomware sie nicht mitverschlüsselt. Wiederherstellung regelmäßig testen.
 - Notfallzugänge offline (siehe [[Passwort Manager]], KeePassXC im Tresor).
 
-**Fragen an MCS:** Was wird gesichert, wohin, wie oft, wie lange aufbewahrt? Gibt es eine Kopie außer Haus oder offline? Wann wurde zuletzt eine Wiederherstellung getestet?
+**Antwort MCS (Mail, 2026-11-19), siehe alkiINFRA `hyper-v/Backup`:**
+1. Active Backup for Business auf der Backup-NAS sichert die VMs direkt über den Hyper-V-Host.
+2. Hyper Backup kopiert die Sicherung danach verschlüsselt in die Synology C2 Cloud.
+3. Zusätzlich wird das Backup der Vollnhals-NAS über VPN auf unsere NAS gesichert.
+
+Damit gibt es eine Kopie außer Haus (C2). **Noch offen an MCS:**
+- [ ] Wie oft wird gesichert, wie lange aufbewahrt (lokal und in C2)?
+- [ ] Ist die C2-Kopie unveränderbar (Immutable/WORM) bzw. versioniert, sodass Ransomware oder ein kompromittiertes NAS-Konto sie nicht löschen kann?
+- [ ] Wer hat die Zugangsdaten zur NAS, zum C2-Konto und den Verschlüsselungsschlüssel von Hyper Backup? Ohne Schlüssel ist die Cloud-Kopie wertlos → in den Passwortmanager/Notfalltresor.
+- [ ] Welche Rechte hat das Konto, mit dem ABB auf den Hyper-V-Host zugreift? Ist die NAS vom übrigen Netz bzw. von der Domäne getrennt?
+- [ ] Werden Fehler gemeldet, und an wen?
+- [ ] Wann wurde zuletzt eine Wiederherstellung getestet (einzelne VM, Datei, aus C2)?
+- [ ] Ist die NAS die `nas01` (192.168.0.66)?
+- [ ] Was ist die Vollnhals-NAS, und wer ist dafür zuständig?
+- [ ] Was ist mit Daten außerhalb der VMs (M365/SharePoint/OneDrive/Exchange)?
 
 **Prüfen:** Gibt es eine Cyber-Versicherung? Die hat oft eigene Vorgaben und eine Notfall-Hotline.
 
