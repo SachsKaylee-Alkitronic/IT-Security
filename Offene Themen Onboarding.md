@@ -111,7 +111,7 @@ Damit gibt es eine Kopie außer Haus (C2). **Antworten MCS im Termin 2026-11-19*
 - [x] Fehlgeschlagene Backups werden an MCS gemeldet.
 - [x] Vollständige Desaster-Wiederherstellung wurde getestet. Neuer Test sinnvoll → 2027 Q2/Q3.
 - [x] M365 wird gesichert, inkl. Sicherung pro Postfach, ca. 2 TB.
-- [ ] Wie oft wird gesichert, wie lange aufbewahrt? → Hans fragen.
+- [ ] Wie oft wird gesichert, wie lange aufbewahrt? → Hans fragen. → 2026-11-23 per Mail an Hans (MCS) gefragt, Antwort ausstehend.
 - [ ] Was ist die Vollnhals-NAS, und wer ist dafür zuständig?
 - [ ] Wie und wohin wird M365 gesichert?
 

@@ -54,9 +54,9 @@ Messung am USV-Display am 2026-10-20:
 - [x] Welche Geräte hängen jetzt an der USV? → Hyper-V, LANCOM, Switch, also alles außer dem DATEV-Lizenzserver (Termin 2026-11-19).
 - [x] Akku und Kapazität → Akku vor knapp einem Monat getauscht, im Regelbetrieb ca. 1:30 h Laufzeit.
 - [ ] USV-Modell (Typenschild) → selbst ablesen.
-- [ ] Zugangsdaten für die USV-Netzwerkkarte (192.168.0.247) → hat laut Markus Hans, nachfassen.
-- [ ] PowerChute Network Shutdown → MCS prüft, Nachverfolgung im Dezember.
-- [ ] BIOS-Zeitzone des Hyper-V-Hosts (UTC+2) → übernimmt MCS, Nachverfolgung im neuen Jahr. Laut Markus auch über das iLO einstellbar.
+- [ ] Zugangsdaten für die USV-Netzwerkkarte (192.168.0.247) → hat laut Markus Hans, nachfassen. → 2026-11-23 per Mail an Hans (MCS) gefragt, Antwort ausstehend.
+- [ ] PowerChute Network Shutdown → MCS prüft, Nachverfolgung im Dezember. → 2026-11-23 per Mail an Hans (MCS) gefragt, Antwort ausstehend.
+- [ ] BIOS-Zeitzone des Hyper-V-Hosts (UTC+2) → übernimmt MCS, Nachverfolgung im neuen Jahr. Laut Markus auch über das iLO einstellbar. → 2026-11-23 per Mail an Hans (MCS) gefragt, Antwort ausstehend.
 
 ## Umsetzung
 

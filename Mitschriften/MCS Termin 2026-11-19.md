@@ -101,6 +101,10 @@ Führbacher hat meine Kontaktdaten und meldet sich bei mir um für nächste Woch
 - [ ] **Hyper-V:** Wofür ist der „Interner Switch“ da?
   → Wird von MCS genutzt wenn sie neue Maschinen anlegen: Sie wird zuerst auf den Internal Switch gelegt um sie zu testen und wenn da alles läuft wird sie erst für das Firmennetz verfügbar gemacht.
 
+## Nachfassen
+
+- 2026-11-23: Mail an Hans (MCS) mit den offenen Fragen: Backup-Häufigkeit und Aufbewahrung, Zugangsdaten und Modell der USV, PowerChute Network Shutdown (Termin, Reihenfolge, Test im Wartungsfenster), BIOS-Zeitzone des Hyper-V-Hosts (gemeinsam mit dem PowerChute-Test). Antwort ausstehend.
+
 ## Sonstiges / Notizen
 
 - MCS ist Bitwarden Reseller -> Sie Kontaktieren, über sie bekommen wir Bitwarden Lizenzen günstiger
