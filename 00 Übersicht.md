@@ -2,13 +2,13 @@
 title: Übersicht IT-Security
 datum: 2026-11-23
 autor: Kaylee Sachs (IT)
-status: Startseite – von Hand gepflegt
+status: Startseite – Status automatisch (Dataview), offene Punkte in [[Offene Punkte]]
 tags: [it-security, übersicht]
 ---
 
 # Übersicht IT-Security
 
-Startseite des Vaults. Hier stehen alle Themen mit Status und die geplante Reihenfolge. Details und offene Punkte (`- [ ] TODO`, `- [ ] ISSUE`) stehen in den einzelnen Notizen.
+Startseite des Vaults. Hier stehen alle Themen mit Status und die geplante Reihenfolge. Die offenen Punkte aus allen Notizen sammelt [[Offene Punkte]].
 
 > [!danger] Höchste Priorität
 > [[Lokale Admins und LAPS]]: Alle Benutzer sind lokale Admins, gemeinsames lokales Admin-Konto `sysadmin`, LAPS nicht aktiv.
@@ -28,70 +28,23 @@ Neue Themen bekommen eine eigene Notiz im passenden Bereich, nicht einen Abschni
 
 ## Themen nach Bereich
 
-### Identität & Zugriff
+Wird automatisch aus dem Frontmatter (`status`) der Notizen unter `Themen/` erzeugt (Plugin Dataview). „Offen“ zählt die nicht abgehakten Checkboxen der Notiz.
 
-| Notiz | Status |
-|---|---|
-| [[Lokale Admins und LAPS]] | In Klärung – höchste Priorität |
-| [[Netzlaufwerke Berechtigungen und Audit]] | Idee – Bestandsaufnahme offen |
-| [[Passwort Manager]] | Angenommen (2026-11-03) |
-| [[Passwort-Rotation Altlisten]] | Neu – Umfang wird erhoben |
-| [[RDP Single Sign-On Terminal01]] | Idee, umsetzbar |
+```dataview
+TABLE WITHOUT ID
+  replace(file.folder, "Themen/", "") AS "Bereich",
+  file.link AS "Notiz",
+  status AS "Status",
+  length(filter(file.tasks, (t) => !t.completed)) AS "Offen"
+FROM "Themen"
+SORT file.folder ASC, file.name ASC
+```
 
-### Endgeräte
+## Konventionen
 
-| Notiz | Status |
-|---|---|
-| [[MDM Anbietervergleich]] | Entschieden – Intune (Jour Fixe 2026-11-19) |
-| [[Prüfboxen Werkstatt]] | Planung |
-| [[Werkstatt Tablets]] | Planung |
-
-### Netzwerk
-
-| Notiz | Status |
-|---|---|
-| [[WLAN und Privatgeräte]] | Idee – Bestandsaufnahme Crew-WLAN offen |
-
-### Server & Dienste
-
-| Notiz | Status |
-|---|---|
-| [[Activepieces]] | Test – Vergleich mit n8n |
-| [[Caddy Reverse Proxy]] | In Betrieb |
-| [[Monitoring]] | Entwurf – Toolentscheidung offen (Cloud vs. On-Prem) |
-| [[n8n]] | Test – Entscheidung über Produktivbetrieb offen |
-| [[PKI step-ca]] | In Betrieb |
-| [[RDS-Lizenzierung Terminal01]] | Geprüft, ein Punkt offen |
-| [[RemoteApp SAGE]] | Idee, Test ausstehend |
-| [[USV Stromversorgung]] | In Umsetzung – USV angeschlossen, PowerChute und Zugangsdaten offen |
-
-### M365 & Mail
-
-| Notiz | Status |
-|---|---|
-| [[E-Mail-Sicherheit SPF DKIM DMARC]] | Idee – erster Schritt: DNS-Einträge prüfen |
-| [[M365 Lizenzbereinigung]] | Entwurf, nachgelagert zu [[Passwort Manager]] |
-
-### Notfall & Backup
-
-| Notiz | Status |
-|---|---|
-| [[Backup und Notfallplan]] | In Klärung mit MCS |
-
-### KI
-
-| Notiz | Status |
-|---|---|
-| [[Claude Team Härtung]] | Plan, umsetzbar |
-| [[Claude Wissensdatenbank]] | Bewertung – Entscheidung offen |
-| [[KI-Richtlinie]] | Idee |
-| [[Servicefalldokumentation KI]] | Idee – Bewertung, nicht entschieden |
-
-### Compliance
-
-| Notiz | Status |
-|---|---|
-| [[CyberRisikoCheck]] | Entschieden – wird durchgeführt (Jour Fixe 2026-11-19) |
+- **Status** steht im Frontmatter jeder Themen-Notiz und erscheint automatisch oben in der Tabelle.
+- **Offene Punkte** sind Checkboxen (`- [ ] …`) direkt in der Themen-Notiz. Gesammelt werden sie mit dem Plugin Tasks in [[Offene Punkte]].
+- **Fälligkeit** nur bei Bedarf: `📅 2026-12-15` an die Zeile hängen (Befehl „Tasks: Create or edit task“ hilft). Prioritäten und wiederkehrende Aufgaben nutzen wir nicht; Wiederkehrendes gehört nach Asana oder in den Kalender.
 
 ## Vorschlag Reihenfolge
 
