@@ -153,7 +153,7 @@ Vorschlag:
 - [ ] Verantwortlichkeiten für Root- und Intermediate-Schlüssel festlegen
 - [ ] Monitoring für Container, Health-Endpunkt und Ablaufdaten
 - [ ] Upgrade- und Rollback-Prozess für step-ca festlegen
-- [ ] Notfallablauf „Intermediate kompromittiert“ in den Notfallplan übernehmen ([[Offene Themen Onboarding#5. Notfallplan und Desasterplan]])
+- [ ] Notfallablauf „Intermediate kompromittiert“ in den Notfallplan übernehmen ([[Backup und Notfallplan]])
 - [ ] RDP-Zertifikatsprozess (bei Bedarf)
 
 ## Offene Fragen

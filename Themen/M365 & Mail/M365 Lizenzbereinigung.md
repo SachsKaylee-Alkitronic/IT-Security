@@ -2,7 +2,7 @@
 title: M365 Lizenzbereinigung
 datum: 2026-10-16
 autor: Kaylee Sachs (IT)
-status: Entwurf, nachgelagert zu [[Passwort Manager Recherche]]
+status: Entwurf, nachgelagert zu [[Passwort Manager]]
 tags: [it-security, m365, lizenzen, intune]
 ---
 

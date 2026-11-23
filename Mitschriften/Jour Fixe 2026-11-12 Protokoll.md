@@ -38,7 +38,7 @@ Teilnehmende: Andi, Kaylee (alle anderen abwesend). Vorbereitung: [[Jour Fixe 20
 ### Werkstatt-Infrastruktur (Finki)
 - Werkstatt-MA arbeiten im Reparaturprozess jetzt oft mit der **alki App**, häufig auf dem **privaten Handy**.
 - Fragen: Wechsel auf **Firmen-Tablets**? Wie werden die Accounts auf den Tablets verwaltet? Android oder Apple? Oder alte Firmenhandys nutzen?
-- **Nächster Schritt:** Anforderungen im Detail mit Finki klären. Siehe auch [[Offene Themen Onboarding]] (Privatgeräte, QA-Fotos, MDM).
+- **Nächster Schritt:** Anforderungen im Detail mit Finki klären. Siehe auch [[WLAN und Privatgeräte]] (Privatgeräte, QA-Fotos), [[MDM Anbietervergleich]].
 
 ## Aufgaben
 
