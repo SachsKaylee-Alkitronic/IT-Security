@@ -13,14 +13,14 @@ Christoph ist intern Ansprechpartner für Claude und bisher für den Großteil d
 > [!summary] Auf einen Blick
 > 1. **Hardware Susanne:** Bildschirm aus dem Serverraum ausgeliehen, Tastatur/Maus fehlen → freie Geräte oder bestellen?
 > 2. **Bitdefender:** Zugang zur GravityZone-Konsole fehlt, um bei Susanne auszurollen. Wer verwaltet den Zugang?
-> 3. **Claude Team-Härtung:** Owner-Rechte, „Rate chats“ abschalten, Org-UUID, Lizenzen, „Ask alki Technik“.
+> 3. **Claude:** Anfragen nach tieferer Integration (inzwischen 3 Personen, u. a. Martin und Tatjana) – vorher Härtung, Datenschutz und Datenregeln klären. Dazu Owner-Rechte, „Rate chats“, Org-UUID, Lizenzen, „Ask alki Technik“.
 > 4. **Übergabe:** Christoph ist in alkiINFRA bei ca. 25 Apps/Dienstleistern als interner Ansprechpartner eingetragen.
 
 ## Agenda-Vorschlag
 
 1. Hardware Susanne (5 min)
 2. Bitdefender-Zugang (5 min)
-3. Claude Team-Härtung und „Ask alki Technik“ (15 min)
+3. Claude: Integrationswünsche, Härtung und „Ask alki Technik“ (20 min)
 4. Copilot-Lizenzen (5 min)
 5. Übergabe der Zuständigkeiten (10 min)
 
@@ -52,7 +52,23 @@ Fragen:
 
 ## 3. Claude Team-Härtung
 
-Details: [[Claude Team Härtung]], [[Claude Wissensdatenbank]]. Asana: „KI Richtlinien / Härtung“ (fällig 24.11.). Ich bin kein Admin der Claude-Organisation; Änderungen im Admin-Bereich gehen nur mit Christoph.
+Details: [[Claude Team Härtung]], [[Claude Wissensdatenbank]], [[KI-Richtlinie]]. Asana: [„KI Richtlinien / Härtung“](https://app.asana.com/1/1200260089531856/project/1219010714476165/task/1219630066830578) (fällig 24.11.).
+
+### Anfragen nach tieferer Claude-Integration
+
+- Mehrere Mitarbeitende möchten Claude tiefer in den Unternehmenskosmos einbinden (E-Mails usw.). Laut Asana Martin und Tatjana, **inzwischen sind es 3 Personen**.
+- Reihenfolge aus Sicht IT: **erst Härtung, Datenschutz und Datenregeln, dann Integration.**
+- Die Anbindung an M365 (Mail, Kalender, Teams, SharePoint) läuft über den Microsoft-365-Connector. Dafür braucht es die Freigabe durch den Claude-Owner und die Zustimmung eines globalen Entra-Admins. Mail und Teams als Quelle sind im Team-Plan datenschutzrechtlich kritisch (keine zentrale Löschung/Auskunft), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].
+
+Fragen:
+
+- [ ] Claude: Bekommen die 3 Interessenten eine Lizenz? Wer entscheidet und wer zahlt (Kostenstelle)? (alkiINFRA: aktuell 2 Lizenzen)
+- [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen der 3 Personen einsammeln
+- [ ] Claude: Welche Daten dürfen in Claude verarbeitet werden? Regel für die [[KI-Richtlinie]] festlegen, Datenschutz (Kreiti) einbinden
+- [ ] Claude: Kann Copilot die Wünsche abdecken (in M365 und zwischen den Apps integriert)? Lizenzen sind bereits vorhanden, siehe Abschnitt 4
+
+### Härtung und Administration
+ Ich bin kein Admin der Claude-Organisation; Änderungen im Admin-Bereich gehen nur mit Christoph.
 
 Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?expand=detail)): Team-Plan, 2 Firmenlizenzen, genutzt von IT und Rechnungswesen (Stand 13.10., prüfen).
 
