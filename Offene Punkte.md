@@ -5,7 +5,6 @@ autor: Kaylee Sachs (IT)
 status: Automatisch (Tasks)
 tags: [it-security, übersicht, aufgaben]
 ---
-
 # Offene Punkte
 
 Sammelt alle nicht abgehakten Checkboxen aus den Notizen (Plugin Tasks). Abhaken geht direkt hier, die Änderung landet in der jeweiligen Notiz. Status der Themen: [[00 Übersicht]].

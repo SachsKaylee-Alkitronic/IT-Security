@@ -13,19 +13,6 @@ Startseite des Vaults. Hier stehen alle Themen mit Status und die geplante Reihe
 > [!danger] Höchste Priorität
 > [[Lokale Admins und LAPS]]: Alle Benutzer sind lokale Admins, gemeinsames lokales Admin-Konto `sysadmin`, LAPS nicht aktiv.
 
-## Ablage
-
-| Ordner | Inhalt |
-|---|---|
-| `Themen/<Bereich>/` | Eine Notiz pro Thema oder Projekt (Planung, SOLL, offene Punkte). Status im Frontmatter. |
-| `Anleitungen/` | Betriebshandbücher und Schritt-für-Schritt-Anleitungen |
-| `Mitschriften/` | Briefings, Protokolle, Termine (Dateiname mit Datum) |
-| `Anhänge/` | PDFs und andere Dateien, Unterordner pro Thema |
-| `Skripte/` | Skripte und deren Ausgaben |
-| `Archiv/` | Abgeschlossene oder verworfene Themen |
-
-Neue Themen bekommen eine eigene Notiz im passenden Bereich, nicht einen Abschnitt in einer Sammelnotiz. Ist ein Thema abgeschlossen oder verworfen, wandert es nach `Archiv/`. Links bleiben dabei gültig, weil Obsidian sie über den Dateinamen auflöst.
-
 ## Themen nach Bereich
 
 Wird automatisch aus dem Frontmatter (`status`) der Notizen unter `Themen/` erzeugt (Plugin Dataview). „Offen“ zählt die nicht abgehakten Checkboxen der Notiz.
@@ -39,6 +26,18 @@ TABLE WITHOUT ID
 FROM "Themen"
 SORT file.folder ASC, file.name ASC
 ```
+## Ablage
+
+| Ordner              | Inhalt                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| `Themen/<Bereich>/` | Eine Notiz pro Thema oder Projekt (Planung, SOLL, offene Punkte). Status im Frontmatter. |
+| `Anleitungen/`      | Betriebshandbücher und Schritt-für-Schritt-Anleitungen                                   |
+| `Mitschriften/`     | Briefings, Protokolle, Termine (Dateiname mit Datum)                                     |
+| `Anhänge/`          | PDFs und andere Dateien, Unterordner pro Thema                                           |
+| `Skripte/`          | Skripte und deren Ausgaben                                                               |
+| `Archiv/`           | Abgeschlossene oder verworfene Themen                                                    |
+
+Neue Themen bekommen eine eigene Notiz im passenden Bereich, nicht einen Abschnitt in einer Sammelnotiz. Ist ein Thema abgeschlossen oder verworfen, wandert es nach `Archiv/`. Links bleiben dabei gültig, weil Obsidian sie über den Dateinamen auflöst.
 
 ## Konventionen
 
