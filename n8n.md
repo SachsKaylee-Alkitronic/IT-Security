@@ -50,12 +50,14 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 - [ ] n8n-Konten in die Offboarding-Checkliste aufnehmen
 
 ### 3. Härten
-- [ ] Prüfen, ob „Execute Command“ und andere riskante Nodes gesperrt sind (`NODES_EXCLUDE`)
-- [ ] Community-Nodes abschalten oder nur geprüfte zulassen
-- [ ] `n8n audit` ausführen und Ergebnisse abarbeiten
+- [x] Prüfen, ob „Execute Command“ und andere riskante Nodes gesperrt sind (`NODES_EXCLUDE`): gesperrt sind `executeCommand`, `localFileTrigger`, `e2eTest`, `dynamicCredentialCheck` (Audit 2026-11-23)
+- [ ] Community-Nodes abschalten (`N8N_COMMUNITY_PACKAGES_ENABLED=false`), laut Audit derzeit **aktiv**
+- [ ] Public API abschalten, falls nicht genutzt (`N8N_PUBLIC_API_DISABLED=true`), laut Audit derzeit **aktiv**
+- [x] `n8n audit` ausführen (2026-11-23), Ergebnisse siehe unten
 - [ ] SMTP für Einladungen und Passwort-Resets einrichten
 
 ### 4. Updates
+- [ ] Update von 2.46.6 auf aktuelle Version (2.48.8, keine Breaking Changes laut Audit); vorher `pg_dump` der Datenbank `n8n`
 - [ ] Version weiterhin fest vorgeben
 - [ ] GitHub-Sicherheitsmeldungen von n8n abonnieren
 - [ ] Kritische Lücken innerhalb weniger Tage einspielen
@@ -82,3 +84,17 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 - [n8n Docs – Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features/)
 - [n8n Enterprise vs Community 2026 (n8nlogic)](https://n8nlogic.com/blog/n8n-enterprise-vs-community-2026)
 - [n8n Pricing 2026 (Jetadmin)](https://www.jetadmin.io/blog/n8n-pricing/)
+
+## Audit 2026-11-23 (`n8n audit`)
+
+Nur der Bericht „Instance“ hatte Befunde. Credentials, Datenbank, Nodes und Dateisystem ohne Befund (n8n gibt leere Berichte nicht aus).
+
+| Punkt | Stand | Bewertung |
+|---|---|---|
+| Version | 2.46.6, 3 Updates verfügbar (2.46.7, 2.47.7, 2.48.8), keine als Sicherheitsfix markiert | Update einplanen |
+| Community-Pakete | aktiv | abschalten |
+| Public API | aktiv | abschalten, falls nicht genutzt |
+| Templates | aktiv | unkritisch |
+| Versionshinweise | aktiv | gut |
+| Riskante Nodes | `executeCommand`, `localFileTrigger`, `e2eTest`, `dynamicCredentialCheck` gesperrt | gut |
+| Telemetrie (Diagnostics) | aus | gut |
