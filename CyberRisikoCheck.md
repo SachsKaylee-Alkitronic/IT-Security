@@ -15,8 +15,9 @@ Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pd
 > [!summary] Auf einen Blick
 > - Vorgespräch am 12.11.2026 geführt.
 > - **Entscheidung (Jour Fixe 2026-11-19): weitermachen.** Termin bestätigen, Alex informieren (Teilnahme verpflichtend), MCS einladen.
+> - **Stand 2026-11-23:** Termin vereinbart, Teilnehmende informiert. **MCS noch nicht eingeladen.**
 > - **Guter Startpunkt, kein Audit:** keine technische Tiefenprüfung; auch volle Erfüllung bedeutet keinen umfassenden Schutz.
-> - **Nächster Schritt:** intern entscheiden, dann Termin für den Haupttermin bei Fr. Hußnätter anfragen (online, **ab KW 10/2027**, 2. Märzwoche).
+> - **Nächster Schritt:** MCS zum Haupttermin einladen.
 > - **Pflicht:** Geschäftsführung (Hr. Kipfelsberger) muss dabei sein, externer IT-Dienstleister erwünscht.
 > - **Förderung:** Digitalbonus Bayern für daraus abgeleitete *neue* Maßnahmen.
 
@@ -115,9 +116,10 @@ Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
 - Haftung: Ergebnis rein empfehlend, BSI haftet nicht für Korrektheit/Vollständigkeit.
 
 ## Nächste Schritte
-- [ ] Intern entscheiden (GF), ob der CRC durchgeführt wird
-- [ ] Teilnehmerkreis festlegen, MCS anfragen
-- [ ] Termin bei Fr. Hußnätter vereinbaren (ab KW 10/2027)
+- [x] Intern entscheiden (GF), ob der CRC durchgeführt wird (Jour Fixe 2026-11-19: weitermachen)
+- [x] Teilnehmende informiert, Teilnahme der GF verpflichtend (2026-11-23)
+- [ ] MCS zum Haupttermin einladen
+- [x] Termin bei Fr. Hußnätter vereinbart (2026-11-23)
 - [ ] WZ-Code bei der Buchhaltung bestätigen lassen (Kandidaten oben)
 - [ ] Unterlagen 1–9 sichten bzw. Lücken ehrlich dokumentieren
 - [ ] Förderlotse für Digitalbonus kontaktieren, sobald Maßnahmen feststehen
