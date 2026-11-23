@@ -208,7 +208,7 @@ cd /opt/proxy && docker compose up -d
 
 ## Offene Punkte
 
-- [ ] Automatische Erneuerung des pgAdmin-Zertifikats einmal im Log bestätigen
+- [x] Automatische Erneuerung des pgAdmin-Zertifikats bestätigt (2026-11-23: aktuelles Zertifikat gültig 2026-11-23 00:03 bis 2026-11-24 00:04 UTC, Aussteller Alkitronic Infrastructure CA)
 - [x] n8n hinter Caddy stellen (2026-11-09, `N8N_PROXY_HOPS=1`, kein eigener Port)
 - [x] Activepieces hinter Caddy stellen (2026-11-09, kein eigener Port)
 - [ ] Port 9000 von step-ca nach außen einschränken (nur Admins)

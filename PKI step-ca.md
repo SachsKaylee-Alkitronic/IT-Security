@@ -41,8 +41,8 @@ Alkitronic Infrastructure CA
 
 | Komponente | Stand |
 |---|---|
-| **Root CA** | „Alkitronic Root CA“. Mit `step` auf einem Windows-Rechner erstellt, privater Schlüssel offline und passwortgeschützt. Das öffentliche Zertifikat liegt im CA-Volume und unter `/opt/pki/root_ca.crt` auf `docker01`. |
-| **Intermediate CA** | „Alkitronic Infrastructure CA“, von der Root signiert. Name Constraints (kritisch): erlaubt `internal.alkitronic.com` und `alkitronic.local` inkl. Subdomains, ausgeschlossen alle IPv4/IPv6-Adressen. `maxPathLen 0`. Schlüssel passwortgeschützt im CA-Volume. |
+| **Root CA** | „Alkitronic Root CA“. Mit `step` auf einem Windows-Rechner erstellt, privater Schlüssel offline und passwortgeschützt. Das öffentliche Zertifikat liegt im CA-Volume und unter `/opt/pki/root_ca.crt` auf `docker01`. Gültig 2026-11-03 bis **2126-10-10** (geprüft 2026-11-23). |
+| **Intermediate CA** | „Alkitronic Infrastructure CA“, von der Root signiert. Name Constraints (kritisch): erlaubt `internal.alkitronic.com` und `alkitronic.local` inkl. Subdomains, ausgeschlossen alle IPv4/IPv6-Adressen. `maxPathLen 0`. Schlüssel passwortgeschützt im CA-Volume. ECDSA P-256, gültig 2026-11-03 bis **2031-11-02** (geprüft 2026-11-23). |
 | **step-ca** | `smallstep/step-ca:0.30.2` auf `docker01`, `/opt/pki/compose.yaml`, Volume `step_ca_data` (extern). Erreichbar unter `https://pki.internal.alkitronic.com:9000`, im Docker-Netz `proxy` unter demselben Namen. |
 | **Provisioner `acme`** | ACME für Caddy. Vorlage `acme.tpl`: nur Namen unter `.internal.alkitronic.com`, nur Serverzertifikate (`serverAuth`), 24 h Laufzeit. |
 | **Provisioner `it@alkitronic.com`** | JWK, passwortgeschützt. Für manuelle Zertifikate durch Admins. |
@@ -147,7 +147,8 @@ Vorschlag:
 
 - [ ] Backup: VM-Backup mit der zuständigen Person klären, verschlüsselte CA-Kopie anlegen, Restore-Test
 - [ ] Port 9000 einschränken
-- [ ] Ablaufdaten von Root und Intermediate ermitteln und hier eintragen
+- [x] Ablaufdaten von Root und Intermediate ermitteln und hier eintragen (2026-11-23)
+- [ ] Erneuerung des Intermediate vor 2031-11-02 einplanen (Erinnerung ca. 3 Monate vorher, zusätzlich im [[Monitoring]])
 - [ ] Ablage des JWK-Passworts und der Root-Passphrase dokumentieren (Bitwarden, offline)
 - [ ] Verantwortlichkeiten für Root- und Intermediate-Schlüssel festlegen
 - [ ] Monitoring für Container, Health-Endpunkt und Ablaufdaten
