@@ -51,13 +51,15 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 
 ### 3. Härten
 - [x] Prüfen, ob „Execute Command“ und andere riskante Nodes gesperrt sind (`NODES_EXCLUDE`): gesperrt sind `executeCommand`, `localFileTrigger`, `e2eTest`, `dynamicCredentialCheck` (Audit 2026-11-23)
-- [ ] Community-Nodes abschalten (`N8N_COMMUNITY_PACKAGES_ENABLED=false`), laut Audit derzeit **aktiv**
-- [ ] Public API abschalten, falls nicht genutzt (`N8N_PUBLIC_API_DISABLED=true`), laut Audit derzeit **aktiv**
+- [x] Community-Nodes abgeschaltet (`N8N_COMMUNITY_PACKAGES_ENABLED: "false"` in `compose.yaml`, per Audit bestätigt 2026-11-23)
+- [x] Public API abgeschaltet (`N8N_PUBLIC_API_DISABLED: "true"` in `compose.yaml`, per Audit bestätigt 2026-11-23)
+  - Hinweis: Variablen in `/opt/n8n/.env` wirken nur als `${…}`-Platzhalter in `compose.yaml`, sie landen nicht automatisch im Container.
+- [ ] Root-CA korrekt einbinden: Beim Start meldet n8n `ERROR: Access denied '/opt/custom-certificates'` (Einbindung als Einzeldatei, Verzeichnis gehört root, `c_rehash` als Benutzer `node` scheitert). Lösung: Datei an anderen Pfad einbinden und `NODE_EXTRA_CA_CERTS` setzen, danach Verbindung zu `pki.internal.alkitronic.com` aus dem Container testen.
 - [x] `n8n audit` ausführen (2026-11-23), Ergebnisse siehe unten
 - [ ] SMTP für Einladungen und Passwort-Resets einrichten
 
 ### 4. Updates
-- [ ] Update von 2.46.6 auf aktuelle Version (2.48.8, keine Breaking Changes laut Audit); vorher `pg_dump` der Datenbank `n8n`
+- [x] Update von 2.46.6 auf die aktuelle Version durchgeführt (2026-11-23, ohne vorherigen `pg_dump`, da Testinstallation ohne produktive Daten); Audit danach ohne Hinweis auf ausstehende Updates
 - [ ] Version weiterhin fest vorgeben
 - [ ] GitHub-Sicherheitsmeldungen von n8n abonnieren
 - [ ] Kritische Lücken innerhalb weniger Tage einspielen
@@ -98,3 +100,5 @@ Nur der Bericht „Instance“ hatte Befunde. Credentials, Datenbank, Nodes und 
 | Versionshinweise | aktiv | gut |
 | Riskante Nodes | `executeCommand`, `localFileTrigger`, `e2eTest`, `dynamicCredentialCheck` gesperrt | gut |
 | Telemetrie (Diagnostics) | aus | gut |
+
+**Nachtrag 2026-11-23:** Nach Update und Anpassung der `compose.yaml` meldet das Audit Community-Pakete und Public API als **aus** und keine ausstehenden Updates mehr.
