@@ -36,13 +36,13 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 - Admin-Zugänge zu Geräten (Switches, NAS, USV …) jeweils mit eigenem Passwort im Passwortmanager.
 - Lokale Adminrechte der Nutzer entziehen. Langfristig über Intune, vorher ggf. per Gruppenrichtlinie.
 
-**Frage an MCS:** Wie heißt das lokale Admin-Konto auf den Clients und ist das Passwort überall gleich?
+**Frage an MCS:** Wie heißt das lokale Admin-Konto auf den Clients und ist das Passwort überall gleich? → Auf Kaylees Laptop heißt es `sysadmin` (Stichprobe 2026-11-23, siehe unten). Ob das Kennwort überall gleich ist, ist offen.
 
 **Antwort MCS (2026-11-19):** Jeder Benutzer hat selbst lokale Adminrechte. Name und Passwort eines gemeinsamen lokalen Admin-Kontos sind damit noch nicht beantwortet.
 
 **Antworten MCS im Termin 2026-11-19** (siehe [[MCS Termin 2026-11-19]], alkiINFRA `dc` → Clients):
 - [x] Adminrechte und Ersteinrichtung: alles von Hand, keine GPO.
-- [x] Gemeinsames lokales Admin-Konto: **Ja, mit demselben Kennwort wie der Domänenadmin.** Genutzt, wenn ein MA ausscheidet, der DC down ist oder Admin-Aufgaben in Abwesenheit des MA nötig sind.
+- [x] Gemeinsames lokales Admin-Konto: Laut MCS **ja, mit demselben Kennwort wie der Domänenadmin** (Aussage im Termin; auf Kaylees Laptop am 2026-11-23 **widerlegt**, siehe Stichprobe unten). Genutzt, wenn ein MA ausscheidet, der DC down ist oder Admin-Aufgaben in Abwesenheit des MA nötig sind.
 - [x] Ziel: alle lokalen Adminrechte entziehen. Markus findet das Ziel sehr gut; vorher war es unrealistisch, weil MCS sonst für alles anfahren müsste. Erster Zwischenschritt laut Markus: UAC aktivieren.
 - [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag? (noch nicht geklärt)
 
@@ -60,8 +60,10 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
   - [ ] Voraussetzungen: AD-Schema für Windows LAPS erweitern (`Update-LapsADSchema`), Leserechte auf das Kennwort nur für IT/MCS-Gruppe, Client-OU anlegen
 
 > [!danger] Höchste Priorität
-> Lokales Admin-Konto und Domänenadmin teilen sich ein Kennwort, und jeder Benutzer ist lokaler Admin. Ein einziger kompromittierter Client reicht, um den Hash des lokalen Admin-Kontos auszulesen und damit Domänenadmin zu werden. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
-> - [ ] **Sofort:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen.
+> Jeder Benutzer ist lokaler Admin, und es gibt ein gemeinsames lokales Admin-Konto (`sysadmin`), dessen Kennwort vermutlich auf allen Clients gleich ist (noch zu bestätigen). Ein einziger kompromittierter Client reicht dann, um den Hash auszulesen und sich per Pass-the-Hash auf allen anderen Clients als Admin anzumelden. Meldet sich dort irgendwann ein Domänen-Admin an, ist auch die Domäne verloren. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
+>
+> MCS gab an, das lokale Admin-Kennwort sei identisch mit dem des Domänenadmins. Auf Kaylees Laptop trifft das **nicht** zu (2026-11-23). Für ältere Clients ist es nicht ausgeschlossen.
+> - [ ] **Bald:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen. Weiterhin sinnvoll: Es ist mehreren Personen bekannt, steht evtl. in den Altlisten und könnte auf älteren Clients noch als lokales Kennwort dienen.
 > - [ ] **Danach:** Windows LAPS für das lokale Admin-Konto einführen (eigenes Kennwort pro Gerät, im AD gespeichert). Löst auch den Notfallzugang bei ausgeschiedenen MA und DC-Ausfall.
 > - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen.
 
