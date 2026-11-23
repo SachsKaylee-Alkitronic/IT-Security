@@ -54,7 +54,7 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 - [x] Community-Nodes abgeschaltet (`N8N_COMMUNITY_PACKAGES_ENABLED: "false"` in `compose.yaml`, per Audit bestätigt 2026-11-23)
 - [x] Public API abgeschaltet (`N8N_PUBLIC_API_DISABLED: "true"` in `compose.yaml`, per Audit bestätigt 2026-11-23)
   - Hinweis: Variablen in `/opt/n8n/.env` wirken nur als `${…}`-Platzhalter in `compose.yaml`, sie landen nicht automatisch im Container.
-- [ ] Root-CA korrekt einbinden: Beim Start meldet n8n `ERROR: Access denied '/opt/custom-certificates'` (Einbindung als Einzeldatei, Verzeichnis gehört root, `c_rehash` als Benutzer `node` scheitert). Lösung: Datei an anderen Pfad einbinden und `NODE_EXTRA_CA_CERTS` setzen, danach Verbindung zu `pki.internal.alkitronic.com` aus dem Container testen.
+- [x] Root-CA korrekt eingebunden (2026-11-23): Verzeichnis `/opt/n8n/custom-certificates` (Eigentümer UID 1000, beschreibbar, da `c_rehash` beim Start Hash-Links anlegt) nach `/opt/custom-certificates`. Enthält eine **Kopie** von `/opt/pki/root_ca.crt`, bei Root-Wechsel von Hand aktualisieren. Vorher Einzeldatei-Mount → `ERROR: Access denied '/opt/custom-certificates'`.
 - [x] `n8n audit` ausführen (2026-11-23), Ergebnisse siehe unten
 - [ ] SMTP für Einladungen und Passwort-Resets einrichten
 
