@@ -50,7 +50,7 @@ Fragen:
 - [ ] Christoph: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Zugangsdaten danach in Bitwarden
 - [ ] Christoph: Ist in der Konsole sichtbar, welche Geräte geschützt sind und seit wann die Lizenz abgelaufen war? Ergebnis in alkiINFRA eintragen
 
-## 3. Claude Team-Härtung
+## 3. Claude: Integrationswünsche und Härtung
 
 Details: [[Claude Team Härtung]], [[Claude Wissensdatenbank]], [[KI-Richtlinie]]. Asana: [„KI Richtlinien / Härtung“](https://app.asana.com/1/1200260089531856/project/1219010714476165/task/1219630066830578) (fällig 24.11.).
 
@@ -68,7 +68,8 @@ Fragen:
 - [ ] Claude: Kann Copilot die Wünsche abdecken (in M365 und zwischen den Apps integriert)? Lizenzen sind bereits vorhanden, siehe Abschnitt 4
 
 ### Härtung und Administration
- Ich bin kein Admin der Claude-Organisation; Änderungen im Admin-Bereich gehen nur mit Christoph.
+
+Ich bin kein Admin der Claude-Organisation; Änderungen im Admin-Bereich gehen nur mit Christoph.
 
 Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?expand=detail)): Team-Plan, 2 Firmenlizenzen, genutzt von IT und Rechnungswesen (Stand 13.10., prüfen).
 
