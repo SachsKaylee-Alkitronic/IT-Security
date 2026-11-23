@@ -50,10 +50,14 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 - Eingebauter `Administrator` deaktiviert. Aktiv ist das lokale Konto **`sysadmin`** (RID 1001 = bei der Einrichtung angelegt), Mitglied der lokalen Administratoren, Kennwort gesetzt 2026-09-29 (Einrichtung des Laptops).
 - Lokale Admins: `Administrator`, `sysadmin`, `Domänen-Admins`, `Kaylee.Sachs` (einzeln eingetragen, passt zu „alles von Hand“).
 - `runas` an `sysadmin` mit dem Domänenadmin-Kennwort **schlägt fehl**. Die MCS-Aussage stimmt zumindest hier nicht.
+- **LAPS nicht aktiv:** keine Richtlinie (Windows LAPS GPO/CSP, altes AdmPwd), altes LAPS nicht installiert. Windows LAPS ist im OS enthalten (Build 26200), Ereignis 10024 „Richtlinie deaktiviert“ stündlich.
+- Computer-GPOs: nur Default Domain Policy, „PKI - Alkitronic Root CA“, „Bitwarden“.
+- Computerobjekt liegt im Standardcontainer `CN=Computers` (keine OU). **Wichtig für den LAPS-Rollout:** An `CN=Computers` lassen sich keine GPOs verknüpfen. Entweder OU-Struktur für Clients anlegen und Rechner verschieben (sauber, auch für spätere GPOs) oder die LAPS-GPO an die Domäne verknüpfen und per Sicherheitsfilter auf Clients begrenzen.
 - [ ] Bei MCS klären: Gibt es `sysadmin` auf allen Clients? Überall dasselbe Kennwort? Wo ist es dokumentiert? (Gleiches Kennwort überall = Seitwärtsbewegung per Pass-the-Hash auf alle Clients möglich, auch ohne Domänenadmin.)
 - [ ] Prüfen, ob das `sysadmin`-Kennwort in den Altlisten steht ([[Passwort-Rotation Altlisten]])
 - [ ] Stichprobe auf 2–3 weiteren Clients (älterer Rechner, Kirks neuer Rechner)
 - [ ] Windows LAPS so konfigurieren, dass es das Konto `sysadmin` verwaltet (Richtlinie „Name des zu verwaltenden Administratorkontos“), statt eines neuen Kontos
+  - [ ] Voraussetzungen: AD-Schema für Windows LAPS erweitern (`Update-LapsADSchema`), Leserechte auf das Kennwort nur für IT/MCS-Gruppe, Client-OU anlegen
 
 > [!danger] Höchste Priorität
 > Lokales Admin-Konto und Domänenadmin teilen sich ein Kennwort, und jeder Benutzer ist lokaler Admin. Ein einziger kompromittierter Client reicht, um den Hash des lokalen Admin-Kontos auszulesen und damit Domänenadmin zu werden. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
