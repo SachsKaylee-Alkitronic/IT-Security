@@ -1,0 +1,55 @@
+---
+title: Lokale Admins und LAPS
+datum: 2026-10-20
+aktualisiert: 2026-11-23
+autor: Kaylee Sachs (IT)
+status: In Klärung – höchste Priorität
+tags: [it-security, lokale-admins, laps, ad, gpo]
+---
+
+# Lokale Admins und LAPS
+
+> [!summary] Kernaussage
+> Alle Benutzer sind lokale Admins, es gibt ein gemeinsames lokales Admin-Konto (`sysadmin`), Windows LAPS ist nicht aktiv. Größter Hebel ist der Entzug der Adminrechte, LAPS ist danach der Notfallzugang für IT und MCS.
+
+Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onboarding]].
+
+**IST:** Passwörter, besonders von Admin-Konten, werden wiederverwendet. Alle Nutzer sind lokale Admins auf ihren Geräten.
+
+**Idee:**
+- **Windows LAPS** (in Windows enthalten, kostenlos): Jedes Gerät bekommt ein eigenes, zufälliges Passwort für das lokale Admin-Konto. Es wird automatisch gewechselt und im AD gespeichert. Funktioniert mit der heutigen lokalen AD-Domäne, ohne Intune.
+- Admin-Zugänge zu Geräten (Switches, NAS, USV …) jeweils mit eigenem Passwort im Passwortmanager.
+- Lokale Adminrechte der Nutzer entziehen. Langfristig über Intune, vorher ggf. per Gruppenrichtlinie.
+
+**Frage an MCS:** Wie heißt das lokale Admin-Konto auf den Clients und ist das Passwort überall gleich? → Auf Kaylees Laptop heißt es `sysadmin` (Stichprobe 2026-11-23, siehe unten). Ob das Kennwort überall gleich ist, ist offen.
+
+**Antwort MCS (2026-11-19):** Jeder Benutzer hat selbst lokale Adminrechte. Name und Passwort eines gemeinsamen lokalen Admin-Kontos sind damit noch nicht beantwortet.
+
+**Antworten MCS im Termin 2026-11-19** (siehe [[MCS Termin 2026-11-19]], alkiINFRA `dc` → Clients):
+- [x] Adminrechte und Ersteinrichtung: alles von Hand, keine GPO.
+- [x] Gemeinsames lokales Admin-Konto: Laut MCS **ja, mit demselben Kennwort wie der Domänenadmin** (Aussage im Termin; auf Kaylees Laptop am 2026-11-23 **widerlegt**, siehe Stichprobe unten). Genutzt, wenn ein MA ausscheidet, der DC down ist oder Admin-Aufgaben in Abwesenheit des MA nötig sind.
+- [x] Ziel: alle lokalen Adminrechte entziehen. Markus findet das Ziel sehr gut; vorher war es unrealistisch, weil MCS sonst für alles anfahren müsste. Erster Zwischenschritt laut Markus: UAC aktivieren.
+- [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag? (noch nicht geklärt)
+
+**Stichprobe 2026-11-23 (Kaylees Laptop `5CD55266CX`):**
+- Eingebauter `Administrator` deaktiviert. Aktiv ist das lokale Konto **`sysadmin`** (RID 1001 = bei der Einrichtung angelegt), Mitglied der lokalen Administratoren, Kennwort gesetzt 2026-09-29 (Einrichtung des Laptops).
+- Lokale Admins: `Administrator`, `sysadmin`, `Domänen-Admins`, `Kaylee.Sachs` (einzeln eingetragen, passt zu „alles von Hand“).
+- `runas` an `sysadmin` mit dem Domänenadmin-Kennwort **schlägt fehl**. Die MCS-Aussage stimmt zumindest hier nicht.
+- **LAPS nicht aktiv:** keine Richtlinie (Windows LAPS GPO/CSP, altes AdmPwd), altes LAPS nicht installiert. Windows LAPS ist im OS enthalten (Build 26200), Ereignis 10024 „Richtlinie deaktiviert“ stündlich.
+- Computer-GPOs: nur Default Domain Policy, „PKI - Alkitronic Root CA“, „Bitwarden“.
+- Computerobjekt liegt im Standardcontainer `CN=Computers` (keine OU). **Wichtig für den LAPS-Rollout:** An `CN=Computers` lassen sich keine GPOs verknüpfen. Entweder OU-Struktur für Clients anlegen und Rechner verschieben (sauber, auch für spätere GPOs) oder die LAPS-GPO an die Domäne verknüpfen und per Sicherheitsfilter auf Clients begrenzen.
+- [ ] Bei MCS klären: Gibt es `sysadmin` auf allen Clients? Überall dasselbe Kennwort? Wo ist es dokumentiert? (Gleiches Kennwort überall = Seitwärtsbewegung per Pass-the-Hash auf alle Clients möglich, auch ohne Domänenadmin.)
+- [ ] Prüfen, ob das `sysadmin`-Kennwort in den Altlisten steht ([[Passwort-Rotation Altlisten]])
+- [ ] Stichprobe auf 2–3 weiteren Clients (älterer Rechner, Kirks neuer Rechner)
+- [ ] Windows LAPS so konfigurieren, dass es das Konto `sysadmin` verwaltet (Richtlinie „Name des zu verwaltenden Administratorkontos“), statt eines neuen Kontos
+  - [ ] Voraussetzungen: AD-Schema für Windows LAPS erweitern (`Update-LapsADSchema`), Leserechte auf das Kennwort nur für IT/MCS-Gruppe, Client-OU anlegen
+
+> [!danger] Höchste Priorität
+> Jeder Benutzer ist lokaler Admin, und es gibt ein gemeinsames lokales Admin-Konto (`sysadmin`), dessen Kennwort vermutlich auf allen Clients gleich ist (noch zu bestätigen). Ein einziger kompromittierter Client reicht dann, um den Hash auszulesen und sich per Pass-the-Hash auf allen anderen Clients als Admin anzumelden. Meldet sich dort irgendwann ein Domänen-Admin an, ist auch die Domäne verloren. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
+>
+> MCS gab an, das lokale Admin-Kennwort sei identisch mit dem des Domänenadmins. Auf Kaylees Laptop trifft das **nicht** zu (2026-11-23). Für ältere Clients ist es nicht ausgeschlossen.
+> - [ ] **Bald:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen. Weiterhin sinnvoll: Es ist mehreren Personen bekannt, steht evtl. in den Altlisten und könnte auf älteren Clients noch als lokales Kennwort dienen.
+> - [ ] **Danach:** Windows LAPS für das lokale Admin-Konto einführen (eigenes Kennwort pro Gerät, im AD gespeichert). Löst auch den Notfallzugang bei ausgeschiedenen MA und DC-Ausfall.
+> - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen.
+
+**Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.

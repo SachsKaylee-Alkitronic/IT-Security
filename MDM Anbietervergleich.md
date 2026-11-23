@@ -13,7 +13,7 @@ tags: [it-security, mdm, intune]
 > Die Alternativen punkten bei **Windows-Drittanbieter-Patching**, **Linux** und **Hosting in DE**.
 > **Vorschlag für die GF:** Intune als Basis, Patching für Windows ggf. ergänzen (Patch My PC, ManageEngine oder NinjaOne).
 
-Anlass: Impuls der GF, auch Nicht-Microsoft-Anbieter zu prüfen ([[Offene Themen Onboarding]] Nr. 9), konkret vor dem MDM-Pilot mit den [[Werkstatt Tablets]].
+Anlass: Impuls der GF, auch Nicht-Microsoft-Anbieter zu prüfen (siehe [[#Ausgangslage]]), konkret vor dem MDM-Pilot mit den [[Werkstatt Tablets]].
 Plattformen: Windows, Android, iOS wichtig; Linux nice-to-have.
 Recherche vom 2026-11-18 (Web, nicht beim Hersteller angefragt). Preise ohne Gewähr.
 
@@ -50,6 +50,19 @@ Hinweis: Android/iOS-Geräte lassen sich unabhängig vom AD direkt in Intune auf
 - [ ] baramundi: Kiosk/KME für Android
 - [ ] EU-Hosting bei ManageEngine, Hexnode, NinjaOne
 - [ ] Enterprise App Management: aktueller Lizenzstand für Business Premium
+
+## Ausgangslage
+
+Aus den Onboarding-Notizen ([[Offene Themen Onboarding]], Nr. 9):
+
+**Stand:** Intune ist das langfristige Ziel (nach AD/Entra-Sync und Business Premium). Intune ist in Business Premium bereits enthalten.
+
+**Impuls der GF:** Auch andere Anbieter als Microsoft prüfen.
+
+**Für den Vergleich:**
+- Andere Anbieter kosten zusätzlich, Intune ist mit Business Premium schon bezahlt.
+- Kandidaten z. B. baramundi (deutscher Anbieter), Matrix42, NinjaOne, ManageEngine Endpoint Central.
+- Kriterien: Windows und Handys, Softwareverteilung und Updates, Zusammenspiel mit Entra (Bedingter Zugriff), Hosting/Datenstandort, Aufwand für eine Person plus MCS, Erfahrung von MCS mit dem Produkt.
 
 ## Quellen
 

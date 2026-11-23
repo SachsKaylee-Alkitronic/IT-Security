@@ -11,7 +11,7 @@ tags: [it-security, werkstatt, mdm, intune]
 > [!summary] Kernaussage
 > Die Tablets (Samsung Galaxy Tab Active3, Knox) sind da. Einsatz für die neue Reparaturverwaltung und Norizon. Gleichzeitig erster kleiner **MDM-Pilot**.
 
-Siehe auch: [[Servicefalldokumentation KI]], [[Offene Themen Onboarding]] (Privatgeräte, QA-Fotos), [[MDM Anbietervergleich]], [[Jour Fixe 2026-11-12 Protokoll]]
+Siehe auch: [[Servicefalldokumentation KI]], [[WLAN und Privatgeräte]] (Privatgeräte, QA-Fotos), [[MDM Anbietervergleich]], [[Jour Fixe 2026-11-12 Protokoll]]
 
 ## Kontomodell
 

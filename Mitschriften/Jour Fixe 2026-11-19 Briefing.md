@@ -78,7 +78,7 @@ Zeitraum: seit dem letzten Jour Fixe am 12.11.2026. Grundlage: Commits im IT-Sec
 ## 5. Antworten von MCS (vor dem Termin)
 
 - **Backup** (Mail, 17.11.): Active Backup for Business auf der Backup-NAS sichert die VMs → Hyper Backup kopiert verschlüsselt in die Synology C2 Cloud. Zusätzlich wird die Vollnhals-NAS über VPN gesichert. Offen: Aufbewahrung, Unveränderbarkeit der C2-Kopie, Schlüsselverwaltung, Restore-Test, M365.
-- **Lokale Adminrechte:** Jeder Benutzer ist lokaler Admin. Folgerung: Entzug der Rechte ist der größere Hebel, LAPS danach als Notfallzugang. → [[Offene Themen Onboarding]]
+- **Lokale Adminrechte:** Jeder Benutzer ist lokaler Admin. Folgerung: Entzug der Rechte ist der größere Hebel, LAPS danach als Notfallzugang. → [[Lokale Admins und LAPS]]
 - **Monitoring:** MCS hat ein Monitoring mit Mail-Alarmen (CRM-Modul), jeder Monitor wird abgerechnet → **eigenes Tool**. → [[Monitoring]]
 - **Klingelanlage:** läuft noch nicht, nur Fürbacher kann das Problem beheben.
 - **Telefonanlage:** wird durch MCS ausgebaut, Telefonie läuft über Teams. Nachfrage Anfang Februar.
