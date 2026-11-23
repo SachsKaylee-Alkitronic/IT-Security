@@ -46,6 +46,15 @@ Quelle: eigene Notizen „Aufgefallene Probleme oder Impulse“ vom 2026-10-01. 
 - [x] Ziel: alle lokalen Adminrechte entziehen. Markus findet das Ziel sehr gut; vorher war es unrealistisch, weil MCS sonst für alles anfahren müsste. Erster Zwischenschritt laut Markus: UAC aktivieren.
 - [ ] Wofür brauchen die Benutzer die Adminrechte im Alltag? (noch nicht geklärt)
 
+**Stichprobe 2026-11-23 (Kaylees Laptop `5CD55266CX`):**
+- Eingebauter `Administrator` deaktiviert. Aktiv ist das lokale Konto **`sysadmin`** (RID 1001 = bei der Einrichtung angelegt), Mitglied der lokalen Administratoren, Kennwort gesetzt 2026-09-29 (Einrichtung des Laptops).
+- Lokale Admins: `Administrator`, `sysadmin`, `Domänen-Admins`, `Kaylee.Sachs` (einzeln eingetragen, passt zu „alles von Hand“).
+- `runas` an `sysadmin` mit dem Domänenadmin-Kennwort **schlägt fehl**. Die MCS-Aussage stimmt zumindest hier nicht.
+- [ ] Bei MCS klären: Gibt es `sysadmin` auf allen Clients? Überall dasselbe Kennwort? Wo ist es dokumentiert? (Gleiches Kennwort überall = Seitwärtsbewegung per Pass-the-Hash auf alle Clients möglich, auch ohne Domänenadmin.)
+- [ ] Prüfen, ob das `sysadmin`-Kennwort in den Altlisten steht ([[Passwort-Rotation Altlisten]])
+- [ ] Stichprobe auf 2–3 weiteren Clients (älterer Rechner, Kirks neuer Rechner)
+- [ ] Windows LAPS so konfigurieren, dass es das Konto `sysadmin` verwaltet (Richtlinie „Name des zu verwaltenden Administratorkontos“), statt eines neuen Kontos
+
 > [!danger] Höchste Priorität
 > Lokales Admin-Konto und Domänenadmin teilen sich ein Kennwort, und jeder Benutzer ist lokaler Admin. Ein einziger kompromittierter Client reicht, um den Hash des lokalen Admin-Kontos auszulesen und damit Domänenadmin zu werden. Das ist der klassische Weg, auf dem Ransomware ein ganzes Netz übernimmt.
 > - [ ] **Sofort:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen.
