@@ -113,7 +113,9 @@ Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
 | Organization ID | `35b13bc6-460c-4de7-a91e-040bbba4df52` | Wert für `forceLoginOrgUUID` (Maßnahme 3) |
 | Parent organization ID | `7530c4e7-3472-4a41-b8d3-e15ab8c47a32` | Übergeordneter Container für SSO, verifizierte Domains und Gruppen. Bei Team-Plänen wird er angelegt, sobald SSO zum ersten Mal eingerichtet wird. Für die GPO nicht relevant |
 
-Die Domain `alkitronic.com` ist bereits verifiziert (Stand 24.11.), daher existiert die Parent-Organisation. Für SSO fehlt damit nur noch die Anbindung an Entra.
+Die Domain `alkitronic.com` ist bereits verifiziert (Stand 24.11.), daher existiert die Parent-Organisation. **SSO über Entra ID ist eingerichtet (24.11.).**
+
+- [ ] SSO: Anmeldung mit einem normalen Nutzerkonto testen; klären, ob die Anmeldung per SSO erzwungen ist und wie Nutzer bereitgestellt werden (Zuweisung in Entra, JIT/SCIM)
 
 ### Connectoren (Stand 24.11.)
 
