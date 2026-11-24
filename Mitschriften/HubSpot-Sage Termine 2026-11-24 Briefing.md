@@ -28,7 +28,7 @@ Teilnehmende:
 - [ ] Wie werden Sage-Angebote und -Aufträge in HubSpot abgebildet (Deals, Line Items, Custom Objects, nur Eigenschaften)?
   →
 - [ ] Ist die Sage-Kundennummer bei der Migration aus Pipedrive übernommen und sauber gepflegt?
-  →
+  → Keine Migration aus Piepdrive, neuer Datenstamm
 - [ ] Zeitplan: Go-live HubSpot? Ende der Pipedrive-Lizenzen? Muss die Sage-Anbindung zum Go-live fertig sein?
   →
 - [ ] Reicht ein MVP (Kennzahlen pro Firma) für den Start? Angebote/Aufträge in späteren Stufen?
@@ -40,12 +40,25 @@ Teilnehmende:
 - [ ] AVV mit HubSpot vorhanden? Wird weitere Cloud-Middleware eingesetzt? (Kreiti einbinden)
   →
 - [ ] Wer betreibt die Schnittstelle später (Überwachung, Fehlerbehebung)?
-  →
+  → Betrieb bei uns auf SAGE Server
 - [ ] Welche Datenflüsse Sage → Pipedrive gibt es heute, die ersetzt werden müssen?
-  →
+  → Keine, alles wird manuell doppelt gepflegt
 - [ ] Bleibt Sage XRM neben HubSpot bestehen?
   →
-
+- Herr Wöhre, Chef kümmert sich um die Umsetzung
+- Ansprechpartnerin: Petra Scherer (Du)
+- Noch dabei: Martin Höhler
+- In einem ersten Schritt erstmal nur die Unternehmen mit ihrem Namen syncen als POC, dann erweitern
+	- Finale Ausbaustufe: "Deals" verknüpfen -> SAGE Angebote durch HubSpot weg tracken etc
+	- Die Lösung soll eher pragmatisch sein
+- Doppelte Daten: Schwierig
+- BiDi Sync: KANN
+	- Wenn Interessent zu Kunde wird es halt doof weil man es manuell in SAGE übertragen muss
+	- Bisherigen manuell kopierte Kontakte, Unternehmen usw wurden in HubSpot sauber gelabelt
+	- Marina fände Button "In SAGE übertragen" gut
+- Petra: FDI macht am Laufenden Band solche Schnittstellen -> Die kann man Anfragen
+	- Die nutzen auch HubSpot, aber anderes ERP
+	- Die haben auch den Shop angebunden
 ## 16:00 – Stockklauser: Sage-API
 
 Teilnehmende:
