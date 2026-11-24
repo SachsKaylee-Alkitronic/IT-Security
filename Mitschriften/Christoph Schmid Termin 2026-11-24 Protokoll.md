@@ -62,7 +62,8 @@ Offen aus dem Briefing (dort weiter gepflegt):
 
 - Claude: Rollenverteilung (Primary Owner Christoph, Rollen der übrigen), „Rate chats“, Org-UUID, private Zweitkonten, SSO über Entra
 - Claude: Lizenzen für die Interessenten, konkrete Integrationswünsche, Datenregeln für die [[KI-Richtlinie]]
-- „Ask alki Technik“ nutzen oder abschalten
+- „Ask alki Technik“: vorerst deaktiviert (24.11.), Nutzung später entscheiden
+- Claude: Connectoren prüfen und nicht genutzte deaktivieren (siehe [[Claude Team Härtung#Connectoren (Stand 24.11.)]])
 - Bitdefender: eigenes Admin-Konto, Geräteübersicht
 - Übergabe: Folgetermine, AVV Power Partners, Zweitkonto `cs@`
 

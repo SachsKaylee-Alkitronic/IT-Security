@@ -113,7 +113,7 @@ Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
 | Organization ID | `35b13bc6-460c-4de7-a91e-040bbba4df52` | Wert für `forceLoginOrgUUID` (Maßnahme 3) |
 | Parent organization ID | `7530c4e7-3472-4a41-b8d3-e15ab8c47a32` | Übergeordneter Container für SSO, verifizierte Domains und Gruppen. Bei Team-Plänen wird er angelegt, sobald SSO zum ersten Mal eingerichtet wird. Für die GPO nicht relevant |
 
-Die Parent-Organisation deutet darauf hin, dass SSO oder eine Domain-Verifizierung schon einmal begonnen wurde. Prüfen, bevor SSO eingerichtet wird.
+Die Domain `alkitronic.com` ist bereits verifiziert (Stand 24.11.), daher existiert die Parent-Organisation. Für SSO fehlt damit nur noch die Anbindung an Entra.
 
 ### Connectoren (Stand 24.11.)
 
@@ -136,14 +136,14 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 | Figma, Canva | Nur behalten, wenn Marketing sie nutzt |
 | Atlassian (Custom) | Klären, wer ihn eingetragen hat und ob Jira/Confluence genutzt wird |
 
-- [ ] Claude: Nicht genutzte Connectoren deaktivieren (vorher kurz bei den 7 Nutzern nachfragen, wer was angebunden hat)
-- [ ] Claude: Herkunft des Custom-Connectors Atlassian klären
+- [ ] Claude: Nicht genutzte Connectoren deaktivieren (vorher kurz bei den 7 Nutzern nachfragen, wer was angebunden hat) 📅 2026-11-30
+- [ ] Claude: Herkunft des Custom-Connectors Atlassian klären 📅 2026-11-30
 
 ## Rollout
 
 - [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
 - [x] **Maßnahme 1:** „Rate chats“ abgeschaltet, zusätzlich Location Metadata ✅ 2026-11-24
-- [ ] „Rate chats“: mit einem Konto in Web, Desktop und Mobile prüfen, ob die Daumen-Buttons weg sind
+- [x] „Rate chats“: Daumen-Buttons sind weg (in Claude geprüft) ✅ 2026-11-24
 - [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
 - [ ] **Maßnahme 2:** Rundmail mit Anleitung zur Migration, Frist ca. 2 Wochen
 - [x] Org-UUID ermitteln: `35b13bc6-460c-4de7-a91e-040bbba4df52` ✅ 2026-11-24
