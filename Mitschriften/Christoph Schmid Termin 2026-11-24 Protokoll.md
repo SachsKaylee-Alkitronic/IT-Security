@@ -26,7 +26,7 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 
 ### Claude
 - **Christoph hat die Claude-Organisation an Kaylee übergeben.** Die Rollen werden später konkret geregelt. Christoph möchte wegen der Rechnungen wieder Primary Owner werden. Änderungen im Admin-Bereich macht Kaylee danach allein.
-- Inzwischen haben **7 Personen** Zugriff: Alex, Daniel, Tobi, Phil, Zeljko, Christoph, Kaylee.
+- Inzwischen haben **7 Personen** Zugriff: Alekss, Daniel, Tobi, Phil, Zeljko, Christoph, Kaylee.
 - Haltung Christoph: Die Leute nutzen KI ohnehin, notfalls mit privaten Konten. Lieber sinnvoll und sicher selbst aufbauen.
 - **Claude Code und Cowork** werden genutzt und bleiben erlaubt.
 - **Copilot** kann die Integrationswünsche nicht abdecken.
@@ -45,10 +45,14 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 ## Aufgaben
 
 - [ ] Zwei 4K-Bildschirme für Susanne bestellen
+→ Christoph
 - [ ] Ausgeliehenen Bildschirm zurück in den Serverraum, sobald Susannes Bildschirme da sind
-- [ ] Tastatur/Maus aus Utes Büro an Susanne geben
+- [x] Tastatur/Maus aus Utes Büro an Susanne geben ✅ 2026-11-24
+→ Erfolgt
 - [ ] Laptop und Surface aus Christophs silbernem Schrank für Tatjanas Präsentation vorbereiten 📅 2026-11-25
+→ Surface eignet sich nicht, nur der Laptop wird genutzt
 - [ ] Die 2 unbekannten Laptops in Utes Büro identifizieren und in alkiINFRA erfassen
+→ Montag
 - [ ] Bitdefender bei Susanne ausrollen: über MCS oder mit eigenem Konsolenzugang (bei MCS anfragen)
 - [ ] Copilot und Claude neu bewerten 📅 2027-03-31
 

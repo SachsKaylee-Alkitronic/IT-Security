@@ -60,7 +60,7 @@ Details: [[Claude Team Härtung]], [[Claude Wissensdatenbank]], [[KI-Richtlinie]
 ### Anfragen nach tieferer Claude-Integration
 
 - Mehrere Mitarbeitende möchten Claude tiefer in den Unternehmenskosmos einbinden (E-Mails usw.). Laut Asana Martin und Tatjana, **inzwischen sind es 3 Personen**.
-→ inzw. haben bereits 7 Leute Zugriff: Alex und Daniel, Tobi, Phil und Zeljko, Christoph, Kaylee
+→ inzw. haben bereits 7 Leute Zugriff: Alekss (nicht Alex) und Daniel, Tobi, Phil und Zeljko, Christoph, Kaylee
 - Reihenfolge aus Sicht IT: **erst Härtung, Datenschutz und Datenregeln, dann Integration.**
 → Christoph: Die Leute nutzen es ohnehin, wenn nicht durch uns, dann mit Privatsystemen. Wir bauen es lieber sinnvoll und sicher, anstatt das jeder irgendwas macht.
 - Die Anbindung an M365 (Mail, Kalender, Teams, SharePoint) läuft über den Microsoft-365-Connector. Dafür braucht es die Freigabe durch den Claude-Owner und die Zustimmung eines globalen Entra-Admins. Mail und Teams als Quelle sind im Team-Plan datenschutzrechtlich kritisch (keine zentrale Löschung/Auskunft), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].

@@ -104,14 +104,49 @@ Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
 - 7 Personen haben Zugriff. Claude Code und Cowork werden genutzt und bleiben erlaubt (Maßnahme 4 ist damit relevant).
 - Copilot deckt die Integrationswünsche nicht ab. Neubewertung Copilot vs. Claude Ende Q1/2027.
 - Offene Punkte werden am 30.11.2026, 14:30 besprochen.
+- Umgesetzt (24.11.): „Rate chats“ und Location Metadata aus, „Ask alki Technik“ deaktiviert, Org-UUID ermittelt. Mitgliederliste geprüft.
+
+### Organisations-IDs
+
+| ID | Wert | Verwendung |
+|---|---|---|
+| Organization ID | `35b13bc6-460c-4de7-a91e-040bbba4df52` | Wert für `forceLoginOrgUUID` (Maßnahme 3) |
+| Parent organization ID | `7530c4e7-3472-4a41-b8d3-e15ab8c47a32` | Übergeordneter Container für SSO, verifizierte Domains und Gruppen. Bei Team-Plänen wird er angelegt, sobald SSO zum ersten Mal eingerichtet wird. Für die GPO nicht relevant |
+
+Die Parent-Organisation deutet darauf hin, dass SSO oder eine Domain-Verifizierung schon einmal begonnen wurde. Prüfen, bevor SSO eingerichtet wird.
+
+### Connectoren (Stand 24.11.)
+
+Liste: alkiINFRA `claude/Connectoren`. 21 von 22 Connectoren sind für alle freigegeben, GitHub nicht. Ein M365-Connector ist nicht eingetragen.
+
+Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
+
+| Behalten | Begründung |
+|---|---|
+| Asana | Im Einsatz |
+| HubSpot | CRM-Migration läuft |
+| Microsoft Learn | Nur öffentliche Doku, keine Firmendaten |
+| Claude Data, Meetings | Funktionen von Anthropic selbst |
+
+| Deaktivieren (Vorschlag) | Begründung |
+|---|---|
+| Gmail, Google Calendar/Docs/Drive/Sheets/Slides | alkitronic nutzt M365. Die Connectoren ermöglichen, private Google-Konten anzubinden und Firmendaten dorthin zu schreiben |
+| Box, Notion, Slack, Linear, monday.com, Intercom | Nicht im Einsatz (prüfen) |
+| TradingView MCP | Finanzdaten, kein Bezug |
+| Figma, Canva | Nur behalten, wenn Marketing sie nutzt |
+| Atlassian (Custom) | Klären, wer ihn eingetragen hat und ob Jira/Confluence genutzt wird |
+
+- [ ] Claude: Nicht genutzte Connectoren deaktivieren (vorher kurz bei den 7 Nutzern nachfragen, wer was angebunden hat)
+- [ ] Claude: Herkunft des Custom-Connectors Atlassian klären
 
 ## Rollout
 
 - [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
-- [ ] **Maßnahme 1:** „Rate chats“ abschalten und mit Testkonto prüfen
+- [x] **Maßnahme 1:** „Rate chats“ abgeschaltet, zusätzlich Location Metadata ✅ 2026-11-24
+- [ ] „Rate chats“: mit einem Konto in Web, Desktop und Mobile prüfen, ob die Daumen-Buttons weg sind
 - [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
 - [ ] **Maßnahme 2:** Rundmail mit Anleitung zur Migration, Frist ca. 2 Wochen
-- [ ] Org-UUID ermitteln
+- [x] Org-UUID ermitteln: `35b13bc6-460c-4de7-a91e-040bbba4df52` ✅ 2026-11-24
 - [ ] **Maßnahme 3:** GPO an einem Test-Client ausrollen, Anmeldung mit privatem und Team-Konto testen
 - [ ] GPO auf alle Client-PCs ausrollen (ggf. durch MCS)
 - [ ] **Maßnahme 4:** Claude Code wird genutzt (24.11.): `Settings`-Wert testen und ausrollen
