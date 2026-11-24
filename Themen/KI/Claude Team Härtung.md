@@ -97,6 +97,14 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 - Cloud-Sitzungen lesen die Richtlinie vom Gerät nicht. Dafür gibt es die „Server-managed settings“ im Admin-Bereich.
 - **Achtung:** Ist der JSON-Wert fehlerhaft, startet Claude Code nicht. Vorher an einem Client testen.
 
+## Stand 24.11.2026
+
+Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
+- Die Claude-Organisation wurde an Kaylee übergeben. Christoph möchte wegen der Rechnungen wieder Primary Owner werden; die übrigen Rollen werden noch festgelegt.
+- 7 Personen haben Zugriff. Claude Code und Cowork werden genutzt und bleiben erlaubt (Maßnahme 4 ist damit relevant).
+- Copilot deckt die Integrationswünsche nicht ab. Neubewertung Copilot vs. Claude Ende Q1/2027.
+- Offene Punkte werden am 30.11.2026, 14:30 besprochen.
+
 ## Rollout
 
 - [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
@@ -106,14 +114,14 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 - [ ] Org-UUID ermitteln
 - [ ] **Maßnahme 3:** GPO an einem Test-Client ausrollen, Anmeldung mit privatem und Team-Konto testen
 - [ ] GPO auf alle Client-PCs ausrollen (ggf. durch MCS)
-- [ ] **Maßnahme 4:** Klären, ob Claude Code genutzt wird; falls ja, `Settings`-Wert testen und ausrollen
+- [ ] **Maßnahme 4:** Claude Code wird genutzt (24.11.): `Settings`-Wert testen und ausrollen
 - [ ] KI-Nutzungsregel in die IT-Richtlinie aufnehmen: Firmendaten nur im Team-Konto, kein Firmenkonto für private Nutzung
 - [ ] alkiINFRA-Note `apps/claude` nach Umsetzung aktualisieren (IST-Stand)
 
 ## Offene Fragen
 
 - Wie viele Lizenzen sind aktuell vergeben, und wer nutzt Claude? (alkiINFRA nennt IT und Rechnungswesen)
-- Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben?
+- ~~Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben?~~ Beides genutzt und erlaubt (24.11.)
 - Wie wird die Org-UUID am einfachsten ermittelt?
 - Lohnt Enterprise später? Bewertung siehe unten: **derzeit nein**.
 - Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
