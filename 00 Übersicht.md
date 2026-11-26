@@ -8,7 +8,7 @@ tags: [it-security, übersicht]
 
 # Übersicht IT-Security
 
-Startseite des Vaults. Hier stehen alle Themen mit Status und die geplante Reihenfolge. Die offenen Punkte aus allen Notizen sammelt [[Offene Punkte]].
+Startseite des Vaults. Hier stehen alle Themen mit Status und die geplante Reihenfolge. Die offenen Punkte aus allen Notizen sammelt [[Offene Punkte]]. Die großen geplanten Veränderungen stehen im [[IT-Fahrplan]].
 
 > [!danger] Höchste Priorität
 > [[Lokale Admins und LAPS]]: Alle Benutzer sind lokale Admins, gemeinsames lokales Admin-Konto `sysadmin`, LAPS nicht aktiv.

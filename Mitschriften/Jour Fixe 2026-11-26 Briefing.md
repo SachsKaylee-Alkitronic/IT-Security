@@ -11,7 +11,7 @@ tags: [jour-fixe, briefing]
 Zeitraum: seit dem letzten Jour Fixe am 19.11.2026. Grundlage: Commits im IT-Security-Vault, Asana, alkiINFRA-Änderungen (43 Einträge: 11 neu, 30 geändert, 2 gelöscht), [[Jour Fixe 2026-11-19 Protokoll]], [[MCS Termin 2026-11-19]], [[Christoph Schmid Termin 2026-11-24 Protokoll]] und [[HubSpot-Sage Termine 2026-11-24 Briefing]].
 
 > [!summary] Auf einen Blick
-> - **IT-Fahrplan** war für heute zugesagt, liegt aber noch nicht im Vault → vorstellen oder neuen Termin festlegen.
+> - **IT-Fahrplan** liegt als Entwurf vor ([[IT-Fahrplan]]) → heute vorstellen.
 > - **Backup:** Laut MCS ist das Backup **unverschlüsselt** (die Mail sagte „verschlüsselt“), die Cloud-Kopie ist **nicht gegen Löschen geschützt**. M365 wird gesichert (ca. 2 TB).
 > - **Lokale Admins:** Alle Benutzer sind lokale Admins, dazu das gemeinsame Konto `sysadmin`, dessen Kennwort die IT nicht kennt. LAPS ist nicht aktiv.
 > - **Übergabe:** Alle Microsoft-Themen und die Claude-Organisation liegen seit 24.11. bei Kaylee. Claude abgesichert (SSO über Entra, Feedback aus).
@@ -22,7 +22,7 @@ Zeitraum: seit dem letzten Jour Fixe am 19.11.2026. Grundlage: Commits im IT-Sec
 ## 1. IT-Fahrplan (offen vom 19.11.)
 - [ ] Zusage aus dem letzten Protokoll: Vorstellung heute. Stationen: Bitwarden, Zabbix, Intune, Altlasten aufräumen, 2FA, Reparaturprozess (Fotos bis KI-Sprachassistent).
 → Notizen:
-- [ ] Noch keine Notiz im Vault. Heute mündlich skizzieren oder eigenen Termin festlegen?
+- [ ] Entwurf liegt vor: [[IT-Fahrplan]] (11 Stationen, Meilenstein CyberRisikoCheck). Neu gegenüber dem 12.11.: lokale Adminrechte, Backup härten, Lizenzumstellung vor Intune, Netzwerk trennen, Schulung als Querschnitt.
 → Notizen:
 - [ ] Monitoring (Zabbix) wartet laut Jour Fixe 12.11. auf den Fahrplan.
 → Notizen:
