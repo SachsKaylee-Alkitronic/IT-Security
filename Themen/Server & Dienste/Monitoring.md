@@ -17,6 +17,8 @@ tags: [it-security, monitoring, zabbix, defender, azure]
 >
 > **Jour Fixe 2026-11-12:** Zabbix wird als sinnvoll gesehen. Vor der Umsetzung soll ein **IT-Fahrplan** mit allen großen geplanten Änderungen erstellt werden, in den das Monitoring eingeordnet wird.
 >
+> **Jour Fixe 2026-11-26:** [[IT-Fahrplan]] vorgestellt, Monitoring nur angeschnitten. Entscheidung wartet auf Alex.
+>
 > **Neu (2026-11-10):** Statt self-hosted wird auch **Zabbix Cloud mit lokalem Proxy** geprüft, siehe [[#Zabbix Cloud vs. On-Prem]].
 
 ## Anlass

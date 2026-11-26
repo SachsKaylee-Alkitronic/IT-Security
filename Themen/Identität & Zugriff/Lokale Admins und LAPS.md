@@ -51,5 +51,8 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 > - [ ] **Bald:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen. Weiterhin sinnvoll: Es ist mehreren Personen bekannt, steht evtl. in den Altlisten und könnte auf älteren Clients noch als lokales Kennwort dienen.
 > - [ ] **Danach:** Windows LAPS für das lokale Admin-Konto einführen (eigenes Kennwort pro Gerät, im AD gespeichert). Löst auch den Notfallzugang bei ausgeschiedenen MA und DC-Ausfall.
 > - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen.
+>   - [ ] Prüfen, ob die UAC-Abfrage über TeamViewer bedienbar ist (Fernwartung MCS)
+>
+> **Jour Fixe 2026-11-26:** Von den Teilnehmenden als sinnvoll gesehen, Mehraufwand für MCS überschaubar (Kaylee übernimmt vor Ort viel selbst). **Freigabe durch die Geschäftsführung steht aus.** → [[Jour Fixe 2026-11-26 Protokoll]]
 
 **Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.

@@ -43,6 +43,8 @@ Problem: Viele Schritte (z. B. Warenausgang) erfordern, dass das Tablet weiterge
   - **alki App:** keine Anmeldung, konfiguriert lokale Testhardware. Personenbezug hier nicht relevant. Offen: Verteilung (Play Store/APK) und wie sie die Testhardware erreicht (Bluetooth/USB/Netz).
   - **Neue Reparaturverwaltung:** Anmeldung noch unbekannt. → **Entra-SSO als Muss-Anforderung** an das SAGE-Modul stellen, solange es noch entwickelt wird.
 - [ ] Wer ist Ansprechpartner für die Entwicklung der neuen Reparaturverwaltung?
+  → Andi (alkiINFRA `reparaturverwaltung`). Laut Andi (Jour Fixe 2026-11-26) ist das System aus IT-Sicht live, es fehlt nur die Konfiguration.
+- [ ] Welche und wie viele Tablets werden gebraucht? Pilotphase der Reparaturverwaltung im Januar 2027 soll mit den Tablets laufen (Jour Fixe 2026-11-26)
 - [ ] QA-Fotos: direkter Upload nach SharePoint/OneDrive, keine Kopien in der Galerie. Danach Privatgeräte ablösen.
 - [ ] WLAN: `alkitronic`, nicht Crew-WLAN. Später Zertifikat (step-ca, siehe [[PKI step-ca]]).
 - [ ] Verlust/Diebstahl (Fernlöschung), Ladestation, Inventarisierung in alkiINFRA (Anzahl, Seriennummern).

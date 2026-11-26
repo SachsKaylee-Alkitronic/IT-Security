@@ -21,6 +21,8 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 - **Backups:** Grundlage für alles. Mindestens eine Kopie offline oder unveränderbar, damit Ransomware sie nicht mitverschlüsselt. Wiederherstellung regelmäßig testen.
 - Notfallzugänge offline (siehe [[Passwort Manager]], KeePassXC im Tresor).
 
+**Jour Fixe 2026-11-26:** Unverschlüsseltes Backup und nicht unveränderbare Cloud-Kopie angesprochen. Entscheidung über die Beauftragung bei MCS wartet auf Alex. → [[Jour Fixe 2026-11-26 Protokoll]]
+
 **Antwort MCS (Mail, 2026-11-19), siehe alkiINFRA `hyper-v/Backup`:**
 1. Active Backup for Business auf der Backup-NAS sichert die VMs direkt über den Hyper-V-Host.
 2. Hyper Backup kopiert die Sicherung danach verschlüsselt in die Synology C2 Cloud.

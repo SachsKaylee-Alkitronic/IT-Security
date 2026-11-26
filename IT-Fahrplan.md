@@ -61,5 +61,6 @@ Reihenfolge nur dort fest, wo es eine Abhängigkeit gibt (Spalte „Voraussetzun
 - Keine Privatgeräte: Firmenhandys oder YubiKeys.
 
 ## Offene Punkte
-- [ ] Fahrplan im IT Jour Fixe vorstellen
+- [x] Fahrplan im IT Jour Fixe vorstellen ✅ 2026-11-26 (viel Anklang; Alex nicht anwesend → [[Jour Fixe 2026-11-26 Protokoll]])
+- [ ] Freigabe durch Alex (nächster Jour Fixe oder 1:1)
 - [ ] Bitwarden-Fundregel mit Kreiti abstimmen (siehe 1.)

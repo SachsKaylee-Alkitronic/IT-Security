@@ -68,3 +68,5 @@ Ohne fertige Bausteine rücken A und C zusammen: Anmeldung, Paging, Fehlerbehand
 - 2026-11-19 Jour Fixe: Stockklauser (noch 10 h Kontingent) soll die API HubSpot ↔ Sage anschauen. Offen: Warum rät jemand davon ab, die API zu nutzen? → [[Jour Fixe 2026-11-19 Protokoll]]
 - 2026-11-23: Lastenheft erhalten, Termin mit dem lokalen Projektverantwortlichen. Sage-API hat keine fertigen n8n-/Make-Bausteine.
 - 2026-11-24: 11:00 Termin mit externem Projektansprechpartner, 16:00 API-Termin mit Stockklauser → [[HubSpot-Sage Termine 2026-11-24 Briefing]]
+- 2026-11-26 Jour Fixe: Unsere eigenen Anforderungen sind noch nicht klar (Sync-Richtung, führendes System, einmalig oder dauerhaft). **Martin organisiert einen internen Termin mit IT**, bevor weitere Externe einbezogen werden. Softfolio bleibt unser Sage-Dienstleister; zu FDI siehe Protokoll. → [[Jour Fixe 2026-11-26 Protokoll]]
+  - [ ] Interner Termin zu den Anforderungen (Martin, mit IT)
