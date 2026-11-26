@@ -13,7 +13,7 @@ Zeitraum: seit dem letzten Jour Fixe am 19.11.2026. Grundlage: Commits im IT-Sec
 > [!summary] Auf einen Blick
 > - **IT-Fahrplan** war für heute zugesagt, liegt aber noch nicht im Vault → vorstellen oder neuen Termin festlegen.
 > - **Backup:** Laut MCS ist das Backup **unverschlüsselt** (die Mail sagte „verschlüsselt“), die Cloud-Kopie ist **nicht gegen Löschen geschützt**. M365 wird gesichert (ca. 2 TB).
-> - **Lokale Admins:** Die MCS-Aussage zum gemeinsamen Admin-Kennwort trifft auf Kaylees Laptop nicht zu. Das Kennwort von `sysadmin` kennt die IT nicht, LAPS ist nicht aktiv.
+> - **Lokale Admins:** Alle Benutzer sind lokale Admins, dazu das gemeinsame Konto `sysadmin`, dessen Kennwort die IT nicht kennt. LAPS ist nicht aktiv.
 > - **Übergabe:** Alle Microsoft-Themen und die Claude-Organisation liegen seit 24.11. bei Kaylee. Claude abgesichert (SSO über Entra, Feedback aus).
 > - **HubSpot–Sage:** Start mit kleinem POC (nur Firmen). Die Sage-API läuft vermutlich über die Cloud-Anbindung → mit der Vorgabe „kein Zugriff von außen“ abgleichen.
 > - **Neu:** Cyberversicherung (Alex/DVM) und Akquise-Rufnummer für Proaktiv Netzwerken (MCS beauftragt).
@@ -40,9 +40,9 @@ Zeitraum: seit dem letzten Jour Fixe am 19.11.2026. Grundlage: Commits im IT-Sec
 → Notizen:
 
 ## 3. Lokale Adminrechte (höchste Priorität)
-- [ ] Laut MCS: Rechner werden komplett von Hand eingerichtet, jeder Benutzer ist lokaler Admin, dazu ein gemeinsames Konto `sysadmin` mit dem Domänenadmin-Kennwort. → [[Lokale Admins und LAPS]]
+- [ ] Laut MCS: Rechner werden komplett von Hand eingerichtet, jeder Benutzer ist lokaler Admin, dazu gibt es auf allen Clients das gemeinsame lokale Admin-Konto `sysadmin`. → [[Lokale Admins und LAPS]]
 → Notizen:
-- [ ] Stichprobe 23.11. auf Kaylees Laptop: Domänenadmin-Kennwort passt **nicht**, das Kennwort von `sysadmin` ist der IT unbekannt. LAPS nicht aktiv, Rechner liegen in keiner OU.
+- [ ] Kennwort von `sysadmin` ist der IT **unbekannt** (Stichprobe 23.11. auf Kaylees Laptop; die MCS-Angabe „wie Domänenadmin“ ist widerlegt). LAPS nicht aktiv, Rechner liegen in keiner OU.
 → Notizen:
 - [ ] MCS findet das Ziel „Adminrechte entziehen“ gut; Zwischenschritt UAC aktivieren. Mehraufwand bei MCS (Anfahrten) einplanen.
 → Notizen:
