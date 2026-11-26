@@ -20,19 +20,19 @@ Die großen geplanten Veränderungen der IT bei alkitronic, angefragt im [[Jour 
 
 Reihenfolge nur dort fest, wo es eine Abhängigkeit gibt (Spalte „Voraussetzung“).
 
-| # | Station | Ziel | Voraussetzung | Details |
-|---|---|---|---|---|
-| 1 | Bitwarden im ganzen Unternehmen | Keine Passwörter mehr in Dateien, auf Zetteln oder im Kopf | – (Pilot läuft) | [[Passwort Manager]] |
-| 2 | Lokale Adminrechte entziehen | Keine Benutzer mit Adminrechten, Notfallzugang über LAPS | parallel zu 1 | [[Lokale Admins und LAPS]] |
-| 3 | Backup härten und Notfallplan | Wiederherstellung auch nach einem Angriff auf uns **und** MCS | – | [[Backup und Notfallplan]] |
-| 4 | Sichere KI-Nutzung | KI sicher erlauben und damit Prozesse erleichtern | – | [[Claude Team Härtung]], [[KI-Richtlinie]] |
-| 5 | Monitoring mit Zabbix | Störungen bemerken, bevor Anwender anrufen | – | [[Monitoring]] |
-| 6 | Lizenzumstellung | Business Premium (Intune, Entra P1, Defender for Office 365) | – | [[M365 Lizenzbereinigung]] |
-| 7 | Intune (MDM) inkl. Patchmanagement | Geräte zentral einrichten, verwalten und aktualisieren | 6 | [[MDM Anbietervergleich]], [[Werkstatt Tablets]] |
-| 8 | 2FA | Zweiter Faktor für alle, ohne Privatgeräte | 6 | – |
-| 9 | Netzwerk trennen | Privatgeräte, Altsysteme und Geräte-Netze vom Firmennetz trennen | – | [[WLAN und Privatgeräte]], [[Prüfboxen Werkstatt]] |
-| 10 | Altlasten aufräumen | Lizenzen, Server und Zugänge ohne Zweck abbauen | – | [[Passwort-Rotation Altlisten]], [[M365 Lizenzbereinigung]] |
-| 11 | Reparaturprozess überarbeiten | Von der Fotoaufnahme bis zum KI-Sprachassistenten | – | [[Werkstatt Tablets]], [[Servicefalldokumentation KI]] |
+| #   | Station                            | Ziel                                                             | Voraussetzung   | Details                                                     |
+| --- | ---------------------------------- | ---------------------------------------------------------------- | --------------- | ----------------------------------------------------------- |
+| 1   | Bitwarden im ganzen Unternehmen    | Keine Passwörter mehr in Dateien, auf Zetteln oder im Kopf       | – (Pilot läuft) | [[Passwort Manager]]                                        |
+| 2   | Lokale Adminrechte entziehen       | Keine Benutzer mit Adminrechten, Notfallzugang über LAPS         | parallel zu 1   | [[Lokale Admins und LAPS]]                                  |
+| 3   | Backup härten und Notfallplan      | Wiederherstellung auch nach einem Angriff auf uns **und** MCS    | –               | [[Backup und Notfallplan]]                                  |
+| 4   | Sichere KI-Nutzung                 | KI sicher erlauben und damit Prozesse erleichtern                | –               | [[Claude Team Härtung]], [[KI-Richtlinie]]                  |
+| 5   | Monitoring mit Zabbix              | Störungen bemerken, bevor Anwender anrufen                       | –               | [[Monitoring]]                                              |
+| 6   | Lizenzumstellung                   | Business Premium (Intune, Entra P1, Defender for Office 365)     | –               | [[M365 Lizenzbereinigung]]                                  |
+| 7   | Intune (MDM) inkl. Patchmanagement | Geräte zentral einrichten, verwalten und aktualisieren           | 6               | [[MDM Anbietervergleich]], [[Werkstatt Tablets]]            |
+| 8   | 2FA                                | Zweiter Faktor für alle, ohne Privatgeräte                       | 6               | –                                                           |
+| 9   | Netzwerk trennen                   | Privatgeräte, Altsysteme und Geräte-Netze vom Firmennetz trennen | –               | [[WLAN und Privatgeräte]], [[Prüfboxen Werkstatt]]          |
+| 10  | Altlasten aufräumen                | Lizenzen, Server und Zugänge ohne Zweck abbauen                  | –               | [[Passwort-Rotation Altlisten]], [[M365 Lizenzbereinigung]] |
+| 11  | Reparaturprozess überarbeiten      | Von der Fotoaufnahme bis zum KI-Sprachassistenten                | –               | [[Werkstatt Tablets]], [[Servicefalldokumentation KI]]      |
 
 **Meilenstein:** [[CyberRisikoCheck]] (Haupttermin ab KW 10/2027). Externes Ergebnis zur Bestätigung der Prioritäten; daraus abgeleitete neue Maßnahmen sind über den Digitalbonus Bayern förderfähig.
 

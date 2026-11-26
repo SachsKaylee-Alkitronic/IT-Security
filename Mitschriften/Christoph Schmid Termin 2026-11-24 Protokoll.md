@@ -49,11 +49,12 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 - [ ] Ausgeliehenen Bildschirm zurück in den Serverraum, sobald Susannes Bildschirme da sind
 - [x] Tastatur/Maus aus Utes Büro an Susanne geben ✅ 2026-11-24
 → Erfolgt
-- [ ] Laptop und Surface aus Christophs silbernem Schrank für Tatjanas Präsentation vorbereiten 📅 2026-11-25
+- [x] Laptop und Surface aus Christophs silbernem Schrank für Tatjanas Präsentation vorbereiten 📅 2026-11-25 ✅ 2026-11-25
 → Surface eignet sich nicht, nur der Laptop wird genutzt
 - [ ] Die 2 unbekannten Laptops in Utes Büro identifizieren und in alkiINFRA erfassen
 → Montag
 - [ ] Bitdefender bei Susanne ausrollen: über MCS oder mit eigenem Konsolenzugang (bei MCS anfragen)
+→ Mail an MCS gesendet 2026-11-26, Antwort abwarten
 - [ ] Copilot und Claude neu bewerten 📅 2027-03-31
 
 ## Für Montag, 30.11.2026, 14:30

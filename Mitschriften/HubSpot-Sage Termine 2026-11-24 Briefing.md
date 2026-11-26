@@ -73,15 +73,17 @@ Teilnehmende:
 - Keine fertigen n8n-/Make-Bausteine für die Sage-API.
 
 ### Fragen
+API wurde von Softfolio umgesetzt, er hat nur Koordiniert -> Softfolio schreiben -> Er hat die Doku nicht mehr
+Er hat Transskript der Übergabe
 
 - [ ] Welche API genau ist „die vorhandene Sage-API“? (REST oder SOAP/SData, JSON oder XML, Version) Wo liegt die Doku?
-  →
+  → [openapi.sage100.de](https://openapi.sage100.de/)
 - [ ] Über welchen Dienst/Port läuft sie? Nur intern (Applikationsserver) oder über den Cloud Connectivity Client von außen?
-  →
+  → Es sieht nach Cloud Connectivity aus
 - [ ] Warum wurde davon abgeraten, die API zu nutzen? Von wem?
   →
 - [ ] Anmeldung: Wie funktioniert sie (Token über STS, Basic, Windows)? Lässt sich ein **nur lesender** technischer Benutzer einrichten?
-  →
+  → Einzelnes M2M token -> Alles oder nichts -> Aber hinten dran hängt trotzdem user auth
 - [ ] Kann man **Änderungen seit einem Zeitpunkt** abfragen (Änderungsdatum, Delta), oder nur alles abrufen?
   →
 - [ ] Webhooks oder Events vorhanden? (vermutlich nein → regelmäßiger Abruf)
