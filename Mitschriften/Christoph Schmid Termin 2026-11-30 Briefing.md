@@ -43,32 +43,33 @@ Siehe [[Claude Team Härtung#Stand 24.11.2026]]:
 
 Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?expand=detail)): 7 Personen mit Zugriff (Alekss, Daniel, Tobi, Phil, Zeljko, Christoph, Kaylee). Organisation an Kaylee übergeben, Rollenverteilung noch nicht festgelegt.
 
-- [ ] Claude: Christoph wieder **Primary Owner** (Rechnungen) – Kaylee Owner/Admin für die laufende Pflege?
-→
+- [x] Claude: Christoph wieder **Primary Owner** (Rechnungen) – Kaylee Owner/Admin für die laufende Pflege? ✅ 2026-11-30
+→ Übertragen; Kaylee bleibt Owner
 - [ ] Claude: Rollen der übrigen 5 Personen (alle „User“?)
-→
+→ Alle User
 - [ ] Claude: Gibt es Nutzer mit **privatem Zweitkonto** auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? Vorgehen: Rundmail mit Migrationsanleitung, Frist ca. 2 Wochen (siehe [[Claude Team Härtung#2. Private Konten auflösen (Mitarbeitende)]])
-→
+→ Ja, Christoph selbst, er zieht alles um, kann am kommenden Montag gesperrt werden, ist bereits gekündigt
 - [ ] Claude: SSO – soll die Anmeldung per SSO **erzwungen** werden? Wie werden Nutzer bereitgestellt (Zuweisung in Entra, JIT)? Test mit einem normalen Nutzerkonto steht noch aus
-→
+→ Ja, via Entra. Es soll aber nicht jeder sofort eine Bezahllizenz erhalten.
+→ Klären: Gibt es die Option manche User Token-Basiert abzurechnen? Manche würden gerne KI Nutzen aber eine Subscription lohnt sich hier nicht. Jedem X€ Tokens via API Pricing als Cap bereit stellen. Kommt er regelmäßig daran hin dann auf reguläres Pricing umstellen (kann man schauen was alles per API Pricing gekostet hätte, evtl wäre das eh schon billiger?)
 ## 2. Claude: Lizenzen und Integrationswünsche
 
 Aus dem [[Jour Fixe 2026-11-26 Protokoll|Jour Fixe 26.11.]]: KI-Nutzung muss **auditierbar** sein, ungenutzte Lizenzen kosten Geld, Abos für jeden sind zu teuer. Idee: API-Abrechnung nach Verbrauch.
 
 - [ ] Claude: Bekommen weitere Interessenten (u. a. Martin, Tatjana) eine Lizenz? Wer entscheidet, wer zahlt (Kostenstelle)?
-→
+→ Eine Person muss sich für ein KI Tool entscheiden. Entweder Copilot oder Claude, nicht beides. Keine ChatGPT Lizenz oder anderes (Martin hat bereits Copilot).
 - [ ] Roland hätte gerne Claude Zugriff
-→
+→Phil fragen -> Termin morgen
 - [ ] Jenny hätte gerne Copilot Zugriff
-→
+→Wir haben keine Lizenzen mehr
 - [ ] Martin hätte gerne Claude Zugriff
-→
-- [ ] Tatjana hätte gerne eine bessere KI Strategie für sich selbst
-→
+→Er hat bereits Copilot
+- [ ] Tatjana hätte gerne Claude Zugriff
+→ Tatjana braucht erstmal eine bessere KI Strategie für sich selbst bevor sie KI braucht. Was will sie machen usw. Ein Termin steht bereits.
 - [ ] Claude: **Antragsweg und Voraussetzungen** für KI-Lizenzen festlegen (z. B. Antrag mit Anwendungsfall, Freigabe durch Vorgesetzte, Schulung zur Richtlinie)
-→
+→ Es soll beantragt werden. Eine KI Schulung existiert bereits, jedoch entspricht diese nicht der IST-Situation (Claude ist hier z.B. ganz untersagt, Copilot ist auch nur über den alkiAGENT erwähnt usw)
 - [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen einsammeln – wer macht das?
-→
+→MS365, HubSpot, Asana, TradingView MCP, alkiINFRA, MS Learn
 
 ### Nutzung pro Person nachvollziehen
 
@@ -91,9 +92,9 @@ Datenschutz: Die Auswertung pro Person ist eine Form von Leistungs- und Verhalte
 Quelle: [View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
 
 - [ ] Claude: Lizenzvergabe an Nutzung koppeln (monatliche Prüfung, Freigabe nach ca. 30–60 Tagen ohne Nutzung)? Wer prüft?
-→
+→Christoph und Kaylee, 2 monatiger Regeltermin, Christoph übernimmt Orga davon
 - [ ] Claude: Gibt es einen Betriebsrat, der bei der Nutzungsauswertung beteiligt werden muss?
-→
+→Nein
 
 ### Microsoft-365-Connector (Mail, Kalender, Teams, SharePoint)
 
@@ -114,11 +115,11 @@ Entscheidungsvorschlag als Diskussionsgrundlage:
 4. Private Claude-Konten mit Firmen-M365 ausschließen: Zuweisung nur für Nutzer des Team-Kontos, Hinweis in der Richtlinie.
 
 - [ ] Claude: Wird der **Microsoft-365-Connector** erlaubt? Für wen (alle / Pilotgruppe)?
-→
+→Ja, alle
 - [ ] Claude: Welche Dienste (Kalender, SharePoint/OneDrive, Mail, Teams)? Nur lesen oder auch schreiben?
-→
+→Lesened, falls es möglich ist soll schreiben nur nach Genehmigung freigeben werden
 - [ ] Claude: Wer erteilt die Entra-Zustimmung und richtet die Einschränkungen ein (Kaylee als Entra-Admin oder MCS)?
-→
+→Kaylee
 
 Quellen: [Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector), [Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)
 
@@ -128,25 +129,25 @@ Details: [[KI-Richtlinie]]. Ausgangslage: private und kostenlose KI-Konten (v. a
 
 Entscheidungsvorschlag als Diskussionsgrundlage:
 
-| Datenklasse | Beispiele | Claude Team | Private/kostenlose KI-Konten |
-|---|---|---|---|
-| Öffentlich | Website, Prospekte, öffentliche Doku | ✓ | ✓ |
-| Intern | Prozesse, interne Mails, Notizen | ✓ | ✗ |
-| Vertraulich | Kunden-, Preis-, Vertragsdaten, Konstruktion | ✓ mit Bedacht (nur Team-Konto) | ✗ |
-| Personenbezogen / streng vertraulich | Personaldaten, Gesundheitsdaten, Zugangsdaten | ✗ (bzw. nur nach Freigabe Datenschutz) | ✗ |
+| Datenklasse                          | Beispiele                                     | Claude Team                            | Private/kostenlose KI-Konten |
+| ------------------------------------ | --------------------------------------------- | -------------------------------------- | ---------------------------- |
+| Öffentlich                           | Website, Prospekte, öffentliche Doku          | ✓                                      | ✓                            |
+| Intern                               | Prozesse, interne Mails, Notizen              | ✓                                      | ✗                            |
+| Vertraulich                          | Kunden-, Preis-, Vertragsdaten, Konstruktion  | ✓ mit Bedacht (nur Team-Konto)         | ✗                            |
+| Personenbezogen / streng vertraulich | Personaldaten, Gesundheitsdaten, Zugangsdaten | ✗ (bzw. nur nach Freigabe Datenschutz) | ✗                            |
 
 - [ ] KI-Richtlinie: Welche **Daten** dürfen in Claude (Team-Konto) verarbeitet werden? Tabelle oben bestätigen oder anpassen
-→
+→Entsprechend Tabelle, prüfen ob Anthropic einen AVV/TOMs bietet
 - [ ] KI-Richtlinie: Welche **Tools** sind freigegeben (Claude Team, Copilot im M365-Mandanten)? ChatGPT verbieten oder ersetzen?
-→
+→ChatGPT verbieten. Der Weg dahin: Bis Montag im Team Meeting die KI Umfrage auswerten und präsentieren (hier wird die KI Nutzung aller MA angefragt) -> Leute darauf auffordern auf Christoph oder Kaylee zuzukommen um sie zu Copilot oder Claude umzuziehen (leute die aktuell ein ChatGPT Bezahlabo haben kommen zu erst) -> Netzwerksperre von Anbietern außer Claude & Copilot inkl. Weiterleitung an Seite die darauf hinweißt dass dies nicht mehr erlaubt ist + Hinweise wie sie KI Lizenzen erhalten. 
 - [ ] KI-Richtlinie: **Private Konten** für Firmendaten verbieten, Firmenadresse nicht für private KI-Konten nutzen
-→
+→ Ja
 - [ ] KI-Richtlinie: **Datenschutz (Kreiti)** einbinden – DPA, Unterauftragsverarbeiter, Verzeichnis der Verarbeitungstätigkeiten. Wer spricht Kreiti an?
-→
+→ Kaylee
 - [ ] KI-Richtlinie: **Schulung** (EU AI Act, KI-Kompetenz seit 02/2025) – kurze Schulung mit der Richtlinie, Pflicht vor Lizenzvergabe?
-→
+→ Existiert bereits, die Grundlagen werden hier Rechtskonform erklärt, jedoch ist die genaue Auflistung wie die KI Nutzung in der alkitronic ist veraltet. Besonders agentisches Arbeiten fehlt hier.
 - [ ] KI-Richtlinie: Wer gibt die Richtlinie frei (Geschäftsführung)? Zieltermin?
-→
+→Ausstehend; Termin mit Andreas Breu organisieren: Er ist verantwortlich. Dies soll jedoch erst nach dem Team Meeting geschehen in dem der Plan vorgestellt wird.
 
 ## 4. „Ask alki Technik“ und Connectoren
 
@@ -155,7 +156,7 @@ Entscheidungsvorschlag als Diskussionsgrundlage:
 Seit 24.11. deaktiviert. Empfehlung aus [[Claude Wissensdatenbank]]: wenn überhaupt, Pilot nur mit Dokumenten (SharePoint/OneDrive), nur Lesezugriff, kleiner Kreis; Mail und Teams nicht. Voraussetzung: Datenschutz, SharePoint-Freigaben prüfen, Entra-Admin-Zustimmung.
 
 - [ ] Claude: „Ask alki Technik“ aus lassen oder Pilot nach Klärung der KI-Richtlinie?
-→
+→Deaktiviert lassen. Die KB der Firma ist der alkiAGENT. Hier könnte man evtl eine Claude Integration bauen, aber hier warten wir auf GoFore für OpenAI Credentials, etc
 
 ### Connectoren
 
@@ -166,29 +167,29 @@ Liste: alkiINFRA [claude/Connectoren](https://infra.internal.alkitronic.com/#/ap
 - **Klären:** Figma, Canva (Marketing?), Atlassian (Custom)
 
 - [ ] Claude: Vorschlag freigeben? Vorher bei den 7 Nutzern nachfragen, wer was angebunden hat
-→
+→An sich ja, jedoch muss TradingView MCP bleiben, dies wird von Controlling genutzt. Hinzukommen soll ein MS365 Konnektor, da die Leute Claude eh bereits darin via den Add-Ins nutzen.
 - [ ] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt? (In Entra existiert eine Enterprise-App „Atlassian“ seit 12/2020, in den letzten 30 Tagen keine Anmeldungen.)
-→
+→Unbekannt, entfernen, wir nutzen kein Atlassian
 
 ## 5. Bitdefender
 
 Den GravityZone-Zugang verwaltet MCS (24.11.). Mail an MCS wegen Ausrollen bei Susanne am 26.11. gesendet, Antwort steht aus.
 
 - [ ] Bitdefender: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Läuft das über Christoph oder direkt über MCS?
-→
+→Rückmeldung MCS ausstehend -> Nachfrage am Freitag
 - [ ] Bitdefender: Geräteübersicht – welche Geräte sind geschützt, seit wann war die Lizenz abgelaufen? Ergebnis in alkiINFRA
-→
+→/
 
 ## 6. Übergabe
 
 Stand 24.11.: Alle Microsoft-Themen sind bei Kaylee, Christoph behält Starke DMS, anwendungsspezifische Übergabe erst nach der Key-User-Umfrage (siehe Ansprechpartnerlandkarte).
 
 - [ ] Übergabe: Folgetermin(e) festlegen – Zeitpunkt der Key-User-Umfrage?
-→
+→Ausstehend, jedoch sollte die Key-User Umfrage etwas gepusht werden, das wäre sinnvoll
 - [ ] Übergabe: **AVV Power Partners** fehlt (alkiINFRA [power-partners](https://infra.internal.alkitronic.com/#/provider/power-partners?expand=detail): Zugriff auf unsere Systeme ja, AVV nötig ja, vorhanden nein; Dienstleister für Power BI). Wer kümmert sich?
-→
-- [ ] Übergabe: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]])
-→
+→Christoph prüft das
+- [x] Übergabe: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]]) ✅ 2026-11-30
+→Ja, von Christoph
 
 ## 7. Quellcode und Entwicklung (Git)
 
@@ -203,15 +204,15 @@ Bisher unklar, wo der Quellcode der Entwicklung liegt (Firmware, Apps, alkiAGENT
 Warum relevant: Quellcode ist Firmen-Know-how. Ohne Überblick gibt es keine Kontrolle über Zugriffe (Ex-Mitarbeitende, Dienstleister), Backups und Eigentum am Code (Repos bei Dienstleistern).
 
 - [ ] Wo liegt der Quellcode der Entwicklung (Azure DevOps, GitHub, lokal, bei Dienstleistern)? Wer sind die Entwickler (intern/extern)?
-→
+→Unbekannt, Phil oder Zeljko fragen, die nutzen es
 - [ ] Wem gehört die Azure-DevOps-Organisation (alkitronic oder Gofore), wer ist Admin?
-→
+→Unbekannt wofür das überhaupt genutzt wird
 - [ ] Wer nutzt die Konten `gofore@`, `gofore2@`, `gofore3@`? Geteilte Konten → personalisierte Konten oder Gastkonten?
-→
+→GoFore; Dienstleister, ob diese wirklich gebraucht werden auch mit diesen rechten ist unbekannt. Die alki ist leider in der Vergangenheit viel zu Lax mit Rechten für externen umgegangen.
 - [ ] Ansprechpartner Entwicklung für ein kurzes Gespräch (Zeljko?)
-→
+→Ja er oder Phil
 
 ## Sonstiges (bei Zeit)
 
-- Die 2 unbekannten Laptops in Utes Büro sollen heute identifiziert und in alkiINFRA erfasst werden – weiß Christoph etwas über ihre Herkunft?
-→
+- [ ] Die 2 unbekannten Laptops in Utes Büro sollen heute identifiziert und in alkiINFRA erfasst werden – weiß Christoph etwas über ihre Herkunft?
+→Nicht zur Rede gekommen

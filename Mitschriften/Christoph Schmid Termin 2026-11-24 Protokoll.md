@@ -44,8 +44,8 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 
 ## Aufgaben
 
-- [ ] Zwei 4K-Bildschirme für Susanne bestellen
-→ Christoph
+- [x] Zwei 4K-Bildschirme für Susanne bestellen ✅ 2026-11-30
+→ Christoph, es werden jedoch nicht 4k, weil sie keine GPU hat
 - [ ] Ausgeliehenen Bildschirm zurück in den Serverraum, sobald Susannes Bildschirme da sind
 - [x] Tastatur/Maus aus Utes Büro an Susanne geben ✅ 2026-11-24
 → Erfolgt
