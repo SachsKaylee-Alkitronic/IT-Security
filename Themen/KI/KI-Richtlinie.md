@@ -60,7 +60,7 @@ Aus dem [[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph 30.1
 → Christoph / Kaylee
 - [ ] Netzwerksperre für KI-Anbieter außer Claude und Copilot, mit Hinweisseite
 - [ ] Datenschutz (Kreiti) einbinden: DPA, TOMs, Unterauftragsverarbeiter, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
-→ Kaylee
+→ Kaylee. Mail an Kreiti am 30.11. gesendet (Links zu DPA/TOMs, Unterauftragsverarbeitern, Trust Center; Datenregeln; Fragen: Lücken, VVT-Eintrag, Anbindung Mail/Teams). Antwort ausstehend
 - [ ] KI-Schulung aktualisieren: Claude, Copilot, agentisches Arbeiten
 - [ ] Richtlinie ausformulieren (Tools, Datenregeln, Antragsweg, private Konten)
 - [ ] Termin mit Andreas Breu zur Freigabe (nach dem Team-Meeting)
