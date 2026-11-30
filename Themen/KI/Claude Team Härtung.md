@@ -39,9 +39,9 @@ tags: [it-security, claude, ki, datenschutz, gpo]
 
 ### 1. Feedback zentral abschalten (Admin-Bereich)
 
-- claude.ai → **Organization settings → Data and Privacy → „Rate chats“** deaktivieren
+- [x] claude.ai → **Organization settings → Data and Privacy → „Rate chats“** deaktivieren ✅ 2026-11-24
 - Nur **Owner / Primary Owner** können das ändern
-- Danach mit einem Testkonto in **Web, Desktop und Mobile** prüfen, ob die Daumen-Buttons verschwunden sind. Die Doku sagt nicht ausdrücklich, ob die Einstellung überall gilt.
+- [x] Danach mit einem Testkonto in **Web, Desktop und Mobile** prüfen, ob die Daumen-Buttons verschwunden sind. Die Doku sagt nicht ausdrücklich, ob die Einstellung überall gilt.
 
 ### 2. Private Konten auflösen (Mitarbeitende)
 
@@ -74,9 +74,10 @@ Alle Client-PCs sind in der Domäne `alkitronic.local`, die Verteilung läuft al
 - Einen eigenen Schlüssel für Feedback gibt es in der Desktop-App **nicht**. Das regelt Maßnahme 1.
 - **Wichtig:** `forceLoginOrgUUID` wirkt **nur in der Desktop-App** auf verwalteten Clients. Browser (claude.ai) und Handy bleiben offen. Deshalb ist Maßnahme 2 trotzdem nötig.
 - Die App liest die Einstellung beim Start, also nach dem Ausrollen beenden und neu öffnen.
-- Die Org-UUID steht nicht in der Doku. Sie muss im Admin-Bereich bzw. beim Anthropic-Support ermittelt werden.
+- [x] Org-UUID ermitteln (steht nicht in der Doku, im Admin-Bereich bzw. beim Anthropic-Support) ✅ 2026-11-24
+→ `35b13bc6-460c-4de7-a91e-040bbba4df52`, siehe [[#Organisations-IDs]]
 
-Weitere Schlüssel zur Prüfung (optional, siehe Quellen): `secureVmFeaturesEnabled` (Cowork), `allowedWorkspaceFolders`, `isLocalDevMcpEnabled`, `isDesktopExtensionEnabled`. Erst entscheiden, wenn klar ist, wer was nutzt.
+- [ ] Weitere Schlüssel prüfen (optional, siehe Quellen): `secureVmFeaturesEnabled` (Cowork), `allowedWorkspaceFolders`, `isLocalDevMcpEnabled`, `isDesktopExtensionEnabled`. Erst entscheiden, wenn klar ist, wer was nutzt.
 
 ### 4. Claude Code (nur falls im Einsatz)
 
@@ -100,11 +101,18 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 ## Stand 24.11.2026
 
 Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
-- Die Claude-Organisation wurde an Kaylee übergeben. Christoph möchte wegen der Rechnungen wieder Primary Owner werden; die übrigen Rollen werden noch festgelegt.
+- [x] Claude-Organisation an Kaylee übergeben ✅ 2026-11-24
+- [ ] Rollen festlegen: Christoph wieder Primary Owner (wegen der Rechnungen), übrige Rollen klären
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
 - 7 Personen haben Zugriff. Claude Code und Cowork werden genutzt und bleiben erlaubt (Maßnahme 4 ist damit relevant).
 - Copilot deckt die Integrationswünsche nicht ab. Neubewertung Copilot vs. Claude Ende Q1/2027.
-- Offene Punkte werden am 30.11.2026, 14:30 besprochen.
-- Umgesetzt (24.11.): „Rate chats“ und Location Metadata aus, „Ask alki Technik“ deaktiviert, Org-UUID ermittelt. Mitgliederliste geprüft.
+- Offene Punkte werden am 30.11.2026, 14:30 besprochen: [[Christoph Schmid Termin 2026-11-30 Briefing]]
+
+Umgesetzt:
+- [x] „Rate chats“ und Location Metadata abgeschaltet ✅ 2026-11-24
+- [x] „Ask alki Technik“ (Enterprise Search) deaktiviert ✅ 2026-11-24
+- [x] Org-UUID ermittelt ✅ 2026-11-24
+- [x] Mitgliederliste geprüft ✅ 2026-11-24
 
 ### Organisations-IDs
 
@@ -113,7 +121,10 @@ Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
 | Organization ID | `35b13bc6-460c-4de7-a91e-040bbba4df52` | Wert für `forceLoginOrgUUID` (Maßnahme 3) |
 | Parent organization ID | `7530c4e7-3472-4a41-b8d3-e15ab8c47a32` | Übergeordneter Container für SSO, verifizierte Domains und Gruppen. Bei Team-Plänen wird er angelegt, sobald SSO zum ersten Mal eingerichtet wird. Für die GPO nicht relevant |
 
-Die Domain `alkitronic.com` ist bereits verifiziert (Stand 24.11.), daher existiert die Parent-Organisation. **SSO über Entra ID ist eingerichtet (24.11.).**
+Da die Domain verifiziert ist, existiert die Parent-Organisation.
+
+- [x] Domain `alkitronic.com` verifiziert ✅ 2026-11-24
+- [x] SSO über Entra ID eingerichtet ✅ 2026-11-24
 
 - [ ] SSO: Anmeldung mit einem normalen Nutzerkonto testen; klären, ob die Anmeldung per SSO erzwungen ist und wie Nutzer bereitgestellt werden (Zuweisung in Entra, JIT/SCIM)
 
@@ -143,7 +154,8 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 
 ## Rollout
 
-- [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner)
+- [x] Klären, wer Owner der Claude-Organisation ist (alkiINFRA nennt Christoph Schmid als Ansprechpartner) ✅ 2026-11-24
+→ Christoph hat die Organisation an Kaylee übergeben
 - [x] **Maßnahme 1:** „Rate chats“ abgeschaltet, zusätzlich Location Metadata ✅ 2026-11-24
 - [x] „Rate chats“: Daumen-Buttons sind weg (in Claude geprüft) ✅ 2026-11-24
 - [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
@@ -154,14 +166,19 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 - [ ] **Maßnahme 4:** Claude Code wird genutzt (24.11.): `Settings`-Wert testen und ausrollen
 - [ ] KI-Nutzungsregel in die IT-Richtlinie aufnehmen: Firmendaten nur im Team-Konto, kein Firmenkonto für private Nutzung
 - [ ] alkiINFRA-Note `apps/claude` nach Umsetzung aktualisieren (IST-Stand)
+→ Einstellungen, Org-IDs, SSO und Connectoren am 24./25.11. eingetragen; Maßnahmen 2–4 folgen
 
 ## Offene Fragen
 
-- Wie viele Lizenzen sind aktuell vergeben, und wer nutzt Claude? (alkiINFRA nennt IT und Rechnungswesen)
-- ~~Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben?~~ Beides genutzt und erlaubt (24.11.)
-- Wie wird die Org-UUID am einfachsten ermittelt?
-- Lohnt Enterprise später? Bewertung siehe unten: **derzeit nein**.
-- Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
+- [x] Wie viele Lizenzen sind aktuell vergeben, und wer nutzt Claude? (alkiINFRA nannte IT und Rechnungswesen) ✅ 2026-11-24
+→ 7 Personen mit Zugriff: Alekss, Daniel, Tobi, Phil, Zeljko, Christoph, Kaylee
+- [x] Wird Claude Code oder Cowork genutzt? Sollen sie erlaubt bleiben? ✅ 2026-11-24
+→ Beides genutzt und erlaubt
+- [x] Wie wird die Org-UUID am einfachsten ermittelt? ✅ 2026-11-24
+→ Im Admin-Bereich, siehe [[#Organisations-IDs]]
+- [x] Lohnt Enterprise später?
+→ Bewertung siehe unten: **derzeit nein**. Neu bewerten ab ca. 20 Nutzern oder wenn Audit-Logs/Löschfristen verpflichtend werden
+- [ ] Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
 
 ## Bewertung Enterprise-Plan (Stand 10/2026)
 
