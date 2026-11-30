@@ -49,16 +49,48 @@ Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?exp
 →
 - [ ] Claude: SSO – soll die Anmeldung per SSO **erzwungen** werden? Wie werden Nutzer bereitgestellt (Zuweisung in Entra, JIT)? Test mit einem normalen Nutzerkonto steht noch aus
 →
-
 ## 2. Claude: Lizenzen und Integrationswünsche
 
 Aus dem [[Jour Fixe 2026-11-26 Protokoll|Jour Fixe 26.11.]]: KI-Nutzung muss **auditierbar** sein, ungenutzte Lizenzen kosten Geld, Abos für jeden sind zu teuer. Idee: API-Abrechnung nach Verbrauch.
 
 - [ ] Claude: Bekommen weitere Interessenten (u. a. Martin, Tatjana) eine Lizenz? Wer entscheidet, wer zahlt (Kostenstelle)?
 →
+- [ ] Roland hätte gerne Claude Zugriff
+→
+- [ ] Jenny hätte gerne Copilot Zugriff
+→
+- [ ] Martin hätte gerne Claude Zugriff
+→
+- [ ] Tatjana hätte gerne eine bessere KI Strategie für sich selbst
+→
 - [ ] Claude: **Antragsweg und Voraussetzungen** für KI-Lizenzen festlegen (z. B. Antrag mit Anwendungsfall, Freigabe durch Vorgesetzte, Schulung zur Richtlinie)
 →
 - [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen einsammeln – wer macht das?
+→
+
+### Nutzung pro Person nachvollziehen
+
+Christophs Einwand: Jeder möchte KI, aber ungenutzte Lizenzen lohnen sich nicht. Was der Team-Plan dafür bietet (Stand 30.11.2026):
+
+- **Analytics** im Admin-Bereich, sichtbar nur für **Owner und Primary Owner** → bei der Rollenverteilung (Punkt 1) berücksichtigen.
+- **Chat:** Ranglisten pro Person nach Chats und Projektnutzung, Top 10 nach erstellten Artifacts; Anteil der Nutzer mit mindestens einem Chat.
+- **Claude Code:** Auswertung pro Person (E-Mail, übernommene Codezeilen pro Monat).
+- **Cowork:** nur Gesamtzahlen (Sitzungen pro Tag, aktive Nutzer), keine Auswertung pro Person.
+- Daten werden täglich aktualisiert.
+- Analytics-API und Auswertung pro Mitglied („Member analytics“) **nur im Enterprise-Plan** – für die Frage „wird die Lizenz genutzt?“ nicht nötig.
+
+Vorschlag für den Antragsweg:
+1. Antrag mit konkretem Anwendungsfall, Schulung zur [[KI-Richtlinie]] vor der Freischaltung.
+2. Monatlicher Blick eines Owners in die Ranglisten.
+3. Nach ca. 30–60 Tagen ohne Nutzung kurze Nachfrage, danach wird der Platz wieder freigegeben.
+
+Datenschutz: Die Auswertung pro Person ist eine Form von Leistungs- und Verhaltenskontrolle. Falls es einen Betriebsrat gibt, hat er nach § 87 BetrVG ein Mitbestimmungsrecht. Kreiti einbinden und die monatliche Prüfung transparent in die KI-Richtlinie schreiben.
+
+Quelle: [View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
+
+- [ ] Claude: Lizenzvergabe an Nutzung koppeln (monatliche Prüfung, Freigabe nach ca. 30–60 Tagen ohne Nutzung)? Wer prüft?
+→
+- [ ] Claude: Gibt es einen Betriebsrat, der bei der Nutzungsauswertung beteiligt werden muss?
 →
 
 Hinweis: M365 (Mail, Kalender, Teams, SharePoint) läuft über den Microsoft-365-Connector, braucht die Freigabe in Claude und die Zustimmung eines globalen Entra-Admins. Mail und Teams als Quelle sind im Team-Plan datenschutzrechtlich kritisch (keine zentrale Löschung/Auskunft), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].
