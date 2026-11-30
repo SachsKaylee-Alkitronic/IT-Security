@@ -12,7 +12,7 @@ Folgetermin zu [[Christoph Schmid Termin 2026-11-24 Protokoll]]. Dort wurden die
 
 > [!summary] Auf einen Blick
 > 1. **Claude-Rollen:** Christoph wieder Primary Owner, Rollen der übrigen festlegen; private Zweitkonten; SSO-Erzwingung und Bereitstellung.
-> 2. **Claude-Lizenzen und Integrationen:** Wer bekommt Zugang, wie wird beantragt und abgerechnet? Welche Integrationen sind konkret gewünscht?
+> 2. **Claude-Lizenzen und Integrationen:** Wer bekommt Zugang, wie wird beantragt und abgerechnet, wie wird die Nutzung geprüft? **Wird der Microsoft-365-Connector (Mail, Kalender, Teams, SharePoint) erlaubt?**
 > 3. **KI-Richtlinie:** Welche Daten dürfen in welches KI-Tool? Datenschutz (Kreiti) einbinden.
 > 4. **„Ask alki Technik“:** seit 24.11. deaktiviert – nutzen oder aus lassen?
 > 5. **Connectoren:** nicht genutzte deaktivieren, Herkunft Atlassian klären.
@@ -31,7 +31,7 @@ Siehe [[Claude Team Härtung#Stand 24.11.2026]]:
 ## Agenda-Vorschlag
 
 1. Claude: Rollen, Zweitkonten, SSO (10 min)
-2. Claude: Lizenzen und Integrationswünsche (10 min)
+2. Claude: Lizenzen, Nutzung und Microsoft-365-Connector (15 min)
 3. KI-Richtlinie: Datenregeln (15 min)
 4. „Ask alki Technik“ und Connectoren (10 min)
 5. Bitdefender (5 min)
@@ -93,7 +93,32 @@ Quelle: [View usage analytics for Team and Enterprise plans](https://support.cla
 - [ ] Claude: Gibt es einen Betriebsrat, der bei der Nutzungsauswertung beteiligt werden muss?
 →
 
-Hinweis: M365 (Mail, Kalender, Teams, SharePoint) läuft über den Microsoft-365-Connector, braucht die Freigabe in Claude und die Zustimmung eines globalen Entra-Admins. Mail und Teams als Quelle sind im Team-Plan datenschutzrechtlich kritisch (keine zentrale Löschung/Auskunft), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].
+### Microsoft-365-Connector (Mail, Kalender, Teams, SharePoint)
+
+Von vielen gewünscht. In der Organisation ist er bisher **nicht eingetragen** (alkiINFRA [claude/Connectoren](https://infra.internal.alkitronic.com/#/app/claude/Connectoren?expand=detail)).
+
+Funktionsweise (Stand 30.11.2026):
+- Jeder Nutzer verbindet sein **eigenes** M365-Konto und sieht nur, worauf er in M365 ohnehin Zugriff hat (inkl. freigegebener Postfächer). Die Daten bleiben im Tenant, Claude greift bei Bedarf darauf zu.
+- Freischaltung in zwei Schritten: **Claude-Owner** fügt den Connector der Organisation hinzu, **globaler Entra-Admin** erteilt einmalig die Zustimmung (Admin Consent).
+- Die Entra-Zustimmung gilt für den ganzen Tenant, also auch für Mitarbeitende mit **privaten Claude-Konten** und Firmen-M365-Konto. Ohne Zustimmung kann niemand Firmendaten anbinden – das ist aktuell die Sperre.
+- **Nur lesen** oder zusätzlich **Schreibrechte** (Mails senden, Termine anlegen/löschen, Dateien ändern). Achtung: Der Admin-Consent-Link genehmigt alle Berechtigungen inkl. Schreibrechte – bewusst konfigurieren.
+- Einschränkbar in Entra: einzelne Dienste über Berechtigungen sperren (z. B. `Mail.Read` → kein Outlook, `Chat.Read` → kein Teams) und die Enterprise-App nur bestimmten Nutzern/Gruppen zuweisen.
+- Datenschutz: Mail und Teams als Quelle sind im Team-Plan kritisch (keine zentrale Löschung/Auskunft, Inhalte Dritter wie Kunden und Kollegen), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].
+
+Entscheidungsvorschlag als Diskussionsgrundlage:
+1. Erst nach Freigabe der [[KI-Richtlinie]] und Abstimmung mit Kreiti.
+2. Pilot mit kleiner Gruppe (Entra-Gruppe, App-Zuweisung erforderlich).
+3. Zunächst **nur lesen**; Kalender und Dokumente (SharePoint/OneDrive) ja, Mail nach Datenschutzklärung, Teams-Chats vorerst nein.
+4. Private Claude-Konten mit Firmen-M365 ausschließen: Zuweisung nur für Nutzer des Team-Kontos, Hinweis in der Richtlinie.
+
+- [ ] Claude: Wird der **Microsoft-365-Connector** erlaubt? Für wen (alle / Pilotgruppe)?
+→
+- [ ] Claude: Welche Dienste (Kalender, SharePoint/OneDrive, Mail, Teams)? Nur lesen oder auch schreiben?
+→
+- [ ] Claude: Wer erteilt die Entra-Zustimmung und richtet die Einschränkungen ein (Kaylee als Entra-Admin oder MCS)?
+→
+
+Quellen: [Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector), [Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)
 
 ## 3. KI-Richtlinie: Datenregeln
 
