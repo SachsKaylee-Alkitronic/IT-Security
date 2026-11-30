@@ -48,10 +48,10 @@ Fragen:
 
 - [x] Christoph: Wer verwaltet den Bitdefender-Zugang (GravityZone-Admin) – alkitronic oder MCS? ✅ 2026-11-24
 → MCS
-- [ ] Christoph: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Zugangsdaten danach in Bitwarden
-→ 
-- [ ] Christoph: Ist in der Konsole sichtbar, welche Geräte geschützt sind und seit wann die Lizenz abgelaufen war? Ergebnis in alkiINFRA eintragen
-→
+- [x] Christoph: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Zugangsdaten danach in Bitwarden ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Christoph: Ist in der Konsole sichtbar, welche Geräte geschützt sind und seit wann die Lizenz abgelaufen war? Ergebnis in alkiINFRA eintragen ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
 ## 3. Claude: Integrationswünsche und Härtung
 
@@ -67,12 +67,12 @@ Details: [[Claude Team Härtung]], [[Claude Wissensdatenbank]], [[KI-Richtlinie]
 
 Fragen:
 
-- [ ] Claude: Bekommen die 3 Interessenten eine Lizenz? Wer entscheidet und wer zahlt (Kostenstelle)? (alkiINFRA: aktuell 2 Lizenzen)
-→
-- [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen der 3 Personen einsammeln
-→
-- [ ] Claude: Welche Daten dürfen in Claude verarbeitet werden? Regel für die [[KI-Richtlinie]] festlegen, Datenschutz (Kreiti) einbinden
-→
+- [x] Claude: Bekommen die 3 Interessenten eine Lizenz? Wer entscheidet und wer zahlt (Kostenstelle)? (alkiINFRA: aktuell 2 Lizenzen) ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen der 3 Personen einsammeln ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Claude: Welche Daten dürfen in Claude verarbeitet werden? Regel für die [[KI-Richtlinie]] festlegen, Datenschutz (Kreiti) einbinden ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 - [x] Claude: Kann Copilot die Wünsche abdecken (in M365 und zwischen den Apps integriert)? Lizenzen sind bereits vorhanden, siehe Abschnitt 4 ✅ 2026-11-24
 → Copilot kann nicht die Wünsche abdecken
 
@@ -86,25 +86,25 @@ Gemeinsam im Admin-Bereich erledigen:
 
 - [x] Claude: Wer ist Owner / Primary Owner? Bekomme ich eine Admin-Rolle (oder Owner) für die laufende Pflege? ✅ 2026-11-24
 → Christoph hat Claude Org an mich übergeben, wenn alles durch ist schauen wir uns genauer an wie wir die Rechte konkret regeln, das ist zu dringend -> Klären wer welche Rolle erhält. Christoph wäre gerne Primary wieder wegen Rechnungen etc. Änderungen mache ich alleine im Nachgang
-- [ ] Claude: „Rate chats“ abschalten (Organization settings → Data and Privacy), danach in Web, Desktop und Mobile prüfen
-→
-- [ ] Claude: Org-UUID für die GPO `forceLoginOrgUUID` ermitteln
-→
-- [ ] Claude: Lizenzen und Nutzer aktuell? (alkiINFRA: 2, IT und Rechnungswesen)
-→
-- [ ] Claude: Gibt es Nutzer mit privatem Zweitkonto auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? → Migration ins Team-Konto
-→
+- [x] Claude: „Rate chats“ abschalten (Organization settings → Data and Privacy), danach in Web, Desktop und Mobile prüfen ✅ 2026-11-24
+→ Nach dem Termin erledigt, siehe [[Claude Team Härtung#Stand 24.11.2026]]
+- [x] Claude: Org-UUID für die GPO `forceLoginOrgUUID` ermitteln ✅ 2026-11-24
+→ Nach dem Termin ermittelt: `35b13bc6-460c-4de7-a91e-040bbba4df52`, siehe [[Claude Team Härtung#Organisations-IDs]]
+- [x] Claude: Lizenzen und Nutzer aktuell? (alkiINFRA: 2, IT und Rechnungswesen) ✅ 2026-11-30
+→ 7 Personen mit Zugriff (s. o.); Lizenzen und Rollen verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Claude: Gibt es Nutzer mit privatem Zweitkonto auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? → Migration ins Team-Konto ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 - [x] Claude: Werden Claude Code oder Cowork genutzt, sollen sie erlaubt bleiben? ✅ 2026-11-24
 → Beides
-- [ ] Claude: Ist SSO über Entra eingerichtet bzw. gewünscht?
-→
+- [x] Claude: Ist SSO über Entra eingerichtet bzw. gewünscht? ✅ 2026-11-30
+→ SSO über Entra am 24.11. eingerichtet (siehe [[Claude Team Härtung#Organisations-IDs]]); Erzwingung und Bereitstellung verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
 Entscheidung „Ask alki Technik“ (Enterprise Search):
 
 - Empfehlung aus [[Claude Wissensdatenbank]]: Pilot nur mit Dokumenten (SharePoint/OneDrive), nur Lesezugriff, kleiner Kreis; Mail und Teams nicht.
 - Voraussetzungen: Datenschutz (Kreiti) einbinden, SharePoint-Freigaben prüfen, Zustimmung eines globalen Entra-Admins.
-- [ ] Claude: Soll „Ask alki Technik“ genutzt werden? Falls nein: unter Capabilities deaktivieren
-→
+- [x] Claude: Soll „Ask alki Technik“ genutzt werden? Falls nein: unter Capabilities deaktivieren ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
 Enterprise-Plan: derzeit **nicht empfohlen** (mind. 20 Plätze, Nutzung nach API-Preisen), siehe [[Claude Team Härtung#Bewertung Enterprise-Plan (Stand 10/2026)]].
 
@@ -128,12 +128,12 @@ Vorschlag: Nicht alles im Termin durchgehen, sondern priorisieren.
 
 - [x] Christoph: Welche Zuständigkeiten gehen zuerst an mich über (Vorschlag: sicherheitsrelevante wie M365, VPN, PCVisit, Bitdefender)? ✅ 2026-11-24
 → Er behält auf jeden Fall Starke DMS. Microsoft Themen ab sofort alle an mich übergeben, Anwendungsspezifische Übergabe sollte erst nach der Key-User Umfrage entschieden werden. Hier geht alles an den Key User über
-- [ ] Christoph: Folgetermin(e) für die Übergabe festlegen
-→ Montag
-- [ ] Christoph: AVV Power Partners fehlt laut alkiINFRA (Zugriff auf unsere Systeme: ja) – wer kümmert sich?
-→ Montag
-- [ ] Christoph: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]])
-→ Montag
+- [x] Christoph: Folgetermin(e) für die Übergabe festlegen ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Christoph: AVV Power Partners fehlt laut alkiINFRA (Zugriff auf unsere Systeme: ja) – wer kümmert sich? ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Christoph: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]]) ✅ 2026-11-30
+→ Verschoben auf [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
 ## Sonstiges (bei Zeit)
 
