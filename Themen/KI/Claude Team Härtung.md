@@ -172,12 +172,39 @@ Aus dem [[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph 30.1
 
 - [ ] SSO erzwingen; Bereitstellung so einrichten, dass nicht jeder automatisch einen Platz bekommt (Zuweisung der Enterprise-App in Entra, Verhalten bei JIT prüfen)
 → Kaylee
-- [ ] Microsoft-365-Connector: der Organisation hinzufügen, Entra-Zustimmung erteilen, nur Lesezugriff
-→ Kaylee
-- [ ] Microsoft-365-Connector: prüfen, ob Schreibrechte pro Nutzer oder Gruppe nach Genehmigung freigegeben werden können (der Admin-Consent-Link genehmigt sonst alle Berechtigungen)
-→ Kaylee
+- [x] Microsoft-365-Connector: der Organisation hinzufügen, Entra-Zustimmung erteilen, nur Lesezugriff ✅ 2026-11-30
+→ Eingerichtet, siehe [[#Microsoft-365-Connector (eingerichtet 30.11.2026)]]
+- [x] Microsoft-365-Connector: prüfen, ob Schreibrechte pro Nutzer oder Gruppe nach Genehmigung freigegeben werden können (der Admin-Consent-Link genehmigt sonst alle Berechtigungen) ✅ 2026-11-30
+→ Im Team-Plan nicht möglich (nur Enterprise über eigene Rollen). Schreibwerkzeuge lassen sich nur organisationsweit je Werkzeug auf Always allow / Needs approval / Blocked stellen
 - [ ] Regeltermin Lizenzprüfung alle 2 Monate einrichten (Kalender)
 → Christoph
+
+## Microsoft-365-Connector (eingerichtet 30.11.2026)
+
+Umsetzung der Entscheidung aus dem [[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph]]: für alle Claude-Nutzer, lesend. IST-Konfiguration mit App-IDs: alkiINFRA `claude/Connectoren`.
+
+**Aufbau:** Zwei Enterprise-Apps in Entra. Der *Client* ist die Anmeldung und holt ein Token für den *Server*; der *Server* hält die delegierten Graph-Berechtigungen (On-Behalf-Of). Claude sieht nur, was der angemeldete Nutzer ohnehin sehen darf.
+
+**Wie eingerichtet** (Option 2 „Manual setup in Microsoft Entra ID“ aus der [Anthropic-Doku](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)):
+1. Sicherheitsgruppe **„Claude Zugriff“** mit allen Claude-Nutzern angelegt.
+2. Beide Service Principals per Graph Explorer angelegt (`POST /servicePrincipals` mit der App-ID). Der Graph Explorer brauchte dafür die Zustimmung zu `Application.ReadWrite.All`.
+3. Admin-Zustimmung über die `adminconsent`-URL je App, mit dem Admin-Konto.
+4. Bei beiden Apps „Zuweisung erforderlich“ = Ja, nur die Gruppe zugewiesen (das automatisch eingetragene Admin-Konto wieder entfernt).
+5. In Claude: Connector hinzugefügt, mit dem normalen Konto verbunden, Default Permissions „Ask“, alle Schreibwerkzeuge „Block“, Ausnahme E-Mail-Entwürfe anlegen und löschen.
+
+**Wichtig:**
+- In Entra hat der Server weiterhin alle Schreibrechte (`Mail.Send` usw.). **Gesperrt wird nur über die Werkzeug-Einstellungen in Claude.** Blockierte Werkzeuge werden Claude gar nicht angeboten (geprüft 30.11.).
+- Wer Claude bekommt, muss in die Gruppe „Claude Zugriff“, sonst kann er den Connector nicht verbinden.
+- Stufe 2 (Schreiben) später nur für alle gleichzeitig und am besten mit „Needs approval“; Freigabe pro Person nur im Enterprise-Plan.
+
+- [ ] Zustimmung `Application.ReadWrite.All` für den Graph Explorer wieder entziehen (Entra → Unternehmensanwendungen → Graph Explorer → Berechtigungen)
+→ Kaylee
+- [ ] SSO-App „Anthropic“: Gruppe „Claude Zugriff“ zuweisen (bisher ist nur Kaylee zugewiesen, „Zuweisung erforderlich“ ist aktiv) – Voraussetzung für die SSO-Erzwingung
+→ Kaylee
+- [ ] Nutzer informieren: Microsoft 365 kann unter Customize → Connectors verbunden werden (lesend, Entwürfe möglich)
+→ Kaylee
+- [ ] Prüfen, ob es ein Werkzeug für neue E-Mail-Entwürfe gibt (bisher nur Antwort-Entwürfe sichtbar)
+→ Kaylee
 
 ## Rollout
 
