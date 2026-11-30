@@ -155,8 +155,8 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 → Kaylee
 - [x] Claude: Herkunft des Custom-Connectors Atlassian klären ✅ 2026-11-30
 → Unbekannt. alkitronic nutzt kein Atlassian → entfernen
-- [ ] Claude: Custom-Connector Atlassian entfernen
-→ Kaylee
+- [x] Claude: Custom-Connector Atlassian entfernen ✅ 2026-11-30
+→ Entfernt. Konfiguration zum Wiederherstellen (URL `https://mcp.atlassian.com/v1/mcp/authv2`, Browser sign-in) in alkiINFRA `claude/Connectoren`
 
 ## Stand 30.11.2026
 
