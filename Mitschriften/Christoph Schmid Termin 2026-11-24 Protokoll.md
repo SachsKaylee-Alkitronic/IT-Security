@@ -8,7 +8,7 @@ tags: [protokoll, claude, bitdefender, hardware, übergabe]
 
 # Protokoll Termin Christoph Schmid – 24.11.2026
 
-Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Viele Punkte wurden auf **Montag, 30.11.2026, 14:30** verschoben (Christoph war im Homeoffice).
+Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Viele Punkte wurden auf **Montag, 30.11.2026, 14:30** verschoben (Christoph war im Homeoffice), siehe [[Christoph Schmid Termin 2026-11-30 Briefing]].
 
 ## Ergebnisse
 
@@ -59,14 +59,20 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 
 ## Für Montag, 30.11.2026, 14:30
 
-Offen aus dem Briefing (dort weiter gepflegt):
+Diese Punkte wurden in das Briefing für den Folgetermin übernommen und werden dort weiter gepflegt: [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
-- Claude: Rollenverteilung (Primary Owner Christoph, Rollen der übrigen), „Rate chats“, Org-UUID, private Zweitkonten, SSO über Entra
-- Claude: Lizenzen für die Interessenten, konkrete Integrationswünsche, Datenregeln für die [[KI-Richtlinie]]
-- „Ask alki Technik“: vorerst deaktiviert (24.11.), Nutzung später entscheiden
-- Claude: Connectoren prüfen und nicht genutzte deaktivieren (siehe [[Claude Team Härtung#Connectoren (Stand 24.11.)]])
-- Bitdefender: eigenes Admin-Konto, Geräteübersicht
-- Übergabe: Folgetermine, AVV Power Partners, Zweitkonto `cs@`
+- [x] Claude: Rollenverteilung (Primary Owner Christoph, Rollen der übrigen), „Rate chats“, Org-UUID, private Zweitkonten, SSO über Entra ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Claude: Lizenzen für die Interessenten, konkrete Integrationswünsche, Datenregeln für die [[KI-Richtlinie]] ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] „Ask alki Technik“: vorerst deaktiviert (24.11.), Nutzung später entscheiden ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Claude: Connectoren prüfen und nicht genutzte deaktivieren (siehe [[Claude Team Härtung#Connectoren (Stand 24.11.)]]) ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Bitdefender: eigenes Admin-Konto, Geräteübersicht ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Übergabe: Folgetermine, AVV Power Partners, Zweitkonto `cs@` ✅ 2026-11-30
+→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
 
 ## alkiINFRA aktualisiert
 

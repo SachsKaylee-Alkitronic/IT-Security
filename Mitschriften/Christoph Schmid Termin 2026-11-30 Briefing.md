@@ -1,0 +1,137 @@
+---
+title: Briefing Termin Christoph Schmid 30.11.2026
+datum: 2026-11-30
+autor: Kaylee Sachs (IT)
+status: Briefing
+tags: [briefing, claude, ki-richtlinie, bitdefender, übergabe]
+---
+
+# Briefing Termin Christoph Schmid – 30.11.2026, 14:30
+
+Folgetermin zu [[Christoph Schmid Termin 2026-11-24 Protokoll]]. Dort wurden die Punkte vertagt, die aktiv entschieden oder diskutiert werden müssen. Grundlage: IT-Security-Vault und alkiINFRA (Stand 30.11.2026).
+
+> [!summary] Auf einen Blick
+> 1. **Claude-Rollen:** Christoph wieder Primary Owner, Rollen der übrigen festlegen; private Zweitkonten; SSO-Erzwingung und Bereitstellung.
+> 2. **Claude-Lizenzen und Integrationen:** Wer bekommt Zugang, wie wird beantragt und abgerechnet? Welche Integrationen sind konkret gewünscht?
+> 3. **KI-Richtlinie:** Welche Daten dürfen in welches KI-Tool? Datenschutz (Kreiti) einbinden.
+> 4. **„Ask alki Technik“:** seit 24.11. deaktiviert – nutzen oder aus lassen?
+> 5. **Connectoren:** nicht genutzte deaktivieren, Herkunft Atlassian klären.
+> 6. **Bitdefender:** eigenes Admin-Konto, Geräteübersicht.
+> 7. **Übergabe:** Folgetermine, AVV Power Partners, Zweitkonto `cs@`.
+
+## Seit 24.11. erledigt (zur Info)
+
+Siehe [[Claude Team Härtung#Stand 24.11.2026]]:
+- „Rate chats“ und Location Metadata abgeschaltet, Daumen-Buttons sind weg
+- „Ask alki Technik“ deaktiviert
+- Org-UUID ermittelt (`35b13bc6-460c-4de7-a91e-040bbba4df52`, für die GPO `forceLoginOrgUUID`)
+- Domain `alkitronic.com` verifiziert, **SSO über Entra ID eingerichtet**
+- Im [[Jour Fixe 2026-11-26 Protokoll|Jour Fixe 26.11.]] wurde Christoph grob über die Änderungen an Claude informiert; Details heute.
+
+## Agenda-Vorschlag
+
+1. Claude: Rollen, Zweitkonten, SSO (10 min)
+2. Claude: Lizenzen und Integrationswünsche (10 min)
+3. KI-Richtlinie: Datenregeln (15 min)
+4. „Ask alki Technik“ und Connectoren (10 min)
+5. Bitdefender (5 min)
+6. Übergabe (10 min)
+
+## 1. Claude: Rollen, Zweitkonten, SSO
+
+Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?expand=detail)): 7 Personen mit Zugriff (Alekss, Daniel, Tobi, Phil, Zeljko, Christoph, Kaylee). Organisation an Kaylee übergeben, Rollenverteilung noch nicht festgelegt.
+
+- [ ] Claude: Christoph wieder **Primary Owner** (Rechnungen) – Kaylee Owner/Admin für die laufende Pflege?
+→
+- [ ] Claude: Rollen der übrigen 5 Personen (alle „User“?)
+→
+- [ ] Claude: Gibt es Nutzer mit **privatem Zweitkonto** auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? Vorgehen: Rundmail mit Migrationsanleitung, Frist ca. 2 Wochen (siehe [[Claude Team Härtung#2. Private Konten auflösen (Mitarbeitende)]])
+→
+- [ ] Claude: SSO – soll die Anmeldung per SSO **erzwungen** werden? Wie werden Nutzer bereitgestellt (Zuweisung in Entra, JIT)? Test mit einem normalen Nutzerkonto steht noch aus
+→
+
+## 2. Claude: Lizenzen und Integrationswünsche
+
+Aus dem [[Jour Fixe 2026-11-26 Protokoll|Jour Fixe 26.11.]]: KI-Nutzung muss **auditierbar** sein, ungenutzte Lizenzen kosten Geld, Abos für jeden sind zu teuer. Idee: API-Abrechnung nach Verbrauch.
+
+- [ ] Claude: Bekommen weitere Interessenten (u. a. Martin, Tatjana) eine Lizenz? Wer entscheidet, wer zahlt (Kostenstelle)?
+→
+- [ ] Claude: **Antragsweg und Voraussetzungen** für KI-Lizenzen festlegen (z. B. Antrag mit Anwendungsfall, Freigabe durch Vorgesetzte, Schulung zur Richtlinie)
+→
+- [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen einsammeln – wer macht das?
+→
+
+Hinweis: M365 (Mail, Kalender, Teams, SharePoint) läuft über den Microsoft-365-Connector, braucht die Freigabe in Claude und die Zustimmung eines globalen Entra-Admins. Mail und Teams als Quelle sind im Team-Plan datenschutzrechtlich kritisch (keine zentrale Löschung/Auskunft), siehe [[Claude Wissensdatenbank#Datenschutz (DSGVO)]].
+
+## 3. KI-Richtlinie: Datenregeln
+
+Details: [[KI-Richtlinie]]. Ausgangslage: private und kostenlose KI-Konten (v. a. ChatGPT) werden genutzt, viele Anbieter mit unbekannten Datenschutzbedingungen; das Verbot, Firmendaten z. B. in ChatGPT einzufügen, wird nicht eingehalten (Jour Fixe 26.11.).
+
+Entscheidungsvorschlag als Diskussionsgrundlage:
+
+| Datenklasse | Beispiele | Claude Team | Private/kostenlose KI-Konten |
+|---|---|---|---|
+| Öffentlich | Website, Prospekte, öffentliche Doku | ✓ | ✓ |
+| Intern | Prozesse, interne Mails, Notizen | ✓ | ✗ |
+| Vertraulich | Kunden-, Preis-, Vertragsdaten, Konstruktion | ✓ mit Bedacht (nur Team-Konto) | ✗ |
+| Personenbezogen / streng vertraulich | Personaldaten, Gesundheitsdaten, Zugangsdaten | ✗ (bzw. nur nach Freigabe Datenschutz) | ✗ |
+
+- [ ] KI-Richtlinie: Welche **Daten** dürfen in Claude (Team-Konto) verarbeitet werden? Tabelle oben bestätigen oder anpassen
+→
+- [ ] KI-Richtlinie: Welche **Tools** sind freigegeben (Claude Team, Copilot im M365-Mandanten)? ChatGPT verbieten oder ersetzen?
+→
+- [ ] KI-Richtlinie: **Private Konten** für Firmendaten verbieten, Firmenadresse nicht für private KI-Konten nutzen
+→
+- [ ] KI-Richtlinie: **Datenschutz (Kreiti)** einbinden – DPA, Unterauftragsverarbeiter, Verzeichnis der Verarbeitungstätigkeiten. Wer spricht Kreiti an?
+→
+- [ ] KI-Richtlinie: **Schulung** (EU AI Act, KI-Kompetenz seit 02/2025) – kurze Schulung mit der Richtlinie, Pflicht vor Lizenzvergabe?
+→
+- [ ] KI-Richtlinie: Wer gibt die Richtlinie frei (Geschäftsführung)? Zieltermin?
+→
+
+## 4. „Ask alki Technik“ und Connectoren
+
+### „Ask alki Technik“ (Enterprise Search)
+
+Seit 24.11. deaktiviert. Empfehlung aus [[Claude Wissensdatenbank]]: wenn überhaupt, Pilot nur mit Dokumenten (SharePoint/OneDrive), nur Lesezugriff, kleiner Kreis; Mail und Teams nicht. Voraussetzung: Datenschutz, SharePoint-Freigaben prüfen, Entra-Admin-Zustimmung.
+
+- [ ] Claude: „Ask alki Technik“ aus lassen oder Pilot nach Klärung der KI-Richtlinie?
+→
+
+### Connectoren
+
+Liste: alkiINFRA [claude/Connectoren](https://infra.internal.alkitronic.com/#/app/claude/Connectoren?expand=detail). 21 von 22 sind für alle freigegeben, GitHub nicht. Vorschlag aus [[Claude Team Härtung#Connectoren (Stand 24.11.)]]:
+
+- **Behalten:** Asana, HubSpot, Microsoft Learn, Claude Data, Meetings
+- **Deaktivieren:** Gmail und Google Calendar/Docs/Drive/Sheets/Slides (Abfluss in private Google-Konten), Box, Notion, Slack, Linear, monday.com, Intercom, TradingView MCP
+- **Klären:** Figma, Canva (Marketing?), Atlassian (Custom)
+
+- [ ] Claude: Vorschlag freigeben? Vorher bei den 7 Nutzern nachfragen, wer was angebunden hat
+→
+- [ ] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt?
+→
+
+## 5. Bitdefender
+
+Den GravityZone-Zugang verwaltet MCS (24.11.). Mail an MCS wegen Ausrollen bei Susanne am 26.11. gesendet, Antwort steht aus.
+
+- [ ] Bitdefender: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Läuft das über Christoph oder direkt über MCS?
+→
+- [ ] Bitdefender: Geräteübersicht – welche Geräte sind geschützt, seit wann war die Lizenz abgelaufen? Ergebnis in alkiINFRA
+→
+
+## 6. Übergabe
+
+Stand 24.11.: Alle Microsoft-Themen sind bei Kaylee, Christoph behält Starke DMS, anwendungsspezifische Übergabe erst nach der Key-User-Umfrage (siehe Ansprechpartnerlandkarte).
+
+- [ ] Übergabe: Folgetermin(e) festlegen – Zeitpunkt der Key-User-Umfrage?
+→
+- [ ] Übergabe: **AVV Power Partners** fehlt (alkiINFRA [power-partners](https://infra.internal.alkitronic.com/#/provider/power-partners?expand=detail): Zugriff auf unsere Systeme ja, AVV nötig ja, vorhanden nein; Dienstleister für Power BI). Wer kümmert sich?
+→
+- [ ] Übergabe: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]])
+→
+
+## Sonstiges (bei Zeit)
+
+- Die 2 unbekannten Laptops in Utes Büro sollen heute identifiziert und in alkiINFRA erfasst werden – weiß Christoph etwas über ihre Herkunft?
+→
