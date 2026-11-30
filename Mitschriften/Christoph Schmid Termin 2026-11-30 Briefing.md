@@ -18,6 +18,7 @@ Folgetermin zu [[Christoph Schmid Termin 2026-11-24 Protokoll]]. Dort wurden die
 > 5. **Connectoren:** nicht genutzte deaktivieren, Herkunft Atlassian klären.
 > 6. **Bitdefender:** eigenes Admin-Konto, Geräteübersicht.
 > 7. **Übergabe:** Folgetermine, AVV Power Partners, Zweitkonto `cs@`.
+> 8. **Quellcode:** Wo liegt der Code der Entwicklung? Azure DevOps wird genutzt (Zeljko, Gofore), Eigentum und Zugriffe unklar.
 
 ## Seit 24.11. erledigt (zur Info)
 
@@ -36,6 +37,7 @@ Siehe [[Claude Team Härtung#Stand 24.11.2026]]:
 4. „Ask alki Technik“ und Connectoren (10 min)
 5. Bitdefender (5 min)
 6. Übergabe (10 min)
+7. Quellcode und Entwicklung (5 min)
 
 ## 1. Claude: Rollen, Zweitkonten, SSO
 
@@ -165,7 +167,7 @@ Liste: alkiINFRA [claude/Connectoren](https://infra.internal.alkitronic.com/#/ap
 
 - [ ] Claude: Vorschlag freigeben? Vorher bei den 7 Nutzern nachfragen, wer was angebunden hat
 →
-- [ ] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt?
+- [ ] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt? (In Entra existiert eine Enterprise-App „Atlassian“ seit 12/2020, in den letzten 30 Tagen keine Anmeldungen.)
 →
 
 ## 5. Bitdefender
@@ -186,6 +188,27 @@ Stand 24.11.: Alle Microsoft-Themen sind bei Kaylee, Christoph behält Starke DM
 - [ ] Übergabe: **AVV Power Partners** fehlt (alkiINFRA [power-partners](https://infra.internal.alkitronic.com/#/provider/power-partners?expand=detail): Zugriff auf unsere Systeme ja, AVV nötig ja, vorhanden nein; Dienstleister für Power BI). Wer kümmert sich?
 →
 - [ ] Übergabe: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]])
+→
+
+## 7. Quellcode und Entwicklung (Git)
+
+Bisher unklar, wo der Quellcode der Entwicklung liegt (Firmware, Apps, alkiAGENT). Befund aus Entra ID (Anmeldeprotokoll, letzte 30 Tage, geprüft 30.11.):
+
+- **Azure DevOps** wird mit Tenant-Konten genutzt: Enterprise-App seit 23.03.2026, regelmäßige Anmeldungen von **Zeljko** (zuletzt 26.11.), außerdem `gofore2@` (05.11.).
+- Für Gofore gibt es **drei Mitgliedskonten** im Tenant: `gofore@`, `gofore2@`, `gofore3@` (keine Gastkonten). `gofore@` hat mehrere Lizenzen.
+- Code und Doku von alkiAGENT liegen laut Architektur in einem DevOps-Projekt bei Gofore.
+- **GitHub:** keine Enterprise-App im Tenant gefunden. Eine Nutzung mit privaten Konten wäre in Entra nicht sichtbar.
+- alkiINFRA: neuer Eintrag [azure-devops](https://infra.internal.alkitronic.com/#/app/azure-devops?expand=detail) mit offenen Punkten.
+
+Warum relevant: Quellcode ist Firmen-Know-how. Ohne Überblick gibt es keine Kontrolle über Zugriffe (Ex-Mitarbeitende, Dienstleister), Backups und Eigentum am Code (Repos bei Dienstleistern).
+
+- [ ] Wo liegt der Quellcode der Entwicklung (Azure DevOps, GitHub, lokal, bei Dienstleistern)? Wer sind die Entwickler (intern/extern)?
+→
+- [ ] Wem gehört die Azure-DevOps-Organisation (alkitronic oder Gofore), wer ist Admin?
+→
+- [ ] Wer nutzt die Konten `gofore@`, `gofore2@`, `gofore3@`? Geteilte Konten → personalisierte Konten oder Gastkonten?
+→
+- [ ] Ansprechpartner Entwicklung für ein kurzes Gespräch (Zeljko?)
 →
 
 ## Sonstiges (bei Zeit)
