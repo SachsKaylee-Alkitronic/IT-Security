@@ -2,7 +2,7 @@
 title: Claude Wissensdatenbank
 datum: 2026-10-19
 autor: Kaylee Sachs (IT)
-status: Bewertung – Entscheidung offen
+status: "Entschieden – bleibt deaktiviert (30.11.)"
 tags: [it-security, claude, ki, datenschutz, dsgvo, m365, sharepoint]
 ---
 
@@ -101,6 +101,10 @@ Auch Dokumente enthalten personenbezogene Daten, vor allem Namen von Mitarbeiten
 - Welche Quellen genau? Nur Dokumente oder auch Mail und Teams?
 - Claude oder Copilot für die Suche in M365, oder beides?
 - Wird der Datenschutzbeauftragte intern oder extern gestellt?
+
+## Entscheidung 30.11.2026
+
+**„Ask alki Technik“ bleibt deaktiviert** ([[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph 30.11.]]). Die Wissensbasis der Firma ist alkiAGENT. Eine Anbindung von Claude an alkiAGENT wäre denkbar; dafür wird auf Gofore gewartet (OpenAI-Zugangsdaten usw.).
 
 ## Quellen
 

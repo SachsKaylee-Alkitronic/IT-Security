@@ -49,7 +49,7 @@ Bei **A. Kipfelsberger** (E3 + Copilot Business) ist die Kombination deshalb ver
 - **Admin-Konto mit Office-Lizenz:** admin@ sollte durch personenbezogene Admin-Konten ohne Lizenz und ohne Postfach, mit MFA, ersetzt werden. MCS hat zusätzlich mcs@ und zwei Gastkonten (Westner, Stampfer).
 - **Geteilte Logins:** user@ (Praktikanten), werkstatt@ und entwicklung@. Dadurch ist nicht nachvollziehbar, wer was getan hat, und MFA ist praktisch nicht sauber umsetzbar.
 - **Funktionskonten mit offener Anmeldung:** Bei rund 20 Konten ohne Lizenz ist die Anmeldung nicht gesperrt, z. B. billing@, finance@, datenschutz@, krank@, kv@, monitoring@, Besprechungsräume, Fahrzeuge, alibaba@, test01@. Die Anmeldung sperren; test01@ löschen.
-- **Möglicherweise ausgeschiedene Mitarbeitende:** Silke Aigner, Saurabh Pande, Daniel Aulbach (ohne Lizenz, Konto aktiv), Thiago Richter (nur Exchange Plan 1, Passwort von 2022). cs@ ist ein Zweitkonto von Christoph Schmid.
+- **Möglicherweise ausgeschiedene Mitarbeitende:** Silke Aigner, Saurabh Pande, Daniel Aulbach (ohne Lizenz, Konto aktiv), Thiago Richter (nur Exchange Plan 1, Passwort von 2022). cs@ ist ein Zweitkonto von Christoph Schmid. Es wird laut Christoph weiter genutzt (30.11.).
 - **Ca. 45 Gastkonten**, einige von 2020/21 (sellmore, sii.group, wijp.cn u. a.). Einmal durchgehen und Überflüssige entfernen.
 
 > [!warning] Anmeldezeitpunkte fehlen
@@ -120,3 +120,10 @@ Relevant sind Postfächer, die sich **40–50 GB** nähern. Die müssen vor dem 
 - [Microsoft 365 Business Price Increase 2026 (Office Watch)](https://office-watch.com/2026/microsoft-365-business-price-increase-2026/)
 - [Exchange Online – Pläne und Preise (Microsoft DE)](https://www.microsoft.com/de-de/microsoft-365/exchange/exchange-online-business-plans-and-pricing?market=de)
 - [Microsoft 365 Copilot License (Petri)](https://petri.com/microsoft-365-copilot-license/)
+
+## Gofore-Konten (Stand 30.11.2026)
+
+Für den Dienstleister Gofore gibt es drei Mitgliedskonten im Tenant (keine Gastkonten): `gofore@` (seit 02/2026, mehrere Lizenzen), `gofore2@` (seit 04/2026) und `gofore3@` (seit 08/2026). `gofore2@` meldet sich an Azure DevOps an. Ob die Konten gebraucht werden und mit diesen Rechten, ist unbekannt ([[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph 30.11.]]).
+
+- [ ] Gofore-Konten: Bedarf, Lizenzen und Rechte prüfen; geteilte Konten durch personalisierte Gastkonten ersetzen
+→ Kaylee

@@ -2,7 +2,7 @@
 title: Claude Team Härtung
 datum: 2026-10-19
 autor: Kaylee Sachs (IT)
-status: Plan, umsetzbar
+status: "In Umsetzung – Sofortmaßnahmen erledigt, Maßnahmen 2–4 offen"
 tags: [it-security, claude, ki, datenschutz, gpo]
 ---
 
@@ -102,8 +102,8 @@ Per GPO als JSON in `HKLM\SOFTWARE\Policies\ClaudeCode`, Wert `Settings` (REG_SZ
 
 Aus dem [[Christoph Schmid Termin 2026-11-24 Protokoll|Termin mit Christoph]]:
 - [x] Claude-Organisation an Kaylee übergeben ✅ 2026-11-24
-- [ ] Rollen festlegen: Christoph wieder Primary Owner (wegen der Rechnungen), übrige Rollen klären
-→ [[Christoph Schmid Termin 2026-11-30 Briefing]]
+- [x] Rollen festlegen: Christoph wieder Primary Owner (wegen der Rechnungen), übrige Rollen klären ✅ 2026-11-30
+→ Primary Owner an Christoph übertragen, Kaylee Owner, alle übrigen User
 - 7 Personen haben Zugriff. Claude Code und Cowork werden genutzt und bleiben erlaubt (Maßnahme 4 ist damit relevant).
 - Copilot deckt die Integrationswünsche nicht ab. Neubewertung Copilot vs. Claude Ende Q1/2027.
 - Offene Punkte werden am 30.11.2026, 14:30 besprochen: [[Christoph Schmid Termin 2026-11-30 Briefing]]
@@ -127,6 +127,7 @@ Da die Domain verifiziert ist, existiert die Parent-Organisation.
 - [x] SSO über Entra ID eingerichtet ✅ 2026-11-24
 
 - [ ] SSO: Anmeldung mit einem normalen Nutzerkonto testen; klären, ob die Anmeldung per SSO erzwungen ist und wie Nutzer bereitgestellt werden (Zuweisung in Entra, JIT/SCIM)
+→ 30.11.: SSO wird erzwungen, aber nicht jeder soll dadurch automatisch eine Lizenz bekommen. Umsetzung siehe [[#Stand 30.11.2026]]
 
 ### Connectoren (Stand 24.11.)
 
@@ -140,17 +141,43 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 | HubSpot | CRM-Migration läuft |
 | Microsoft Learn | Nur öffentliche Doku, keine Firmendaten |
 | Claude Data, Meetings | Funktionen von Anthropic selbst |
+| TradingView MCP | Wird vom Controlling genutzt (30.11.) |
+| Microsoft 365 (neu) | Freigegeben am 30.11., nur lesend |
 
 | Deaktivieren (Vorschlag) | Begründung |
 |---|---|
 | Gmail, Google Calendar/Docs/Drive/Sheets/Slides | alkitronic nutzt M365. Die Connectoren ermöglichen, private Google-Konten anzubinden und Firmendaten dorthin zu schreiben |
 | Box, Notion, Slack, Linear, monday.com, Intercom | Nicht im Einsatz (prüfen) |
-| TradingView MCP | Finanzdaten, kein Bezug |
 | Figma, Canva | Nur behalten, wenn Marketing sie nutzt |
 | Atlassian (Custom) | Klären, wer ihn eingetragen hat und ob Jira/Confluence genutzt wird |
 
-- [ ] Claude: Nicht genutzte Connectoren deaktivieren (vorher kurz bei den 7 Nutzern nachfragen, wer was angebunden hat) 📅 2026-11-30
-- [ ] Claude: Herkunft des Custom-Connectors Atlassian klären 📅 2026-11-30
+- [ ] Claude: Nicht genutzte Connectoren gemäß Vorschlag deaktivieren (am 30.11. freigegeben; TradingView MCP bleibt)
+→ Kaylee
+- [x] Claude: Herkunft des Custom-Connectors Atlassian klären ✅ 2026-11-30
+→ Unbekannt. alkitronic nutzt kein Atlassian → entfernen
+- [ ] Claude: Custom-Connector Atlassian entfernen
+→ Kaylee
+
+## Stand 30.11.2026
+
+Aus dem [[Christoph Schmid Termin 2026-11-30 Protokoll|Termin mit Christoph 30.11.]]:
+- **Rollen:** Christoph ist Primary Owner (Rechnungen), Kaylee Owner, alle übrigen User. Nur Owner und Primary Owner sehen die Nutzungsauswertung.
+- **Lizenzen:** Werden beantragt. Eine Person bekommt ein KI-Tool (Copilot oder Claude). Regeln in der [[KI-Richtlinie]].
+- **Nutzungsprüfung:** Christoph und Kaylee alle 2 Monate (Analytics im Admin-Bereich: Ranglisten pro Person nach Chats und Projekten, Claude Code pro Person; Cowork nur gesamt). Christoph organisiert den Regeltermin. Es gibt keinen Betriebsrat.
+- **SSO:** wird erzwungen. Nicht jeder soll dadurch automatisch einen bezahlten Platz bekommen.
+- **Abrechnung nach Verbrauch:** Im Team-Plan braucht jedes Mitglied einen Platz; usage credits greifen erst nach dem Kontingent des Platzes (Obergrenzen je Mitglied möglich). Reine Verbrauchsabrechnung nur im usage-based Enterprise-Plan. Details: [[Christoph Schmid Termin 2026-11-30 Protokoll#Abrechnung nach Verbrauch im Team-Plan]]
+- **Microsoft-365-Connector:** für alle freigegeben, nur lesend; Schreibrechte, falls möglich, nur nach Genehmigung. Die Mitarbeitenden nutzen Claude bereits über die Add-Ins in M365. Details zum Connector: [[Christoph Schmid Termin 2026-11-30 Briefing#Microsoft-365-Connector (Mail, Kalender, Teams, SharePoint)]]
+- **„Ask alki Technik“** bleibt deaktiviert, siehe [[Claude Wissensdatenbank]].
+- **Gewünschte Integrationen:** Microsoft 365, HubSpot, Asana, TradingView MCP, alkiINFRA, Microsoft Learn.
+
+- [ ] SSO erzwingen; Bereitstellung so einrichten, dass nicht jeder automatisch einen Platz bekommt (Zuweisung der Enterprise-App in Entra, Verhalten bei JIT prüfen)
+→ Kaylee
+- [ ] Microsoft-365-Connector: der Organisation hinzufügen, Entra-Zustimmung erteilen, nur Lesezugriff
+→ Kaylee
+- [ ] Microsoft-365-Connector: prüfen, ob Schreibrechte pro Nutzer oder Gruppe nach Genehmigung freigegeben werden können (der Admin-Consent-Link genehmigt sonst alle Berechtigungen)
+→ Kaylee
+- [ ] Regeltermin Lizenzprüfung alle 2 Monate einrichten (Kalender)
+→ Christoph
 
 ## Rollout
 
@@ -159,12 +186,16 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 - [x] **Maßnahme 1:** „Rate chats“ abgeschaltet, zusätzlich Location Metadata ✅ 2026-11-24
 - [x] „Rate chats“: Daumen-Buttons sind weg (in Claude geprüft) ✅ 2026-11-24
 - [ ] Betroffene Mitarbeitende mit privatem Zweitkonto ermitteln (Umfrage oder Rundmail: „Siehst du unten links zwei Konten?“)
+→ 30.11.: Christoph selbst ist betroffen, zieht um, sein privates Abo ist gekündigt
+- [ ] Christophs privates Claude-Konto sperren 📅 2026-12-07
+→ Kaylee. Hinweis: Im Team-Plan können Admins private Konten nicht zentral schließen; Christoph schließt es selbst über „Close your personal account“ im Team-Konto, die GPO (Maßnahme 3) sperrt es zusätzlich in der Desktop-App
 - [ ] **Maßnahme 2:** Rundmail mit Anleitung zur Migration, Frist ca. 2 Wochen
 - [x] Org-UUID ermitteln: `35b13bc6-460c-4de7-a91e-040bbba4df52` ✅ 2026-11-24
 - [ ] **Maßnahme 3:** GPO an einem Test-Client ausrollen, Anmeldung mit privatem und Team-Konto testen
 - [ ] GPO auf alle Client-PCs ausrollen (ggf. durch MCS)
 - [ ] **Maßnahme 4:** Claude Code wird genutzt (24.11.): `Settings`-Wert testen und ausrollen
 - [ ] KI-Nutzungsregel in die IT-Richtlinie aufnehmen: Firmendaten nur im Team-Konto, kein Firmenkonto für private Nutzung
+→ Am 30.11. beschlossen, wird Teil der [[KI-Richtlinie]]
 - [ ] alkiINFRA-Note `apps/claude` nach Umsetzung aktualisieren (IST-Stand)
 → Einstellungen, Org-IDs, SSO und Connectoren am 24./25.11. eingetragen; Maßnahmen 2–4 folgen
 
@@ -178,7 +209,8 @@ Vorschlag nach dem Grundsatz „nur, was wir nutzen“:
 → Im Admin-Bereich, siehe [[#Organisations-IDs]]
 - [x] Lohnt Enterprise später?
 → Bewertung siehe unten: **derzeit nein**. Neu bewerten ab ca. 20 Nutzern oder wenn Audit-Logs/Löschfristen verpflichtend werden
-- [ ] Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten
+- [x] Datenschutzbeauftragten einbinden: DPA und Unterauftragsverarbeiter prüfen, Eintrag im Verzeichnis der Verarbeitungstätigkeiten ✅ 2026-11-30
+→ Übertragen in die [[KI-Richtlinie#Entscheidungen 30.11.2026|KI-Richtlinie]] (Kaylee spricht Kreiti an)
 
 ## Bewertung Enterprise-Plan (Stand 10/2026)
 

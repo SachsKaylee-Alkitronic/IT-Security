@@ -2,13 +2,13 @@
 title: Briefing Termin Christoph Schmid 30.11.2026
 datum: 2026-11-30
 autor: Kaylee Sachs (IT)
-status: Briefing
+status: Briefing (Mitschrift)
 tags: [briefing, claude, ki-richtlinie, bitdefender, übergabe]
 ---
 
 # Briefing Termin Christoph Schmid – 30.11.2026, 14:30
 
-Folgetermin zu [[Christoph Schmid Termin 2026-11-24 Protokoll]]. Dort wurden die Punkte vertagt, die aktiv entschieden oder diskutiert werden müssen. Grundlage: IT-Security-Vault und alkiINFRA (Stand 30.11.2026).
+Folgetermin zu [[Christoph Schmid Termin 2026-11-24 Protokoll]]. Ergebnisse: [[Christoph Schmid Termin 2026-11-30 Protokoll]]. Dort wurden die Punkte vertagt, die aktiv entschieden oder diskutiert werden müssen. Grundlage: IT-Security-Vault und alkiINFRA (Stand 30.11.2026).
 
 > [!summary] Auf einen Blick
 > 1. **Claude-Rollen:** Christoph wieder Primary Owner, Rollen der übrigen festlegen; private Zweitkonten; SSO-Erzwingung und Bereitstellung.
@@ -45,30 +45,30 @@ Stand alkiINFRA ([claude](https://infra.internal.alkitronic.com/#/app/claude?exp
 
 - [x] Claude: Christoph wieder **Primary Owner** (Rechnungen) – Kaylee Owner/Admin für die laufende Pflege? ✅ 2026-11-30
 → Übertragen; Kaylee bleibt Owner
-- [ ] Claude: Rollen der übrigen 5 Personen (alle „User“?)
+- [x] Claude: Rollen der übrigen 5 Personen (alle „User“?) ✅ 2026-11-30
 → Alle User
-- [ ] Claude: Gibt es Nutzer mit **privatem Zweitkonto** auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? Vorgehen: Rundmail mit Migrationsanleitung, Frist ca. 2 Wochen (siehe [[Claude Team Härtung#2. Private Konten auflösen (Mitarbeitende)]])
+- [x] Claude: Gibt es Nutzer mit **privatem Zweitkonto** auf der Firmenadresse (Umschalter „Persönlich“/„Team“)? Vorgehen: Rundmail mit Migrationsanleitung, Frist ca. 2 Wochen (siehe [[Claude Team Härtung#2. Private Konten auflösen (Mitarbeitende)]]) ✅ 2026-11-30
 → Ja, Christoph selbst, er zieht alles um, kann am kommenden Montag gesperrt werden, ist bereits gekündigt
-- [ ] Claude: SSO – soll die Anmeldung per SSO **erzwungen** werden? Wie werden Nutzer bereitgestellt (Zuweisung in Entra, JIT)? Test mit einem normalen Nutzerkonto steht noch aus
+- [x] Claude: SSO – soll die Anmeldung per SSO **erzwungen** werden? Wie werden Nutzer bereitgestellt (Zuweisung in Entra, JIT)? Test mit einem normalen Nutzerkonto steht noch aus ✅ 2026-11-30
 → Ja, via Entra. Es soll aber nicht jeder sofort eine Bezahllizenz erhalten.
 → Klären: Gibt es die Option manche User Token-Basiert abzurechnen? Manche würden gerne KI Nutzen aber eine Subscription lohnt sich hier nicht. Jedem X€ Tokens via API Pricing als Cap bereit stellen. Kommt er regelmäßig daran hin dann auf reguläres Pricing umstellen (kann man schauen was alles per API Pricing gekostet hätte, evtl wäre das eh schon billiger?)
 ## 2. Claude: Lizenzen und Integrationswünsche
 
 Aus dem [[Jour Fixe 2026-11-26 Protokoll|Jour Fixe 26.11.]]: KI-Nutzung muss **auditierbar** sein, ungenutzte Lizenzen kosten Geld, Abos für jeden sind zu teuer. Idee: API-Abrechnung nach Verbrauch.
 
-- [ ] Claude: Bekommen weitere Interessenten (u. a. Martin, Tatjana) eine Lizenz? Wer entscheidet, wer zahlt (Kostenstelle)?
+- [x] Claude: Bekommen weitere Interessenten (u. a. Martin, Tatjana) eine Lizenz? Wer entscheidet, wer zahlt (Kostenstelle)? ✅ 2026-11-30
 → Eine Person muss sich für ein KI Tool entscheiden. Entweder Copilot oder Claude, nicht beides. Keine ChatGPT Lizenz oder anderes (Martin hat bereits Copilot).
-- [ ] Roland hätte gerne Claude Zugriff
+- [x] Roland hätte gerne Claude Zugriff ✅ 2026-11-30
 →Phil fragen -> Termin morgen
-- [ ] Jenny hätte gerne Copilot Zugriff
+- [x] Jenny hätte gerne Copilot Zugriff ✅ 2026-11-30
 →Wir haben keine Lizenzen mehr
-- [ ] Martin hätte gerne Claude Zugriff
+- [x] Martin hätte gerne Claude Zugriff ✅ 2026-11-30
 →Er hat bereits Copilot
-- [ ] Tatjana hätte gerne Claude Zugriff
+- [x] Tatjana hätte gerne Claude Zugriff ✅ 2026-11-30
 → Tatjana braucht erstmal eine bessere KI Strategie für sich selbst bevor sie KI braucht. Was will sie machen usw. Ein Termin steht bereits.
-- [ ] Claude: **Antragsweg und Voraussetzungen** für KI-Lizenzen festlegen (z. B. Antrag mit Anwendungsfall, Freigabe durch Vorgesetzte, Schulung zur Richtlinie)
+- [x] Claude: **Antragsweg und Voraussetzungen** für KI-Lizenzen festlegen (z. B. Antrag mit Anwendungsfall, Freigabe durch Vorgesetzte, Schulung zur Richtlinie) ✅ 2026-11-30
 → Es soll beantragt werden. Eine KI Schulung existiert bereits, jedoch entspricht diese nicht der IST-Situation (Claude ist hier z.B. ganz untersagt, Copilot ist auch nur über den alkiAGENT erwähnt usw)
-- [ ] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen einsammeln – wer macht das?
+- [x] Claude: Welche Integrationen sind konkret gewünscht (Mail, Kalender, Teams, SharePoint, Asana …)? Anforderungen einsammeln – wer macht das? ✅ 2026-11-30
 →MS365, HubSpot, Asana, TradingView MCP, alkiINFRA, MS Learn
 
 ### Nutzung pro Person nachvollziehen
@@ -91,9 +91,9 @@ Datenschutz: Die Auswertung pro Person ist eine Form von Leistungs- und Verhalte
 
 Quelle: [View usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)
 
-- [ ] Claude: Lizenzvergabe an Nutzung koppeln (monatliche Prüfung, Freigabe nach ca. 30–60 Tagen ohne Nutzung)? Wer prüft?
+- [x] Claude: Lizenzvergabe an Nutzung koppeln (monatliche Prüfung, Freigabe nach ca. 30–60 Tagen ohne Nutzung)? Wer prüft? ✅ 2026-11-30
 →Christoph und Kaylee, 2 monatiger Regeltermin, Christoph übernimmt Orga davon
-- [ ] Claude: Gibt es einen Betriebsrat, der bei der Nutzungsauswertung beteiligt werden muss?
+- [x] Claude: Gibt es einen Betriebsrat, der bei der Nutzungsauswertung beteiligt werden muss? ✅ 2026-11-30
 →Nein
 
 ### Microsoft-365-Connector (Mail, Kalender, Teams, SharePoint)
@@ -114,11 +114,11 @@ Entscheidungsvorschlag als Diskussionsgrundlage:
 3. Zunächst **nur lesen**; Kalender und Dokumente (SharePoint/OneDrive) ja, Mail nach Datenschutzklärung, Teams-Chats vorerst nein.
 4. Private Claude-Konten mit Firmen-M365 ausschließen: Zuweisung nur für Nutzer des Team-Kontos, Hinweis in der Richtlinie.
 
-- [ ] Claude: Wird der **Microsoft-365-Connector** erlaubt? Für wen (alle / Pilotgruppe)?
+- [x] Claude: Wird der **Microsoft-365-Connector** erlaubt? Für wen (alle / Pilotgruppe)? ✅ 2026-11-30
 →Ja, alle
-- [ ] Claude: Welche Dienste (Kalender, SharePoint/OneDrive, Mail, Teams)? Nur lesen oder auch schreiben?
+- [x] Claude: Welche Dienste (Kalender, SharePoint/OneDrive, Mail, Teams)? Nur lesen oder auch schreiben? ✅ 2026-11-30
 →Lesened, falls es möglich ist soll schreiben nur nach Genehmigung freigeben werden
-- [ ] Claude: Wer erteilt die Entra-Zustimmung und richtet die Einschränkungen ein (Kaylee als Entra-Admin oder MCS)?
+- [x] Claude: Wer erteilt die Entra-Zustimmung und richtet die Einschränkungen ein (Kaylee als Entra-Admin oder MCS)? ✅ 2026-11-30
 →Kaylee
 
 Quellen: [Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector), [Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide)
@@ -136,17 +136,17 @@ Entscheidungsvorschlag als Diskussionsgrundlage:
 | Vertraulich                          | Kunden-, Preis-, Vertragsdaten, Konstruktion  | ✓ mit Bedacht (nur Team-Konto)         | ✗                            |
 | Personenbezogen / streng vertraulich | Personaldaten, Gesundheitsdaten, Zugangsdaten | ✗ (bzw. nur nach Freigabe Datenschutz) | ✗                            |
 
-- [ ] KI-Richtlinie: Welche **Daten** dürfen in Claude (Team-Konto) verarbeitet werden? Tabelle oben bestätigen oder anpassen
+- [x] KI-Richtlinie: Welche **Daten** dürfen in Claude (Team-Konto) verarbeitet werden? Tabelle oben bestätigen oder anpassen ✅ 2026-11-30
 →Entsprechend Tabelle, prüfen ob Anthropic einen AVV/TOMs bietet
-- [ ] KI-Richtlinie: Welche **Tools** sind freigegeben (Claude Team, Copilot im M365-Mandanten)? ChatGPT verbieten oder ersetzen?
+- [x] KI-Richtlinie: Welche **Tools** sind freigegeben (Claude Team, Copilot im M365-Mandanten)? ChatGPT verbieten oder ersetzen? ✅ 2026-11-30
 →ChatGPT verbieten. Der Weg dahin: Bis Montag im Team Meeting die KI Umfrage auswerten und präsentieren (hier wird die KI Nutzung aller MA angefragt) -> Leute darauf auffordern auf Christoph oder Kaylee zuzukommen um sie zu Copilot oder Claude umzuziehen (leute die aktuell ein ChatGPT Bezahlabo haben kommen zu erst) -> Netzwerksperre von Anbietern außer Claude & Copilot inkl. Weiterleitung an Seite die darauf hinweißt dass dies nicht mehr erlaubt ist + Hinweise wie sie KI Lizenzen erhalten. 
-- [ ] KI-Richtlinie: **Private Konten** für Firmendaten verbieten, Firmenadresse nicht für private KI-Konten nutzen
+- [x] KI-Richtlinie: **Private Konten** für Firmendaten verbieten, Firmenadresse nicht für private KI-Konten nutzen ✅ 2026-11-30
 → Ja
-- [ ] KI-Richtlinie: **Datenschutz (Kreiti)** einbinden – DPA, Unterauftragsverarbeiter, Verzeichnis der Verarbeitungstätigkeiten. Wer spricht Kreiti an?
+- [x] KI-Richtlinie: **Datenschutz (Kreiti)** einbinden – DPA, Unterauftragsverarbeiter, Verzeichnis der Verarbeitungstätigkeiten. Wer spricht Kreiti an? ✅ 2026-11-30
 → Kaylee
-- [ ] KI-Richtlinie: **Schulung** (EU AI Act, KI-Kompetenz seit 02/2025) – kurze Schulung mit der Richtlinie, Pflicht vor Lizenzvergabe?
+- [x] KI-Richtlinie: **Schulung** (EU AI Act, KI-Kompetenz seit 02/2025) – kurze Schulung mit der Richtlinie, Pflicht vor Lizenzvergabe? ✅ 2026-11-30
 → Existiert bereits, die Grundlagen werden hier Rechtskonform erklärt, jedoch ist die genaue Auflistung wie die KI Nutzung in der alkitronic ist veraltet. Besonders agentisches Arbeiten fehlt hier.
-- [ ] KI-Richtlinie: Wer gibt die Richtlinie frei (Geschäftsführung)? Zieltermin?
+- [x] KI-Richtlinie: Wer gibt die Richtlinie frei (Geschäftsführung)? Zieltermin? ✅ 2026-11-30
 →Ausstehend; Termin mit Andreas Breu organisieren: Er ist verantwortlich. Dies soll jedoch erst nach dem Team Meeting geschehen in dem der Plan vorgestellt wird.
 
 ## 4. „Ask alki Technik“ und Connectoren
@@ -155,7 +155,7 @@ Entscheidungsvorschlag als Diskussionsgrundlage:
 
 Seit 24.11. deaktiviert. Empfehlung aus [[Claude Wissensdatenbank]]: wenn überhaupt, Pilot nur mit Dokumenten (SharePoint/OneDrive), nur Lesezugriff, kleiner Kreis; Mail und Teams nicht. Voraussetzung: Datenschutz, SharePoint-Freigaben prüfen, Entra-Admin-Zustimmung.
 
-- [ ] Claude: „Ask alki Technik“ aus lassen oder Pilot nach Klärung der KI-Richtlinie?
+- [x] Claude: „Ask alki Technik“ aus lassen oder Pilot nach Klärung der KI-Richtlinie? ✅ 2026-11-30
 →Deaktiviert lassen. Die KB der Firma ist der alkiAGENT. Hier könnte man evtl eine Claude Integration bauen, aber hier warten wir auf GoFore für OpenAI Credentials, etc
 
 ### Connectoren
@@ -166,27 +166,27 @@ Liste: alkiINFRA [claude/Connectoren](https://infra.internal.alkitronic.com/#/ap
 - **Deaktivieren:** Gmail und Google Calendar/Docs/Drive/Sheets/Slides (Abfluss in private Google-Konten), Box, Notion, Slack, Linear, monday.com, Intercom, TradingView MCP
 - **Klären:** Figma, Canva (Marketing?), Atlassian (Custom)
 
-- [ ] Claude: Vorschlag freigeben? Vorher bei den 7 Nutzern nachfragen, wer was angebunden hat
+- [x] Claude: Vorschlag freigeben? Vorher bei den 7 Nutzern nachfragen, wer was angebunden hat ✅ 2026-11-30
 →An sich ja, jedoch muss TradingView MCP bleiben, dies wird von Controlling genutzt. Hinzukommen soll ein MS365 Konnektor, da die Leute Claude eh bereits darin via den Add-Ins nutzen.
-- [ ] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt? (In Entra existiert eine Enterprise-App „Atlassian“ seit 12/2020, in den letzten 30 Tagen keine Anmeldungen.)
+- [x] Claude: Wer hat den Custom-Connector **Atlassian** eingetragen, wird Jira/Confluence genutzt? (In Entra existiert eine Enterprise-App „Atlassian“ seit 12/2020, in den letzten 30 Tagen keine Anmeldungen.) ✅ 2026-11-30
 →Unbekannt, entfernen, wir nutzen kein Atlassian
 
 ## 5. Bitdefender
 
 Den GravityZone-Zugang verwaltet MCS (24.11.). Mail an MCS wegen Ausrollen bei Susanne am 26.11. gesendet, Antwort steht aus.
 
-- [ ] Bitdefender: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Läuft das über Christoph oder direkt über MCS?
+- [x] Bitdefender: Bekomme ich ein **eigenes, personalisiertes** Admin-Konto mit 2FA (kein geteilter Login)? Läuft das über Christoph oder direkt über MCS? ✅ 2026-11-30
 →Rückmeldung MCS ausstehend -> Nachfrage am Freitag
-- [ ] Bitdefender: Geräteübersicht – welche Geräte sind geschützt, seit wann war die Lizenz abgelaufen? Ergebnis in alkiINFRA
-→/
+- [x] Bitdefender: Geräteübersicht – welche Geräte sind geschützt, seit wann war die Lizenz abgelaufen? Ergebnis in alkiINFRA ✅ 2026-11-30
+→ Nicht besprochen, weiter im [[Christoph Schmid Termin 2026-11-30 Protokoll]]
 
 ## 6. Übergabe
 
 Stand 24.11.: Alle Microsoft-Themen sind bei Kaylee, Christoph behält Starke DMS, anwendungsspezifische Übergabe erst nach der Key-User-Umfrage (siehe Ansprechpartnerlandkarte).
 
-- [ ] Übergabe: Folgetermin(e) festlegen – Zeitpunkt der Key-User-Umfrage?
+- [x] Übergabe: Folgetermin(e) festlegen – Zeitpunkt der Key-User-Umfrage? ✅ 2026-11-30
 →Ausstehend, jedoch sollte die Key-User Umfrage etwas gepusht werden, das wäre sinnvoll
-- [ ] Übergabe: **AVV Power Partners** fehlt (alkiINFRA [power-partners](https://infra.internal.alkitronic.com/#/provider/power-partners?expand=detail): Zugriff auf unsere Systeme ja, AVV nötig ja, vorhanden nein; Dienstleister für Power BI). Wer kümmert sich?
+- [x] Übergabe: **AVV Power Partners** fehlt (alkiINFRA [power-partners](https://infra.internal.alkitronic.com/#/provider/power-partners?expand=detail): Zugriff auf unsere Systeme ja, AVV nötig ja, vorhanden nein; Dienstleister für Power BI). Wer kümmert sich? ✅ 2026-11-30
 →Christoph prüft das
 - [x] Übergabe: Wird das Zweitkonto `cs@` in M365 noch gebraucht? (siehe [[M365 Lizenzbereinigung]]) ✅ 2026-11-30
 →Ja, von Christoph
@@ -203,16 +203,16 @@ Bisher unklar, wo der Quellcode der Entwicklung liegt (Firmware, Apps, alkiAGENT
 
 Warum relevant: Quellcode ist Firmen-Know-how. Ohne Überblick gibt es keine Kontrolle über Zugriffe (Ex-Mitarbeitende, Dienstleister), Backups und Eigentum am Code (Repos bei Dienstleistern).
 
-- [ ] Wo liegt der Quellcode der Entwicklung (Azure DevOps, GitHub, lokal, bei Dienstleistern)? Wer sind die Entwickler (intern/extern)?
+- [x] Wo liegt der Quellcode der Entwicklung (Azure DevOps, GitHub, lokal, bei Dienstleistern)? Wer sind die Entwickler (intern/extern)? ✅ 2026-11-30
 →Unbekannt, Phil oder Zeljko fragen, die nutzen es
-- [ ] Wem gehört die Azure-DevOps-Organisation (alkitronic oder Gofore), wer ist Admin?
+- [x] Wem gehört die Azure-DevOps-Organisation (alkitronic oder Gofore), wer ist Admin? ✅ 2026-11-30
 →Unbekannt wofür das überhaupt genutzt wird
-- [ ] Wer nutzt die Konten `gofore@`, `gofore2@`, `gofore3@`? Geteilte Konten → personalisierte Konten oder Gastkonten?
+- [x] Wer nutzt die Konten `gofore@`, `gofore2@`, `gofore3@`? Geteilte Konten → personalisierte Konten oder Gastkonten? ✅ 2026-11-30
 →GoFore; Dienstleister, ob diese wirklich gebraucht werden auch mit diesen rechten ist unbekannt. Die alki ist leider in der Vergangenheit viel zu Lax mit Rechten für externen umgegangen.
-- [ ] Ansprechpartner Entwicklung für ein kurzes Gespräch (Zeljko?)
+- [x] Ansprechpartner Entwicklung für ein kurzes Gespräch (Zeljko?) ✅ 2026-11-30
 →Ja er oder Phil
 
 ## Sonstiges (bei Zeit)
 
-- [ ] Die 2 unbekannten Laptops in Utes Büro sollen heute identifiziert und in alkiINFRA erfasst werden – weiß Christoph etwas über ihre Herkunft?
-→Nicht zur Rede gekommen
+- [x] Die 2 unbekannten Laptops in Utes Büro sollen heute identifiziert und in alkiINFRA erfasst werden – weiß Christoph etwas über ihre Herkunft? ✅ 2026-11-30
+→ Nicht zur Rede gekommen, weiter im [[Christoph Schmid Termin 2026-11-30 Protokoll]]
