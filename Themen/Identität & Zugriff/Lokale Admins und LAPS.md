@@ -50,9 +50,33 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 > MCS gab an, das lokale Admin-Kennwort sei identisch mit dem des Domänenadmins. Auf Kaylees Laptop trifft das **nicht** zu (2026-11-23). Für ältere Clients ist es nicht ausgeschlossen.
 > - [ ] **Bald:** Kennwort des Domänenadmins ändern (lang, einzigartig, nur im Passwortmanager), mit MCS abstimmen. Weiterhin sinnvoll: Es ist mehreren Personen bekannt, steht evtl. in den Altlisten und könnte auf älteren Clients noch als lokales Kennwort dienen.
 > - [ ] **Danach:** Windows LAPS für das lokale Admin-Konto einführen (eigenes Kennwort pro Gerät, im AD gespeichert). Löst auch den Notfallzugang bei ausgeschiedenen MA und DC-Ausfall.
-> - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen.
->   - [ ] Prüfen, ob die UAC-Abfrage über TeamViewer bedienbar ist (Fernwartung MCS)
+> - [ ] UAC aktivieren (Vorschlag Markus), dann schrittweise Adminrechte entziehen. Plan siehe [[#UAC-Abfrage einschalten]].
+>   - [ ] Prüfen, ob die UAC-Abfrage über TeamViewer bedienbar ist (Fernwartung MCS). TeamViewer läuft auf den Clients als Dienst, sollte also gehen. Praxistest mit MCS steht aus.
 >
 > **Jour Fixe 2026-11-26:** Von den Teilnehmenden als sinnvoll gesehen, Mehraufwand für MCS überschaubar (Kaylee übernimmt vor Ort viel selbst). **Freigabe durch die Geschäftsführung steht aus.** → [[Jour Fixe 2026-11-26 Protokoll]]
 
 **Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.
+
+## UAC-Abfrage einschalten
+
+**IST (Kaylees Laptop, 2026-12-01):** `EnableLUA=1`, `ConsentPromptBehaviorAdmin=0`, `PromptOnSecureDesktop=0`. UAC ist also aktiv, erhöht die Rechte aber ohne jede Abfrage. Das Einschalten der Abfrage braucht keinen Neustart und ändert nichts an der Dateivirtualisierung.
+
+**SOLL (GPO, Computerkonfiguration → Sicherheitsoptionen):**
+- „Alle Administratoren im Administratorbestätigungsmodus ausführen“: Aktiviert
+- „Verhalten der Benutzeraufforderung … für Administratoren“: Aufforderung zur Zustimmung auf dem sicheren Desktop (`ConsentPromptBehaviorAdmin=2`). Falls zu viele Abfragen: Rückfall auf den Windows-Standard (`5`, nur für Nicht-Windows-Programme).
+- „Zum sicheren Desktop wechseln“: Aktiviert (`PromptOnSecureDesktop=1`)
+
+**OU-Struktur (auch Voraussetzung für LAPS):**
+- `OU=alkitronic` mit `Clients`, `Clients-Pilot`, `Server`. Server, Terminalserver und die Win7-Prüfboxen nicht nach `Clients`.
+- Die GPOs „PKI - Alkitronic Root CA“ und „Bitwarden“ gelten domänenweit, gehen beim Verschieben also nicht verloren.
+- MCS nimmt Rechner mit dem Domänenadmin auf, keine Rechteanpassung an der OU nötig.
+- `redircmp` auf `OU=Clients` setzen, sonst landen neue Rechner weiter in `CN=Computers`. Neue Server danach von Hand nach `Server` verschieben.
+
+**Ablauf:**
+- [ ] OU-Struktur anlegen
+- [ ] Kaylees Laptop nach `Clients-Pilot`, UAC-GPO verknüpfen, `gpupdate /force`
+- [ ] Praxistest mit MCS über TeamViewer
+- [ ] 2–3 Pilotnutzer; notieren lassen, wann die Abfrage kommt (Grundlage für den Rechteentzug)
+- [ ] Mail an MCS vorbereiten (OUs, `redircmp`, UAC-GPO, Bitte um Rückmeldung zu Software mit AD-Abgleich), sobald alles geklärt ist
+- [ ] `redircmp` setzen, restliche Clients in Wellen verschieben
+
