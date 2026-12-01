@@ -63,8 +63,17 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 
 **SOLL (GPO, Computerkonfiguration → Sicherheitsoptionen):**
 - „Alle Administratoren im Administratorbestätigungsmodus ausführen“: Aktiviert
-- „Verhalten der Benutzeraufforderung … für Administratoren“: Aufforderung zur Zustimmung auf dem sicheren Desktop (`ConsentPromptBehaviorAdmin=2`). Falls zu viele Abfragen: Rückfall auf den Windows-Standard (`5`, nur für Nicht-Windows-Programme).
+- „Verhalten der Benutzeraufforderung … für Administratoren“: **Aufforderung zur Eingabe der Anmeldeinformationen auf dem sicheren Desktop** (`ConsentPromptBehaviorAdmin=1`). Entscheidung Kaylee 2026-12-01: Kennwort eingeben zwingt zum kurzen Nachdenken, „Ja“ ist zu schnell geklickt. Die Benutzer tippen dabei ihr eigenes Kennwort, das auf dem Gerät ohnehin schon verwendet wird.
+- Nach dem Rechteentzug: „Verhalten der Benutzeraufforderung … für Standardbenutzer“: Aufforderung zur Eingabe der Anmeldeinformationen auf dem sicheren Desktop (`ConsentPromptBehaviorUser=1`).
 - „Zum sicheren Desktop wechseln“: Aktiviert (`PromptOnSecureDesktop=1`)
+
+**Voraussetzung vor dem Rechteentzug: getrennte Admin-Konten (Tiering)**
+In die Anmeldeabfrage auf einem Client wird **nie** der Domänenadmin eingetippt: Die Anmeldedaten liegen danach im Speicher des Clients (LSASS) und als zwischengespeicherte Anmeldung auf der Platte und können von einem kompromittierten Client abgegriffen werden.
+- [ ] Eigene Client-Admin-Konten anlegen (z. B. `adm-kaylee`, eins für MCS), nur auf Clients lokale Admins, kein Zugriff auf Server/DC
+- [ ] Alternativ bzw. als Notfallzugang: LAPS-verwaltetes `sysadmin` (Kennwort nur auf dem einen Gerät gültig)
+- [ ] Mit MCS vereinbaren, welches Konto sie per TeamViewer eintippen
+- [ ] Admin-Konten in die Gruppe „Protected Users“ aufnehmen (kein NTLM, keine zwischengespeicherte Anmeldung), vorher testen
+- [ ] Prüfen, ob Credential Guard auf den Clients verfügbar/aktiv ist (hängt an der Windows-Edition)
 
 **OU-Struktur (auch Voraussetzung für LAPS):**
 - `OU=alkitronic` mit `Clients`, `Clients-Pilot`, `Server`. Server, Terminalserver und die Win7-Prüfboxen nicht nach `Clients`.
