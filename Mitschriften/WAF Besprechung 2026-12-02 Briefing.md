@@ -19,7 +19,7 @@ Zeitraum/Grundlage: Ersttermin, 09:30–10:00 (30 min) mit Philipp Textor und Jo
 > - Welches Produkt die WAF ist, wo sie sitzt und wer Log-Zugriff hat, ist nirgends dokumentiert.
 
 ## 1. Ursache der Sperre bei Havasis
-- [ ] Welche WAF-Regel blockt Hakan konkret (IP-Reputation, Bot-Erkennung, Login-Rate-Limit)? Hat MCS die Log-Einträge schon angesehen?
+- [x] Welche WAF-Regel blockt Hakan konkret (IP-Reputation, Bot-Erkennung, Login-Rate-Limit)? Hat MCS die Log-Einträge schon angesehen? ✅ 2026-12-02
 → Notizen: Rate-Limit dieser IP. A) Der Kunde hat eine dynamische IP B) Diese IPs "teleportieren" sich von Land zu Land (mal eine IP in einem Land, dann eine in einem anderen, teils auch gesperrten) C) Über einige der IPs die er dynamisch bekommt laufen parallel DDOS Attacken, weshalb er direkt mitgesperrt wird
 Das können wir nicht wirklich aufweichen ohne unsere Sicherheit zu kompromittieren
 Kude soll sich eine statische IPv4 holen
@@ -27,7 +27,7 @@ Kude soll sich eine statische IPv4 holen
 → Notizen: Unbekannt
 - [ ] Falls keine Log-Daten: Hakan um öffentliche IP-Adresse, genaue Uhrzeit und Screenshot (Block-/Request-ID) bitten. Wer schreibt ihn an?
 → Notizen: Unbekannt
-- [ ] Ist bei China (und Chile) dieselbe Regel die Ursache?
+- [x] Ist bei China (und Chile) dieselbe Regel die Ursache? ✅ 2026-12-02
 → Notizen: China/Chile/Türkei ist freigegeben
 
 ## 2. Lösung für den Händlerzugang
@@ -36,29 +36,29 @@ Philipps drei Optionen aus dem Telefonat mit Hans (01.12.):
 2. Partner nutzen statische IPs, die wir freischalten: für Außendienst und Mobilfunk kaum durchsetzbar, hoher Pflegeaufwand
 3. Bestellungen aus TR/CN manuell bearbeiten: läuft als Übergangslösung, als Dauerlösung verliert der Shop für diese Märkte seinen Zweck
 
-- [ ] Kann die WAF bei Verdacht eine **Prüfung (CAPTCHA/Browser-Check) statt eines harten Blocks** anzeigen? Bots scheitern, echte Kunden kommen durch.
+- [x] Kann die WAF bei Verdacht eine **Prüfung (CAPTCHA/Browser-Check) statt eines harten Blocks** anzeigen? Bots scheitern, echte Kunden kommen durch. ✅ 2026-12-02
 → Notizen: Falls statische IP nicht hilft/geht prüfen
-- [ ] Login gezielt schützen: Begrenzung der Login-Versuche pro Konto/IP; Registrierungs-Bots (laut August 40–100 pro Tag) gezielt am Formular abfangen
+- [x] Login gezielt schützen: Begrenzung der Login-Versuche pro Konto/IP; Registrierungs-Bots (laut August 40–100 pro Tag) gezielt am Formular abfangen ✅ 2026-12-02
 → Notizen: Er handelt sich um allgemeine DDOS Angriffe, das Login Formular ist nicht das Ziel. Es wird aktiv versucht den Shop offline zu bringen, ist vor der WAF auch bereits schon gelungen
-- [ ] Entscheidung: Welche Variante probieren wir zuerst, wer setzt sie um, bis wann, und wie testen wir mit Hakan?
+- [x] Entscheidung: Welche Variante probieren wir zuerst, wer setzt sie um, bis wann, und wie testen wir mit Hakan? ✅ 2026-12-02
 → Notizen: Statische IP erbitten
 
 ## 3. Bestandsaufnahme WAF
-- [ ] Welches Produkt/welcher Dienst ist im Einsatz, seit wann, und deckt er Shop **und** Website ab?
+- [x] Welches Produkt/welcher Dienst ist im Einsatz, seit wann, und deckt er Shop **und** Website ab? ✅ 2026-12-02
 → Notizen: DomainFactory Sucuri WAF
-- [ ] Wer hostet den Shop? alkiINFRA nennt FDI, laut Userwerk-Termin (28.08.) liegen WordPress und OXID bei Domain Factory. Klären.
+- [x] Wer hostet den Shop? alkiINFRA nennt FDI, laut Userwerk-Termin (28.08.) liegen WordPress und OXID bei Domain Factory. Klären. ✅ 2026-12-02
 → Notizen: DF hostet beides, FDI OXID Shop, wir machen WordPress (FDI macht Sicherheitsupdates da auch oder Incident Response)
-- [ ] Wer hat Admin- und Log-Zugriff? Lesezugang für IT zu Logs/Dashboard
+- [x] Wer hat Admin- und Log-Zugriff? Lesezugang für IT zu Logs/Dashboard ✅ 2026-12-02
 → Notizen: MCS & IT
-- [ ] Gibt es Statistiken zu geblockten Anfragen (pro Land, pro Regel), um die Bot-Lage einzuschätzen?
+- [x] Gibt es Statistiken zu geblockten Anfragen (pro Land, pro Regel), um die Bot-Lage einzuschätzen? ✅ 2026-12-02
 → Notizen: 21% aller Aufrufe sind als DDOS Attacke geblockt
-- [ ] Vertrag und Kosten (über MCS?)
+- [x] Vertrag und Kosten (über MCS?) ✅ 2026-12-02
 → Notizen: Unbekannt, in DF Rechnungen prüfbar
 
 ## 4. Nächste Schritte und Kommunikation
-- [ ] Wer spricht ab jetzt mit Havasis? (Carmen hat am 01.12. an IT/Marketing abgegeben)
+- [x] Wer spricht ab jetzt mit Havasis? (Carmen hat am 01.12. an IT/Marketing abgegeben) ✅ 2026-12-02
 → Notizen: Nicht IT, Carmen oder Philipp
-- [ ] Kurze Info an Havasis, sobald es eine Lösung oder einen Testtermin gibt, ohne ihre IPs als „schädlich“ zu bezeichnen
+- [x] Kurze Info an Havasis, sobald es eine Lösung oder einen Testtermin gibt, ohne ihre IPs als „schädlich“ zu bezeichnen ✅ 2026-12-02
 → Notizen: Wird von Person übernommen die sie kontaktiert. Wir teilen dem Kunden mit dass jemand anderes mit dem sie sich manche IPs teilen über diese IP Angriffe fahren, aber nicht sie selbst.
 - [ ] Offene Folgeaufgaben aus dem Userwerk-Termin (28.08.) mit einbeziehen: Bestandsaufnahme der Systeme, schrittweiser Ausbau der Schutzmaßnahmen in Testphasen
 → Notizen: Nicht erfolgt
