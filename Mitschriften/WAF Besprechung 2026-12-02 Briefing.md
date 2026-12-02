@@ -20,13 +20,15 @@ Zeitraum/Grundlage: Ersttermin, 09:30–10:00 (30 min) mit Philipp Textor und Jo
 
 ## 1. Ursache der Sperre bei Havasis
 - [ ] Welche WAF-Regel blockt Hakan konkret (IP-Reputation, Bot-Erkennung, Login-Rate-Limit)? Hat MCS die Log-Einträge schon angesehen?
-→ Notizen:
+→ Notizen: Rate-Limit dieser IP. A) Der Kunde hat eine dynamische IP B) Diese IPs "teleportieren" sich von Land zu Land (mal eine IP in einem Land, dann eine in einem anderen, teils auch gesperrten) C) Über einige der IPs die er dynamisch bekommt laufen parallel DDOS Attacken, weshalb er direkt mitgesperrt wird
+Das können wir nicht wirklich aufweichen ohne unsere Sicherheit zu kompromittieren
+Kude soll sich eine statische IPv4 holen
 - [ ] Sieht Hakan eine Sperrseite der WAF oder eine Fehlermeldung des Shops? (WAF-Problem vs. Konto-/Login-Problem im OXID)
-→ Notizen:
+→ Notizen: Unbekannt
 - [ ] Falls keine Log-Daten: Hakan um öffentliche IP-Adresse, genaue Uhrzeit und Screenshot (Block-/Request-ID) bitten. Wer schreibt ihn an?
-→ Notizen:
+→ Notizen: Unbekannt
 - [ ] Ist bei China (und Chile) dieselbe Regel die Ursache?
-→ Notizen:
+→ Notizen: China/Chile/Türkei ist freigegeben
 
 ## 2. Lösung für den Händlerzugang
 Philipps drei Optionen aus dem Telefonat mit Hans (01.12.):
@@ -35,34 +37,36 @@ Philipps drei Optionen aus dem Telefonat mit Hans (01.12.):
 3. Bestellungen aus TR/CN manuell bearbeiten: läuft als Übergangslösung, als Dauerlösung verliert der Shop für diese Märkte seinen Zweck
 
 - [ ] Kann die WAF bei Verdacht eine **Prüfung (CAPTCHA/Browser-Check) statt eines harten Blocks** anzeigen? Bots scheitern, echte Kunden kommen durch.
-→ Notizen:
+→ Notizen: Falls statische IP nicht hilft/geht prüfen
 - [ ] Login gezielt schützen: Begrenzung der Login-Versuche pro Konto/IP; Registrierungs-Bots (laut August 40–100 pro Tag) gezielt am Formular abfangen
-→ Notizen:
+→ Notizen: Er handelt sich um allgemeine DDOS Angriffe, das Login Formular ist nicht das Ziel. Es wird aktiv versucht den Shop offline zu bringen, ist vor der WAF auch bereits schon gelungen
 - [ ] Entscheidung: Welche Variante probieren wir zuerst, wer setzt sie um, bis wann, und wie testen wir mit Hakan?
-→ Notizen:
+→ Notizen: Statische IP erbitten
 
 ## 3. Bestandsaufnahme WAF
 - [ ] Welches Produkt/welcher Dienst ist im Einsatz, seit wann, und deckt er Shop **und** Website ab?
-→ Notizen:
+→ Notizen: DomainFactory Sucuri WAF
 - [ ] Wer hostet den Shop? alkiINFRA nennt FDI, laut Userwerk-Termin (28.08.) liegen WordPress und OXID bei Domain Factory. Klären.
-→ Notizen:
+→ Notizen: DF hostet beides, FDI OXID Shop, wir machen WordPress (FDI macht Sicherheitsupdates da auch oder Incident Response)
 - [ ] Wer hat Admin- und Log-Zugriff? Lesezugang für IT zu Logs/Dashboard
-→ Notizen:
+→ Notizen: MCS & IT
 - [ ] Gibt es Statistiken zu geblockten Anfragen (pro Land, pro Regel), um die Bot-Lage einzuschätzen?
-→ Notizen:
+→ Notizen: 21% aller Aufrufe sind als DDOS Attacke geblockt
 - [ ] Vertrag und Kosten (über MCS?)
-→ Notizen:
+→ Notizen: Unbekannt, in DF Rechnungen prüfbar
 
 ## 4. Nächste Schritte und Kommunikation
 - [ ] Wer spricht ab jetzt mit Havasis? (Carmen hat am 01.12. an IT/Marketing abgegeben)
-→ Notizen:
+→ Notizen: Nicht IT, Carmen oder Philipp
 - [ ] Kurze Info an Havasis, sobald es eine Lösung oder einen Testtermin gibt, ohne ihre IPs als „schädlich“ zu bezeichnen
-→ Notizen:
+→ Notizen: Wird von Person übernommen die sie kontaktiert. Wir teilen dem Kunden mit dass jemand anderes mit dem sie sich manche IPs teilen über diese IP Angriffe fahren, aber nicht sie selbst.
 - [ ] Offene Folgeaufgaben aus dem Userwerk-Termin (28.08.) mit einbeziehen: Bestandsaufnahme der Systeme, schrittweiser Ausbau der Schutzmaßnahmen in Testphasen
-→ Notizen:
+→ Notizen: Nicht erfolgt
 
 # Notizen
 
-- 
+- Überlegung Richtung Cloudflare, etc: Abgelehnt, DomainFactory ist bereits ähnlich zu Cloudflare
+	- DF hat ebenfalls den Vorteil aus Deutschland zu sein
+	- Cloudflare wurde bereits in der Vergangenheit versucht, hatte immer wieder zu Problemen mit DNS/VPN bei uns geführt
 
 > [!warning] Intern (nicht für die Runde): `www.alkitronic.com` zeigt laut alkiINFRA auf 192.124.249.12. Dieser Adressbereich gehört nach meiner Kenntnis zu Sucuri (Website-Firewall von GoDaddy). Das ist eine **Vermutung**, nicht geprüft. Wenn Hans das Produkt nennt, gegenprüfen und das Ergebnis anschließend in alkiINFRA eintragen.
