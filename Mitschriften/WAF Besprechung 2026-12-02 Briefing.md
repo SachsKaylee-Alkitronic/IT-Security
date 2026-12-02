@@ -2,87 +2,67 @@
 title: Briefing WAF-Besprechung 02.12.2026
 datum: 2026-12-02
 autor: Kaylee Sachs (IT)
-status: Briefing (Mitschrift)
-tags: [briefing, waf, webshop, oxid, mcs, havasis]
+status: Briefing
+tags: [briefing, waf, webshop]
 ---
 
-# Briefing WAF-Besprechung – 02.12.2026, 09:30–10:00
+# Briefing WAF-Besprechung - 02.12.2026
 
-Teilnehmende: Philipp Textor (Marketing, Key User Shop), Johann „Hans“ Westner (MCS), Kaylee. Ort: kleiner Besprechungsraum / Teams.
-Anlass: Havasis (Händler Türkei, Hakan Yerlice) kommt seit Anfang November nicht in den Shop. Grundlage: Mail-Kette „Havasis – TR“ (09.11.–01.12.) und alkiINFRA ([oxid-fdi](https://infra.internal.alkitronic.com/#/app/oxid-fdi?expand=detail)).
+Zeitraum/Grundlage: Ersttermin, 09:30–10:00 (30 min) mit Philipp Textor und Johann „Hans“ Westner (MCS). Quellen: Mail-Kette „Havasis – TR“ (09.11.–01.12.), Asana-Aufgabe „IT Sicherheit alkitronic – Websiteattacken / schädlicher Traffic / next steps“ (Termin mit Userwerk am 28.08.2026), alkiINFRA ([oxid-fdi](https://infra.internal.alkitronic.com/#/app/oxid-fdi?expand=detail), [wordpress](https://infra.internal.alkitronic.com/#/app/wordpress?expand=detail), [domainfactory](https://infra.internal.alkitronic.com/#/provider/domainfactory/DNS-alkitronic.com?expand=detail)). Im Vault gibt es noch keine Themen-Notiz zur WAF.
 
 > [!summary] Auf einen Blick
-> 1. **Ursache klären:** Die Türkei ist laut MCS seit 12.11. geografisch freigeschaltet. Hakan wird also von einer **anderen WAF-Regel** geblockt. Welche?
-> 2. **Philipps 3 Optionen** (Land freischalten / statische IPs / manuell bearbeiten) behandeln nur das Länder-Symptom. Vorschlag: **Prüfen statt sperren** plus gezielter Schutz des Logins.
-> 3. **Bestandsaufnahme WAF:** Welches Produkt, wie vor den Shop (Hosting FDI) geschaltet, wer hat Log-Zugriff? Bisher nirgends dokumentiert.
-> 4. **Kommunikation:** Carmen hat das Thema an IT/Marketing übergeben. Wer spricht ab jetzt mit Havasis?
+> - Havasis (Händler Türkei) kommt seit Anfang November nicht in den Shop, laut Philipp betrifft es auch China. Bestellungen laufen übergangsweise per Mail (Carmen, 01.12.).
+> - Die Türkei ist laut MCS seit 12.11. **geografisch freigeschaltet**. Hakan wird also von einer **anderen WAF-Regel** geblockt. Welche, ist ungeklärt.
+> - Die Analyse von Userwerk (28.08.) ordnet die großen Angriffe der **Alibaba Cloud** zu (485 IPs, Layer-7-Bot-Flooding), nicht der Türkei. Die Aussage „Angriffe kommen über die IPs der Partner“ ist damit nicht belegt.
+> - Schon im August blockierte eine strengere Firewall-Einstellung legitime Kundenaufträge, und ein Cloudflare-Test im Juni störte VPN-Clients. Es fehlt eine abgestimmte, schrittweise Konfiguration.
+> - **Entscheidung:** Wie lösen wir den Zugang für Händler, ohne den Schutz aufzugeben (Philipps 3 Optionen vs. „prüfen statt sperren“)?
+> - Welches Produkt die WAF ist, wo sie sitzt und wer Log-Zugriff hat, ist nirgends dokumentiert.
 
-## Agenda-Vorschlag
+## 1. Ursache der Sperre bei Havasis
+- [ ] Welche WAF-Regel blockt Hakan konkret (IP-Reputation, Bot-Erkennung, Login-Rate-Limit)? Hat MCS die Log-Einträge schon angesehen?
+→ Notizen:
+- [ ] Sieht Hakan eine Sperrseite der WAF oder eine Fehlermeldung des Shops? (WAF-Problem vs. Konto-/Login-Problem im OXID)
+→ Notizen:
+- [ ] Falls keine Log-Daten: Hakan um öffentliche IP-Adresse, genaue Uhrzeit und Screenshot (Block-/Request-ID) bitten. Wer schreibt ihn an?
+→ Notizen:
+- [ ] Ist bei China (und Chile) dieselbe Regel die Ursache?
+→ Notizen:
 
-1. Stand und Ursache (10 min)
-2. Lösungsoptionen und Entscheidung (10 min)
-3. Bestandsaufnahme WAF und Dokumentation (5 min)
-4. Nächste Schritte und Kommunikation (5 min)
+## 2. Lösung für den Händlerzugang
+Philipps drei Optionen aus dem Telefonat mit Hans (01.12.):
+1. Land komplett freischalten: laut MCS-Mail vom 12.11. schon passiert, löst das Problem offenbar nicht
+2. Partner nutzen statische IPs, die wir freischalten: für Außendienst und Mobilfunk kaum durchsetzbar, hoher Pflegeaufwand
+3. Bestellungen aus TR/CN manuell bearbeiten: läuft als Übergangslösung, als Dauerlösung verliert der Shop für diese Märkte seinen Zweck
 
-## Hintergrund (zur Info)
-
-- **Warum es eine WAF gibt:** Website und Shop werden laut Philipp täglich von Bots angegriffen; früher gab es Ausfälle und teure Eingriffe nach Hacking- und Phishing-Angriffen. Seit Einführung der WAF mit MCS deutlich weniger Angriffe.
-- **Shop:** OXID eShop (shop.alkitronic.com), Implementierung und Hosting durch FDI, Key User Philipp.
-- **Verlauf:**
-  - 09.11. Hakan meldet: Login in den Shop schlägt weiterhin fehl.
-  - 11.11. Philipp fragt bei MCS nach, ob die Türkei freigeschaltet ist.
-  - 12.11. MCS: „Die Türkei ist frei, aber schadhafte Anfragen werden trotz allem noch geblockt.“ Chile ebenso.
-  - 01.12. Hakan: weiterhin kein Login. Philipp nach Telefonat mit Hans: drei Optionen (siehe unten). Laut Philipp betrifft dasselbe Problem auch **China**.
-  - 01.12. Carmen hat Hakan geschrieben, dass er Bestellungen solange per Mail schicken soll (es gehen keine verloren). Die weitere Kommunikation gibt sie an uns ab.
-
-## 1. Stand und Ursache
-
-Wenn das Land freigeschaltet ist und Hakan trotzdem geblockt wird, greift eine andere Regel. Wahrscheinliche Kandidaten:
-- **IP-Reputation:** Viele Internetanbieter (auch türkische) lassen hunderte Kunden über dieselbe öffentliche IP-Adresse laufen (Carrier-Grade NAT). Fällt einer davon negativ auf, landet die Adresse auf Sperrlisten, und Havasis wird „mitbestraft“. Die Aussage „Angriffe kommen nachweislich über die IPs der Partner“ ist deshalb mit Vorsicht zu lesen.
-- **Bot-Erkennung** (z. B. Browser-Fingerprint, fehlendes JavaScript, VPN/Proxy auf Havasis-Seite)
-- **Begrenzung der Anfragen beim Login** (Rate Limit, z. B. nach mehreren Fehlversuchen)
-
-- [ ] WAF: Welche Regel blockt Hakan konkret? Hat MCS die Log-Einträge zu seinen Versuchen schon angesehen? (Regel-ID, IP, Zeitpunkt)
-- [ ] WAF: Falls noch nicht: Hakan um öffentliche IP-Adresse (z. B. whatismyip.com), genaue Uhrzeit und Screenshot der Fehlermeldung (Block-/Request-ID) bitten. Wer schreibt ihn an?
-- [ ] WAF: Sieht Hakan eine Sperrseite der WAF oder eine Fehlermeldung des Shops? (Unterscheidet WAF-Problem von Login-/Kontoproblem im OXID)
-- [ ] WAF: Ist bei den Partnern in China (und Chile?) dieselbe Regel die Ursache?
-
-## 2. Lösungsoptionen
-
-Philipps drei Optionen aus dem Telefonat mit Hans (01.12.) und meine Einschätzung:
-
-| Option | Bewertung |
-|---|---|
-| 1. Land komplett freischalten | Ist laut MCS-Mail vom 12.11. bereits passiert und löst das Problem offenbar nicht. Nachfragen, ob es um etwas anderes geht (z. B. Reputationsregeln für das Land abschalten). |
-| 2. Partner nutzen nur noch statische IPs, die wir whitelisten | Für Händler mit Außendienst und Mobilfunk kaum durchsetzbar, hoher Pflegeaufwand, falsches Signal an Kunden. Höchstens für einzelne Partner mit fester Büro-IP. |
-| 3. Bestellungen aus TR/CN manuell bearbeiten | Sinnvoll als **Übergangslösung** (läuft bereits per Mail), aber keine Dauerlösung: Der Shop verliert für diese Märkte seinen Zweck. |
-
-Mein Vorschlag (abhängig davon, was die WAF kann):
-- **Prüfen statt sperren:** Bei mittlerer Verdachtsstufe eine Prüfung anzeigen (JavaScript-Challenge/CAPTCHA) statt hart blocken. Bots scheitern, echte Kunden kommen durch. Hartes Blocken nur bei klar bösartigen Anfragen (Angriffsmuster, bekannte Botnetze).
-- **Login gezielt schützen:** Begrenzung der Login-Versuche pro Konto und IP; prüfen, ob OXID eine Zwei-Faktor-Anmeldung für B2B-Konten unterstützt.
-- **Ausnahme über das Kundenkonto statt über IPs:** Eingeloggte Sitzungen bekannter Kunden ggf. von Bot-Regeln ausnehmen, falls die WAF das kann.
-- **Geoblocking** nur noch für Länder, mit denen wir nachweislich keine Geschäfte machen.
-
-- [ ] WAF: Kann die eingesetzte WAF Challenges (CAPTCHA/JS) statt Blocks? Für welche Regeln?
-- [ ] WAF: Was genau versuchen die Angreifer (Login knacken, Scraping, Schwachstellen-Scans, Spam über Formulare)? Davon hängt ab, welche Regel streng bleiben muss.
-- [ ] WAF: Welche Variante probieren wir zuerst, wer setzt sie um, bis wann?
+- [ ] Kann die WAF bei Verdacht eine **Prüfung (CAPTCHA/Browser-Check) statt eines harten Blocks** anzeigen? Bots scheitern, echte Kunden kommen durch.
+→ Notizen:
+- [ ] Login gezielt schützen: Begrenzung der Login-Versuche pro Konto/IP; Registrierungs-Bots (laut August 40–100 pro Tag) gezielt am Formular abfangen
+→ Notizen:
+- [ ] Entscheidung: Welche Variante probieren wir zuerst, wer setzt sie um, bis wann, und wie testen wir mit Hakan?
+→ Notizen:
 
 ## 3. Bestandsaufnahme WAF
-
-In alkiINFRA ist zur WAF bisher nichts dokumentiert. Laut Philipp betreibt MCS sie, der Shop wird aber von FDI gehostet.
-
-- [ ] WAF: Welches Produkt/welcher Dienst (z. B. Cloud-WAF/Reverse Proxy, Hosting-Feature von FDI, Sophos o. ä.)?
-- [ ] WAF: Wie ist sie vorgeschaltet (DNS auf Proxy umgestellt? nur Shop oder auch Website alkitronic.com?) und seit wann?
-- [ ] WAF: Wer hat Admin- und Log-Zugriff? Bekommt IT einen Lesezugang zu Logs/Dashboard?
-- [ ] WAF: Gibt es Berichte/Statistiken (geblockte Anfragen pro Land/Regel), um die Bot-Lage einschätzen zu können?
-- [ ] WAF: Kosten und Vertrag (über MCS?)
-- [ ] WAF: Ergebnisse anschließend in alkiINFRA eintragen (Provider MCS, App oxid-fdi bzw. neue App „WAF“)
+- [ ] Welches Produkt/welcher Dienst ist im Einsatz, seit wann, und deckt er Shop **und** Website ab?
+→ Notizen:
+- [ ] Wer hostet den Shop? alkiINFRA nennt FDI, laut Userwerk-Termin (28.08.) liegen WordPress und OXID bei Domain Factory. Klären.
+→ Notizen:
+- [ ] Wer hat Admin- und Log-Zugriff? Lesezugang für IT zu Logs/Dashboard
+→ Notizen:
+- [ ] Gibt es Statistiken zu geblockten Anfragen (pro Land, pro Regel), um die Bot-Lage einzuschätzen?
+→ Notizen:
+- [ ] Vertrag und Kosten (über MCS?)
+→ Notizen:
 
 ## 4. Nächste Schritte und Kommunikation
+- [ ] Wer spricht ab jetzt mit Havasis? (Carmen hat am 01.12. an IT/Marketing abgegeben)
+→ Notizen:
+- [ ] Kurze Info an Havasis, sobald es eine Lösung oder einen Testtermin gibt, ohne ihre IPs als „schädlich“ zu bezeichnen
+→ Notizen:
+- [ ] Offene Folgeaufgaben aus dem Userwerk-Termin (28.08.) mit einbeziehen: Bestandsaufnahme der Systeme, schrittweiser Ausbau der Schutzmaßnahmen in Testphasen
+→ Notizen:
 
-- [ ] WAF: Wer übernimmt die Kommunikation mit Havasis, nachdem Carmen abgegeben hat (Philipp als Key User oder IT)?
-- [ ] WAF: Kurze Info an Havasis, sobald es eine Lösung oder einen Testtermin gibt; dabei ihre IP-Adressen nicht als „schädlich“ bezeichnen.
-- [ ] WAF: Gemeinsamer Test mit Hakan nach der Regeländerung (Login und Bestellung)
+# Notizen
 
-## Notizen
+- 
 
+> [!warning] Intern (nicht für die Runde): `www.alkitronic.com` zeigt laut alkiINFRA auf 192.124.249.12. Dieser Adressbereich gehört nach meiner Kenntnis zu Sucuri (Website-Firewall von GoDaddy). Das ist eine **Vermutung**, nicht geprüft. Wenn Hans das Produkt nennt, gegenprüfen und das Ergebnis anschließend in alkiINFRA eintragen.
