@@ -21,82 +21,90 @@ Zeitraum/Grundlage: seit dem letzten Jour Fixe am 26.11.2026 ([[Jour Fixe 2026-1
 Teilnehmende: im Kalender kein Termin gefunden, daher unbekannt, wer teilnimmt (vorgesehen: Kaylee, Andi, Christoph, Alex).
 
 ## 1. Entscheidungen für die Geschäftsführung (alle offen seit 26.11.)
-- [ ] Entscheidung: **IT-Fahrplan** ([[IT-Fahrplan]]) mittragen? Verbindliche Zusage von Alex war für diesen Termin erbeten. Regelmäßiger 1:1 Kaylee–Alex für Entscheidungen?
-→ Notizen:
-- [ ] Entscheidung: **Lokale Adminrechte entziehen**? Von den Teilnehmenden am 26.11. als sinnvoll gesehen, Mehraufwand MCS überschaubar. Schritt 1 ist die UAC-Abfrage per Gruppenrichtlinie (Pilot auf Kaylees Laptop), vor dem Entzug braucht es getrennte Admin-Konten. Freigabe der Geschäftsführung fehlt. → [[Lokale Admins und LAPS]]
-→ Notizen:
-- [ ] Entscheidung: **Backup bei MCS härten** (Verschlüsselung, unveränderbare Cloud-Kopie)? Heute ist das Backup unverschlüsselt und die Cloud-Kopie löschbar. Dazu in Asana: Backup-NAS fast voll (fällig 31.12.). → [[Backup und Notfallplan]]
-→ Notizen:
-- [ ] Entscheidung: **Monitoring (Zabbix)** weiterverfolgen? Wartet seit 12.11. auf den Fahrplan. → [[Monitoring]]
-→ Notizen:
+- [x] Entscheidung: **IT-Fahrplan** ([[IT-Fahrplan]]) mittragen? Verbindliche Zusage von Alex war für diesen Termin erbeten. Regelmäßiger 1:1 Kaylee–Alex für Entscheidungen? ✅ 2026-12-03
+→ Notizen: IT-Fahrplan: Zustimmung durch Alex, passt für ihn alles. 1:1 kam nicht zur Sprache
+- [x] Entscheidung: **Lokale Adminrechte entziehen**? Von den Teilnehmenden am 26.11. als sinnvoll gesehen, Mehraufwand MCS überschaubar. Schritt 1 ist die UAC-Abfrage per Gruppenrichtlinie (Pilot auf Kaylees Laptop), vor dem Entzug braucht es getrennte Admin-Konten. Freigabe der Geschäftsführung fehlt. → [[Lokale Admins und LAPS]] ✅ 2026-12-03
+→ Notizen: Freigegeben
+- [x] Entscheidung: **Backup bei MCS härten** (Verschlüsselung, unveränderbare Cloud-Kopie)? Heute ist das Backup unverschlüsselt und die Cloud-Kopie löschbar. Dazu in Asana: Backup-NAS fast voll (fällig 31.12.). → [[Backup und Notfallplan]] ✅ 2026-12-03
+→ Notizen: Freigegeben
+- [x] Entscheidung: **Monitoring (Zabbix)** weiterverfolgen? Wartet seit 12.11. auf den Fahrplan. → [[Monitoring]] ✅ 2026-12-03
+→ Notizen: Freigegeben
 - [ ] **Cyberversicherung** (Makler DVM): Neuen Domain-Scan durch DVM anstoßen? Aktuell keine Versicherung, laut Alex nicht eilig.
-→ Notizen:
-- [ ] **CyberRisikoCheck:** Termin steht, Teilnahme von Alex ist als verpflichtend vereinbart (19.11.). MCS-Einladung: Stand nicht dokumentiert. → [[CyberRisikoCheck]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
+- [x] **CyberRisikoCheck:** Termin steht, Teilnahme von Alex ist als verpflichtend vereinbart (19.11.). MCS-Einladung: Stand nicht dokumentiert. → [[CyberRisikoCheck]] ✅ 2026-12-03
+→ Notizen: Gleicher Stand wie davor. MCS Einladung soll direkt im Anschluss passieren.
 - [ ] Entscheidung: **Priorisierung** der IT-Unterstützung für die OKR-Projekte Customer Service (Sprint bis April) gegenüber den Security-Themen.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 ## 2. KI: Claude, Copilot, Richtlinie (Termin Christoph 30.11., Termin Phil 02.12.)
-- [ ] **Claude-Organisation:** Primary Owner ist Christoph (Rechnungen), Kaylee Owner, alle anderen User. SSO über Entra wird erzwungen, Lizenzen gibt es nur auf Antrag. → [[Claude Team Härtung]]
-→ Notizen:
-- [ ] **Microsoft-365-Connector für alle freigegeben, nur lesend** (Entwürfe erlaubt), Atlassian-Connector entfernt (nutzt alkitronic nicht), TradingView bleibt (Controlling). Eingerichtet am 30.11.
-→ Notizen:
-- [ ] **Eine Person, ein KI-Tool** (Copilot oder Claude). Copilot: keine bezahlten Lizenzen mehr frei (Anfrage Jenny). Roland bekommt Claude, Tatjana braucht erst eine KI-Strategie.
-→ Notizen:
-- [ ] **ChatGPT-Verbot** mit festem Weg: Umfrage auswerten und am **Mo 07.12.** im Team-Meeting präsentieren, Umzug der Nutzer (bezahlte Abos zuerst), danach Netzwerksperre mit Hinweisseite. Wer bereitet die Umfrage-Auswertung vor? → [[KI-Richtlinie]]
-→ Notizen:
-- [ ] **Freigabe der KI-Richtlinie** durch Andi, Termin erst nach dem Team-Meeting. Datenschutz: Kreiti ist angeschrieben (Anthropic-DPA, Unterauftragsverarbeiter).
-→ Notizen:
-- [ ] **Private Claude-Konten** (Christoph, Phil) ziehen ins Firmenkonto um, Sperre privater Konten ab Mo 07.12. möglich. Regeltermin Nutzungsprüfung alle 2 Monate organisiert Christoph.
-→ Notizen:
+- [x] **Claude-Organisation:** Primary Owner ist Christoph (Rechnungen), Kaylee Owner, alle anderen User. SSO über Entra wird erzwungen, Lizenzen gibt es nur auf Antrag. → [[Claude Team Härtung]] ✅ 2026-12-03
+→ Notizen: Keine Einwände
+- [x] **Microsoft-365-Connector für alle freigegeben, nur lesend** (Entwürfe erlaubt), Atlassian-Connector entfernt (nutzt alkitronic nicht), TradingView bleibt (Controlling). Eingerichtet am 30.11. ✅ 2026-12-03
+→ Notizen: Keine Einwände
+- [x] **Eine Person, ein KI-Tool** (Copilot oder Claude). Copilot: keine bezahlten Lizenzen mehr frei (Anfrage Jenny). Roland bekommt Claude, Tatjana braucht erst eine KI-Strategie. ✅ 2026-12-03
+→ Notizen: Keine Einwände
+- [x] **ChatGPT-Verbot** mit festem Weg: Umfrage auswerten und am **Mo 07.12.** im Team-Meeting präsentieren, Umzug der Nutzer (bezahlte Abos zuerst), danach Netzwerksperre mit Hinweisseite. Wer bereitet die Umfrage-Auswertung vor? → [[KI-Richtlinie]] ✅ 2026-12-03
+→ Notizen: Abgesegnet, Auswertung durch Kaylee
+- [x] **Freigabe der KI-Richtlinie** durch Andi, Termin erst nach dem Team-Meeting. Datenschutz: Kreiti ist angeschrieben (Anthropic-DPA, Unterauftragsverarbeiter). ✅ 2026-12-03
+→ Notizen: Freigegeben
+- [x] **Private Claude-Konten** (Christoph, Phil) ziehen ins Firmenkonto um, Sperre privater Konten ab Mo 07.12. möglich. Regeltermin Nutzungsprüfung alle 2 Monate organisiert Christoph. ✅ 2026-12-03
+→ Notizen: Keine Einwände
 - [ ] Geplant: regelmäßiges **KI-Treffen** in der Firma (Ansätze teilen). Wer organisiert?
-→ Notizen:
+→ Notizen: Treffen erwähnt, keine nähere Entscheidung getroffen
 
 ## 3. HubSpot–Sage-Integration (Termin Martin heute 09:00)
 - [ ] Die neue Anforderungsbeschreibung (VALUE HUB, Stand 29.11.) regelt die Datenhoheit: Sage führt Kunden, Angebote, Aufträge, Umsätze; HubSpot führt Deals und Kontakte. Stufe 1 liest nur aus Sage, Schreiben in Sage erst ab Stufe 2 und Kontaktmodul. → [[HubSpot-Sage Anforderungen 2026-12-03 Briefing]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] Ergebnis des Termins von 09:00: Was braucht Inside Sales zuerst (Kunden-Abgleich, Umsatz, Angebote)? Ist in den Quellen noch nicht dokumentiert.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] Entscheidung: Schätzung bei Bauknecht/Softfolio für Stufe 1, Stufe 2 und Kontaktmodul getrennt anfragen? Wer schickt die Mail, bis wann Rückmeldung?
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] IT-Vorgabe: Kein Zugriff aus dem Internet auf Sage. Steht noch nicht in der Anforderungsbeschreibung. → [[HubSpot-Sage-Integration]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 ## 4. Reparaturverwaltung, Norizon und Tablets
 - [ ] **Norizon:** Der Workshop am 02.12. war der letzte Termin der Testphase. Jetzt Entscheidung Lizenz, Verlängerung oder Eigenbau. Preis seit 12.11. offen, Einschätzung IT bisher: bis zur neuen Reparaturverwaltung überbrücken. Ergebnis des Workshops ist in den Quellen nicht dokumentiert. → [[Norizon 2026-12-02 Briefing]]
-→ Notizen:
+→ Notizen: Andi: Norizon kostet 5000€ einmalig. Wir bekommen den Quellcode, die richten es lokal bei uns ein. Spätere Anpassungen und Updates werden im Fair Use Bereich von ihnen übernommen. Eigenbau wäre im Vergleich unwirtschaftlich. Ein Kauf ist noch nicht freigegeben, aber der Weg geht dazu hin.
 - [ ] **Tablets** für die Werkstatt festlegen (Modell, Anzahl), Pilot der Reparaturverwaltung ab Januar 2027. Offen: Anmeldung (Entra-SSO statt Einmal-Code) und Intune-Lizenz. → [[Werkstatt Tablets]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 ## 5. Datenaustausch Vollnhals und Website/Shop
 - [ ] **Vollnhals:** Statt Netzlaufwerkzugriff schlägt die IT eine gemeinsame SharePoint-Ablage vor (Michel als Gast, „B2B Sync“). Phil pflegt den Austausch. Offen: Hat Vollnhals einen eigenen M365-Tenant, Bedarf mit Michel abstimmen, Rückmeldung an Kreiti. → [[Datenaustausch Vollnhals]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] **WAF vor Website/Shop:** Havasis wird laut MCS von der WAF gesperrt (wechselnde IP-Länder, parallele Angriffe). Entscheidung 02.12.: Havasis soll eine statische IPv4 besorgen, Kommunikation über Carmen/Philipp. Weitere Prüfpunkte mit MCS/DomainFactory laufen. → [[WAF Besprechung 2026-12-02 Protokoll]]
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 ## 6. Kurzmeldungen Infrastruktur
 - [ ] **USV:** Server wird bei Stromausfall per USB und Skript heruntergefahren (kein PowerChute, Lizenz zu teuer). Testtermin steht aus. Die Zeitzone im BIOS hat MCS behoben, der Boot-Test steht aus.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] **Klingelanlage:** Alle 5 Klingeln sind laut Fürbacher einsatzbereit, der Anruf kommt in Teams an, aber **ohne Ton**. Bei MCS gemeldet, eigene Tests (inkl. Türöffner) offen.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] **Starke DMS / DATEV:** Windows Update hat den Server am 25.11. dreimal während der Arbeitszeit neu gestartet. Die Aussetzer der DATEV-Schnittstelle (Meldung Tobi) sind seit dem 25.11. nicht mehr aufgetreten, abwarten. Ticket bei Reitzner wegen Abstürzen seit dem Update vom 13.10. steht aus.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] **Bitdefender:** Nachfrage bei MCS wegen eigenem Admin-Konto am Fr 04.12.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] **Bitwarden-Pilot** läuft bis 24.12.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 ## 7. Themen von Andi
 - [ ] Gofore-Projekt: sauberer Abschluss (finale Tests, Übergabe); Rückmeldung zu Stunden, Azure-Nutzung und Token-Kosten war bis 04.12. erwartet.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] alkiAGENT: Anbindung der Wissensdatenbank (Rechte), Sage-Integration planen; Anbindung von Claude an alkiAGENT wartet auf Gofore.
-→ Notizen:
+→ Notizen: Nicht angesprochen
 - [ ] Telefon-KI: näher anbinden (Dokumente, Sendungsverfolgung, Tickets).
-→ Notizen:
+→ Notizen: Nicht angesprochen
 
 # Notizen
 
-- 
+- Andreas/Alex: Großes Anliegen daran die Auftragsabwicklung weg von analogen Listen zu digitalisieren. Siehe Gespräch von vor einiger Zeit hier: [Andreas und Christian](https://teams.microsoft.com/l/chat/19%3Afd8e9380f345437f8d09e80bb10c2fd8%40thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D)
+	- Einschätzung einer Entwicklung mittels Power Automate in einer Woche realistisch
+	- Ebenfalls eine software lösung innerhalb einer Woche denkbar
+	- Erstmal jedoch abwarten: SAGE in Kombi mit der neuen Reperaturverwaltung haben so ein Feature eingebaut (nicht genau in der Form, aber mit dem selben Resultat). Andreas spricht es beim nächsten OKR an, dann weiterverfolgen
+- Christophs bekannter arbeitet bei einer anderen Firma die MDM macht, ebentuell nochmal Alternativen zu Intune anschauen
+	- IT: Intune ist für uns "kostenlos" weil wir schon bei MS sind. Alternativen nur dann neu evaluieren falls uns konkret bei MS was fehlt
+- Alex: Es gibt Wege MS Lizenzen über Dirttanbieter zu Bulk-Lizensieren, eventuell wird das für uns günstiger. Er kommt hier mit Infos auf uns zu. (für die Lizenzbereinigung)
+- Backup: Erwähnt, nach dem Termin klären
+- Hardware: Susanne hat die Bildschirme, der alte Bildschirm ist wieder im Serverraum
 
 # Liegen geblieben
 
