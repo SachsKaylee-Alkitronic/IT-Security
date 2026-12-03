@@ -15,9 +15,9 @@ Unterlagen: [[Anhänge/CyberRisikoCheck/2026_CyberRisikoCheck_Kurzvorstellung.pd
 > [!summary] Auf einen Blick
 > - Vorgespräch am 12.11.2026 geführt.
 > - **Entscheidung (Jour Fixe 2026-11-19): weitermachen.** Termin bestätigen, Alex informieren (Teilnahme verpflichtend), MCS einladen.
-> - **Stand 2026-11-23:** Termin vereinbart, Teilnehmende informiert. **MCS noch nicht eingeladen.**
+> - **Stand 2026-12-03:** Haupttermin **Di 09.03.2027, 09:00–12:00 Uhr** (Teams), Teilnehmende informiert, **MCS am 03.12.2026 eingeladen** (Rückmeldung offen).
 > - **Guter Startpunkt, kein Audit:** keine technische Tiefenprüfung; auch volle Erfüllung bedeutet keinen umfassenden Schutz.
-> - **Nächster Schritt:** MCS zum Haupttermin einladen.
+> - **Nächster Schritt:** Rückmeldung von MCS abwarten (wer nimmt teil), Unterlagen 1–9 sichten.
 > - **Pflicht:** Geschäftsführung (Hr. Kipfelsberger) muss dabei sein, externer IT-Dienstleister erwünscht.
 > - **Förderung:** Digitalbonus Bayern für daraus abgeleitete *neue* Maßnahmen.
 
@@ -118,7 +118,7 @@ Punkt 9 steht nur in der Folge-Mail, nicht auf den Folien.
 ## Nächste Schritte
 - [x] Intern entscheiden (GF), ob der CRC durchgeführt wird (Jour Fixe 2026-11-19: weitermachen)
 - [x] Teilnehmende informiert, Teilnahme der GF verpflichtend (2026-11-23)
-- [ ] MCS zum Haupttermin einladen
+- [x] MCS zum Haupttermin einladen ✅ 2026-12-03 (Mail an Markus Stampfer; Rückmeldung zu Teilnahme steht aus)
 - [x] Termin bei Fr. Hußnätter vereinbart (2026-11-23)
 - [ ] WZ-Code bei der Buchhaltung bestätigen lassen (Kandidaten oben)
 - [ ] Unterlagen 1–9 sichten bzw. Lücken ehrlich dokumentieren
