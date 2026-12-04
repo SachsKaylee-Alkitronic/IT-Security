@@ -53,8 +53,9 @@ Vorbereitung und Mitschrift: [[Christoph Schmid Termin 2026-11-24 Briefing]]. Vi
 → Surface eignet sich nicht, nur der Laptop wird genutzt
 - [ ] Die 2 unbekannten Laptops in Utes Büro identifizieren und in alkiINFRA erfassen
 → Montag
-- [ ] Bitdefender bei Susanne ausrollen: über MCS oder mit eigenem Konsolenzugang (bei MCS anfragen)
-→ Mail an MCS gesendet 2026-11-26, Antwort abwarten
+- [x] Bitdefender bei Susanne ausrollen: über MCS oder mit eigenem Konsolenzugang (bei MCS anfragen) ✅ 2026-12-04
+→ Mail an MCS gesendet 2026-11-26. Am 2026-12-04 Bitdefender bei Susanne installiert, einmal Komplettscan durchgeführt.
+- [x] PDF-Editor für Susanne: PdfCraft installiert ✅ 2026-12-04
 - [ ] Copilot und Claude neu bewerten 📅 2027-03-31
 
 ## Für Montag, 30.11.2026, 14:30
