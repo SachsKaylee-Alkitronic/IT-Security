@@ -82,6 +82,10 @@ n8n speichert Zugangsdaten zu vielen Systemen, kann beliebigen Code ausführen u
 - [ ] Vertretung regeln
 - [ ] Workflows kurz dokumentieren
 
+## Assistant und Code-Sandbox
+
+Der n8n-Assistant braucht eine Sandbox für Code. Geplant ist der n8n Sandbox Service auf einer eigenen VM `docker02` und nicht auf `docker01`, weil der Runner privilegiert (Docker-in-Docker) läuft. Anleitung: [[n8n Sandbox docker02]]. Stand 2026-12-04: Plan, noch nicht umgesetzt. Der Anthropic-API-Key für den Assistant ist bereits hinterlegt.
+
 ## Quellen
 - [n8n Docs – Community edition features](https://docs.n8n.io/deploy/host-n8n/community-edition-features/)
 - [n8n Enterprise vs Community 2026 (n8nlogic)](https://n8nlogic.com/blog/n8n-enterprise-vs-community-2026)
