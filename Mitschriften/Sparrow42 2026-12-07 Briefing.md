@@ -18,38 +18,38 @@ Zeitraum/Grundlage: Ersttermin, 13:00–13:30 (30 min, Teams) mit Kevin Palinkas
 > - Kreiti ist nicht dabei: Ergebnis danach kurz an ihn weitergeben.
 
 ## 1. Was ist die Standortbestimmung konkret?
-- [ ] Was genau liefert Sparrow42 (Interview, technische Prüfung/Scan, Bericht, Maßnahmenplan, Priorisierung)? Wie lange dauert es, und was brauchen sie von uns?
-→ Notizen:
-- [ ] Was bringt sie **über** den CyberRisikoCheck hinaus (BSI-Scoring über 27 Anforderungen, Interview, keine Tiefenprüfung)? Was würde sich überschneiden?
-→ Notizen:
-- [ ] Wie gehen sie mit unserer vorhandenen Bestandsaufnahme um (alkiINFRA, [[IT-Fahrplan]]), damit wir nichts doppelt erheben?
-→ Notizen:
+- [x] Was genau liefert Sparrow42 (Interview, technische Prüfung/Scan, Bericht, Maßnahmenplan, Priorisierung)? Wie lange dauert es, und was brauchen sie von uns? ✅ 2026-12-07
+→ Notizen: "98% Basis" -> Begleitung auch durch Umsetzungen etc bis 98% aller Sicherheitslücken geschlossen sind. Primär Beratend können aber bei Bedarf auch operativ tätig werden.
+- [x] Was bringt sie **über** den CyberRisikoCheck hinaus (BSI-Scoring über 27 Anforderungen, Interview, keine Tiefenprüfung)? Was würde sich überschneiden? ✅ 2026-12-07
+→ Notizen: Sparrow42 startet nach CRC um Dopplungen zu vermeiden auf Datenbasis des CRC. CRC ist tendenziell auf kleine Unternehmen ausgegelegt; Sparrow42 kommt aus der Enterprise Welt -> alkitronic wächst, daher will man auch für die Zukunft gewappnet sein
+- [x] Wie gehen sie mit unserer vorhandenen Bestandsaufnahme um (alkiINFRA, [[IT-Fahrplan]]), damit wir nichts doppelt erheben? ✅ 2026-12-07
+→ Notizen: Wird bei Beginn der aktiven Zusammenarbeit geklärt.
 
 ## 2. Unser Stand (kurz, für Kevin und Florian)
-- [ ] Rahmen: alki TECHNIK GmbH, ca. 35 MA, alle mit eigenem Endgerät; Tagesgeschäft über externe Dienstleister (v. a. MCS), IT intern bei mir.
-→ Notizen:
-- [ ] Bestandsaufnahme: Infrastruktur dokumentiert (IST), geplante Veränderungen als [[IT-Fahrplan]]. Bekannte Schwerpunkte: lokale Adminrechte, Passwörter (Bitwarden), Backup härten, Lizenzumstellung/Intune, 2FA, Netzwerk trennen.
-→ Notizen:
-- [ ] Was möchten wir von außen bestätigt oder priorisiert haben, was nicht?
-→ Notizen:
+- [x] Rahmen: alki TECHNIK GmbH, ca. 35 MA, alle mit eigenem Endgerät; Tagesgeschäft über externe Dienstleister (v. a. MCS), IT intern bei mir. ✅ 2026-12-07
+→ Notizen: Erwähnt
+- [x] Bestandsaufnahme: Infrastruktur dokumentiert (IST), geplante Veränderungen als [[IT-Fahrplan]]. Bekannte Schwerpunkte: lokale Adminrechte, Passwörter (Bitwarden), Backup härten, Lizenzumstellung/Intune, 2FA, Netzwerk trennen. ✅ 2026-12-07
+→ Notizen: Erwähnt, aufgenommen
+- [x] Was möchten wir von außen bestätigt oder priorisiert haben, was nicht? ✅ 2026-12-07
+→ Notizen: Die machen eine komplett eigene Priorisierung nach wie kritisch die es sehen
 
 ## 3. Angebot und Rahmen
-- [ ] Umfang, Aufwand und Zeitraum im Angebot; wann ist es bei uns? Welches Ergebnis (Bericht, Workshop, Aktionsplan) ist enthalten?
-→ Notizen:
-- [ ] Kosten und Abrechnung. Offen für uns: Ob die Leistung unter den **Digitalbonus Bayern** fallen kann (der gilt laut Vorgespräch nur für Neueinführungen, nicht für Ersatz oder Updates). Nachfragen, ob Sparrow42 damit Erfahrung hat.
-→ Notizen:
-- [ ] Zusammenspiel mit MCS: Braucht Sparrow42 Zugriff oder Auskünfte von MCS? Wer koordiniert das?
-→ Notizen:
-- [ ] Vertraulichkeit/Datenschutz: NDA oder AV-Vertrag nötig, bevor Sparrow42 Einblick in Infrastrukturdaten bekommt? Das klärt Kreiti.
-→ Notizen:
+- [x] Umfang, Aufwand und Zeitraum im Angebot; wann ist es bei uns? Welches Ergebnis (Bericht, Workshop, Aktionsplan) ist enthalten? ✅ 2026-12-07
+→ Notizen: Sie machen ein Angebot im Nachgang. Sie hätte gerne entweder Alex, Kreiti oder Christoph im nachhinein dabei. Von Alex habe ich abgeraten, der es als GF wenig in IT Themen direkt involviert ist.
+- [x] Kosten und Abrechnung. Offen für uns: Ob die Leistung unter den **Digitalbonus Bayern** fallen kann (der gilt laut Vorgespräch nur für Neueinführungen, nicht für Ersatz oder Updates). Nachfragen, ob Sparrow42 damit Erfahrung hat. ✅ 2026-12-07
+→ Notizen: Kein Thema für das Meeting, selbst prüfen
+- [x] Zusammenspiel mit MCS: Braucht Sparrow42 Zugriff oder Auskünfte von MCS? Wer koordiniert das? ✅ 2026-12-07
+→ Notizen: Wird bei Beginn der aktiven Zusammenarbeit geklärt.
+- [x] Vertraulichkeit/Datenschutz: NDA oder AV-Vertrag nötig, bevor Sparrow42 Einblick in Infrastrukturdaten bekommt? Das klärt Kreiti. ✅ 2026-12-07
+→ Notizen: Einschätzung Kaylee: Wenn diese konkret Daten verabreiten ja, wenn es nur via Selbstauskunft wie mein CRC läuft nein.
 
 ## 4. Nächste Schritte
-- [ ] Entscheidung: Wer entscheidet bei uns (Alex), bis wann, und was brauchen wir dafür von Sparrow42 (schriftliches Angebot, Leistungsbeschreibung)?
-→ Notizen:
-- [ ] Zeitplan: Passt ein Start vor dem CyberRisikoCheck (09.03.2027), oder wäre sie sinnvoller danach auf dessen Ergebnissen aufbauend?
-→ Notizen:
-- [ ] Wer informiert Kreiti über das Ergebnis (ich, kurz nach dem Termin)?
-→ Notizen:
+- [x] Entscheidung: Wer entscheidet bei uns (Alex), bis wann, und was brauchen wir dafür von Sparrow42 (schriftliches Angebot, Leistungsbeschreibung)? ✅ 2026-12-07
+→ Notizen: Alex entscheidet final. Schriftliches Angebot erforderlich.
+- [x] Zeitplan: Passt ein Start vor dem CyberRisikoCheck (09.03.2027), oder wäre sie sinnvoller danach auf dessen Ergebnissen aufbauend? ✅ 2026-12-07
+→ Notizen: Nach CRC.
+- [x] Wer informiert Kreiti über das Ergebnis (ich, kurz nach dem Termin)? ✅ 2026-12-07
+→ Notizen: Ich
 
 # Notizen
 
