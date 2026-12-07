@@ -10,6 +10,7 @@ zabbix_export:
       description: |
         Prüft die internen Webdienste auf docker01 hinter Caddy (Variante C, siehe Vault: Monitoring).
         HTTP-Status: HTTP-agent-Items, laufen auf dem Proxy. Status unter 500 = Anwendung antwortet (auch 401/302).
+        Keine Verbindung (z. B. Caddy aus) ergibt den Wert 0. Bewusst kein nodata(): Nach einem Proxy-Ausfall würde es kurz für alle Dienste anschlagen.
         Zertifikate: web.certificate.get über Zabbix Agent 2 (aktiv) auf dem Host, der der internen Root-CA vertraut.
         Erstellt 2026-12-07.
       groups:
@@ -41,10 +42,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -52,8 +60,8 @@ zabbix_export:
               value: pki
           triggers:
             - uuid: 162ccd6856f74e4198f4b93d0260d044
-              expression: 'last(/alkitronic Interne Webdienste/web.status[pki])>=500 or nodata(/alkitronic Interne Webdienste/web.status[pki],5m)=1'
-              name: 'PKI (step-ca): nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[pki])>=500 or last(/alkitronic Interne Webdienste/web.status[pki])=0'
+              name: 'PKI (step-ca): nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: HIGH
         - uuid: efc7236635494926ad39c46dcd3758b2
           name: 'PKI (step-ca): Zertifikat (Rohdaten)'
@@ -127,10 +135,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -138,8 +153,8 @@ zabbix_export:
               value: alkiinfra
           triggers:
             - uuid: 3cca08a5bcbc450a81e878cb4cfebf68
-              expression: 'last(/alkitronic Interne Webdienste/web.status[alkiinfra])>=500 or nodata(/alkitronic Interne Webdienste/web.status[alkiinfra],5m)=1'
-              name: 'alkiINFRA: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[alkiinfra])>=500 or last(/alkitronic Interne Webdienste/web.status[alkiinfra])=0'
+              name: 'alkiINFRA: nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: AVERAGE
         - uuid: d2a32b91d51f47e5b59f0a630ba756e6
           name: 'alkiINFRA: Zertifikat (Rohdaten)'
@@ -213,10 +228,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -224,8 +246,8 @@ zabbix_export:
               value: pgadmin
           triggers:
             - uuid: 8cc7f9f56e834d178b38102bdd66bfb5
-              expression: 'last(/alkitronic Interne Webdienste/web.status[pgadmin])>=500 or nodata(/alkitronic Interne Webdienste/web.status[pgadmin],5m)=1'
-              name: 'pgAdmin: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[pgadmin])>=500 or last(/alkitronic Interne Webdienste/web.status[pgadmin])=0'
+              name: 'pgAdmin: nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: AVERAGE
         - uuid: 9f6f9410d2954b79b2a90608c62c3501
           name: 'pgAdmin: Zertifikat (Rohdaten)'
@@ -299,10 +321,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -310,8 +339,8 @@ zabbix_export:
               value: n8n
           triggers:
             - uuid: 769175989e7f455fa78f4643140f9207
-              expression: 'last(/alkitronic Interne Webdienste/web.status[n8n])>=500 or nodata(/alkitronic Interne Webdienste/web.status[n8n],5m)=1'
-              name: 'n8n: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[n8n])>=500 or last(/alkitronic Interne Webdienste/web.status[n8n])=0'
+              name: 'n8n: nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: AVERAGE
         - uuid: f4ae0ddb6d6344a69b5066660ddd3836
           name: 'n8n: Zertifikat (Rohdaten)'
@@ -385,10 +414,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -396,8 +432,8 @@ zabbix_export:
               value: activepieces
           triggers:
             - uuid: f918d6dfab554de89677b200eff7ea89
-              expression: 'last(/alkitronic Interne Webdienste/web.status[activepieces])>=500 or nodata(/alkitronic Interne Webdienste/web.status[activepieces],5m)=1'
-              name: 'Activepieces: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[activepieces])>=500 or last(/alkitronic Interne Webdienste/web.status[activepieces])=0'
+              name: 'Activepieces: nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: WARNING
         - uuid: a7217cd9faf1477eb34d2db4020e149b
           name: 'Activepieces: Zertifikat (Rohdaten)'
@@ -471,10 +507,17 @@ zabbix_export:
           retrieve_mode: HEADERS
           status_codes: '100-599'
           preprocessing:
+            - type: CHECK_NOT_SUPPORTED
+              parameters:
+                - '-1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
             - type: REGEX
               parameters:
                 - 'HTTP\/[\d.]+ (\d{3})'
                 - '\1'
+              error_handler: CUSTOM_VALUE
+              error_handler_params: '0'
           tags:
             - tag: component
               value: web
@@ -482,8 +525,8 @@ zabbix_export:
               value: zabbix-mcp
           triggers:
             - uuid: e053765c0cfa42029a81afba0c3d24e9
-              expression: 'last(/alkitronic Interne Webdienste/web.status[zabbix-mcp])>=500 or nodata(/alkitronic Interne Webdienste/web.status[zabbix-mcp],5m)=1'
-              name: 'Zabbix MCP: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              expression: 'last(/alkitronic Interne Webdienste/web.status[zabbix-mcp])>=500 or last(/alkitronic Interne Webdienste/web.status[zabbix-mcp])=0'
+              name: 'Zabbix MCP: nicht erreichbar (HTTP {ITEM.LASTVALUE}, 0 = keine Verbindung)'
               priority: WARNING
         - uuid: 8b1e48843eab4e16bd87fff9a72fa18d
           name: 'Zabbix MCP: Zertifikat (Rohdaten)'
