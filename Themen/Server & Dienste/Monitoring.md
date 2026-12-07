@@ -20,6 +20,8 @@ tags: [it-security, monitoring, zabbix, defender, azure]
 > **Jour Fixe 2026-11-26:** [[IT-Fahrplan]] vorgestellt, Monitoring nur angeschnitten. Entscheidung wartet auf Alex.
 >
 > **Neu (2026-11-10):** Statt self-hosted wird auch **Zabbix Cloud mit lokalem Proxy** geprüft, siehe [[#Zabbix Cloud vs. On-Prem]].
+>
+> **Testphase Zabbix Cloud läuft seit 2026-12-07:** Proxy auf docker01 und erster Host (docker01) sind angebunden. Stand und offene Punkte in [[Zabbix Testphase]].
 
 ## Anlass
 
@@ -139,6 +141,7 @@ Es gibt eine interne PKI mit step-ca (keine AD CS) unter `internal.alkitronic.co
 ### Phase 1 – Terminal01
 - [x] Bei MCS nachfragen, ob schon ein RMM- oder Monitoring-Tool im Einsatz ist → Ja, Monitoring mit Alarmen per E-Mail an MCS (Modul in deren CRM); einzelne Monitore kostenpflichtig. Entscheidung: eigenes Tool.
 - [ ] Entscheidung Zabbix Cloud vs. On-Prem: Cloud 5 Tage testen (Proxy auf docker01, einige Server und Switches, MSSQL-Host per Agent 2, `host.get` von alkiINFRA aus), dabei echte NVPS messen
+  - Testphase gestartet 2026-12-07, siehe [[Zabbix Testphase]]
 - [ ] Nur bei On-Prem: Hardware für den Zabbix-Server beschaffen
 - [ ] Zabbix installieren (aktuelle LTS-Version)
 - [ ] Terminal01:

@@ -2,7 +2,7 @@
 title: Zabbix Testphase
 datum: 2026-12-04
 autor: Kaylee Sachs (IT)
-status: Vorbereitung – Testphase geplant 2026-12-14 bis 2026-12-18
+status: Läuft – Testphase seit 2026-12-07 (früher als geplant)
 tags: [it-security, monitoring, zabbix]
 ---
 
@@ -12,14 +12,33 @@ Zugehörig zu [[Monitoring]] (Freigabe im Jour Fixe 2026-12-03) und [[IT-Fahrpla
 
 > [!warning] Die Uhr läuft ab Anlage der Instanz
 > Cloud-Instanz erst anlegen, wenn alles vorbereitet ist (siehe Vorbereitung). Blocker im Kalender: Mo 2026-12-14 bis Fr 2026-12-18.
+>
+> **Update 2026-12-07:** Die Testphase wurde schon am 2026-12-07 gestartet. Bei 5 Tagen endet sie etwa am 2026-12-12, das genaue Ende im Cloud-Portal prüfen. Ohne Zahlungsmittel und Upgrade wird die Node danach gelöscht.
 
 ## Vorbereitung (vor dem Start)
 - [ ] **AVV nach Art. 28 DSGVO** bei Zabbix anfragen und mit Kreiti abstimmen. Bis zur Klärung nur minimierte Daten anbinden (keine Klarnamen in Hostnamen, keine Ereignisprotokolle mit Benutzernamen).
 - [ ] Hostliste für den Test festlegen (siehe Testumfang)
-- [ ] Proxy-Container für docker01 vorbereiten, ausgehende Verbindung zur Cloud (Frankfurt) in der Firewall klären
+- [x] Proxy-Container für docker01 vorbereiten, ausgehende Verbindung zur Cloud in der Firewall klären → `proxy01` läuft, TCP 10051 ausgehend funktioniert (2026-12-07)
 - [ ] SNMP-Zugangsdaten der Testgeräte bereitlegen (möglichst SNMPv3)
 - [ ] Lesende Monitoring-Logins für MSSQL (und PostgreSQL/MySQL) vorbereiten
 - [ ] Klären, auf welchen Servern MySQL und MSSQL laufen
+
+## Stand der Umsetzung
+
+### 2026-12-07
+- **Instanz:** `https://alkitronic.zabbix.cloud`, Server-Node, Zabbix 7.0.32, Zeitzone Europe/Berlin. Zugriffsfilter: öffentliche IP von alkitronic freigegeben.
+- **Proxy:** `proxy01` als Container `zabbix-proxy` auf docker01 (`zabbix/zabbix-proxy-sqlite3`, SQLite), aktiv, PSK. Port 10051 nur auf `127.0.0.1` veröffentlicht (für den lokalen Agent).
+- **Erster Host:** docker01 mit Agent 2 7.0.32 aus dem Zabbix-Repo, nur aktiv (kein Listener), PSK, Template `Linux by Zabbix agent active`. Liefert Werte seit 17:13. Anleitung: [[Zabbix Agent 2 Linux-Host]].
+- **Erster Fund:** docker01 meldet „High swap space usage (less than 50% free)“. 4 GB RAM für inzwischen 10 Container sind knapp. `/` zu 71 % belegt, ca. 3 GB davon sind ungenutzte Docker-Images und Build-Cache.
+- **Claude-Anbindung:** Zabbix-MCP-Server (initMAX) auf docker01 hinter Caddy (`https://zabbix-mcp.internal.alkitronic.com/mcp`), nur lesend, Desktop-Erweiterung `alkitronic-zabbix-mcp.mcpb`. Den offiziellen Zabbix-MCP-Server gibt es erst ab Zabbix 8.0.
+- Technische Details stehen in alkiINFRA (`zabbix`, `zabbix-proxy`, `zabbix-mcp`, `docker01/Monitoring`).
+
+### Offen aus dem Start
+- [ ] Region der Cloud-Node prüfen (geplant war Frankfurt; im Anlegeformular war N. Virginia vorausgewählt)
+- [ ] AVV ist noch nicht geklärt, es sind aber schon echte Daten angebunden (docker01). Vor weiteren Hosts mit Kreiti abstimmen.
+- [ ] MCP: Admin-Token durch einen eigenen Benutzer mit Leserechten ersetzen, danach je Person ein eigenes MCP-Token
+- [ ] Für weitere Hosts mit aktivem Agent muss Port 10051 des Proxys im LAN erreichbar sein (bisher nur Loopback), siehe [[Zabbix Agent 2 Linux-Host]]
+- [ ] docker01: mehr RAM (Swap-Warnung), Neustart für Kernel 7.0.0-44 und ausstehende Updates
 
 ## Testumfang
 | Bereich | Was getestet wird |
