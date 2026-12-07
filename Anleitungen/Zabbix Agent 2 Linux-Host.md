@@ -123,6 +123,7 @@ Nach 1–2 Minuten in Zabbix (oder über den Zabbix-MCP in Claude):
 
 ## Noch nicht abgedeckt
 
-- **Docker-Container überwachen** (Template „Docker by Zabbix agent 2“): Der Agent braucht dafür Zugriff auf den Docker-Socket, das entspricht praktisch root auf der VM. Noch zu entscheiden.
+- **Docker-Container überwachen:** Entscheidung 2026-12-07: vorerst **keine Docker-API** für den Agent, siehe [[Monitoring#Docker-Container überwachen]]. Die Dienste werden stattdessen über HTTPS-Checks hinter Caddy überwacht.
+- **Auf Hosts mit Agent tabu:** `AllowKey=system.run[*]` und `UserParameter` nur nach bewusster Entscheidung. Damit könnte jeder Admin in Zabbix Befehle auf dem Host ausführen.
 - **Datenbanken** (PostgreSQL usw.) per Agent-2-Plugin, sobald die Plugin-Pakete für die Distribution verfügbar sind
 - Windows-Server: eigene Anleitung, wenn Terminal01 angebunden ist

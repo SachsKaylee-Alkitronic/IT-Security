@@ -123,6 +123,22 @@ Im Einsatz: PostgreSQL, MySQL, MSSQL.
 - **ODBC in der Cloud:** Auf dem Cloud-Server gibt es nur Treiber für PostgreSQL und MySQL. ODBC-Checks laufen aber auf der Instanz, die den Host überwacht. Hosts hinter dem **lokalen Proxy** können deshalb jeden Treiber nutzen, der im Proxy installiert ist (z. B. Microsoft ODBC Driver für SQL Server).
 - On-Prem gibt es diese Einschränkung nicht.
 
+## Docker-Container überwachen
+
+**Entscheidung 2026-12-07:** vorerst **Variante C**, der Agent bekommt keinen Zugriff auf die Docker-API.
+
+| Variante | Beschreibung | Bewertung |
+|---|---|---|
+| A | Benutzer `zabbix` in die Gruppe `docker`, Template „Docker by Zabbix agent 2“ | verworfen |
+| B | gefilterter Unix-Socket über einen Proxy-Container (z. B. `wollomatic/socket-proxy`), nur lesende Pfade, ohne `inspect` | später testen; ob das Zabbix-Plugin damit läuft, ist nicht belegt |
+| **C** | **Dienste hinter Caddy per HTTPS prüfen** (inkl. Zertifikat), Prozess `dockerd` | **umgesetzt als Erstes** |
+
+Begründung:
+- Das Docker-Plugin von Agent 2 kann nur einen Unix-Socket nutzen, kein TCP. Übliche Socket-Proxys fallen damit weg.
+- Schon **lesender** API-Zugriff zeigt über `inspect` die Umgebungsvariablen der Container, also Geheimnisse (Postgres, n8n, Activepieces). Welche Items der Agent abfragt, legt der Server fest. Jeder Admin in Zabbix (und der Cloud-Betreiber) könnte sie so auslesen, ohne eine Sicherheitslücke.
+- Mit der Gruppe `docker` wäre der Agent zudem root-gleich. Root bräuchte aber zusätzlich eine Lücke im Agent oder eine spätere Freigabe von `system.run`/`UserParameter` auf docker01. Gleiche Abwägung wie bei der n8n-Sandbox (eigene VM).
+- Nachteil von C: Neustarts einzelner Container und Werte je Container (CPU/RAM) fallen nur indirekt auf.
+
 ## Zielarchitektur (Entwurf)
 
 - Zabbix-Server auf **eigener Hardware** (z. B. Mini-PC), **nicht** auf dem Hyper-V-Host. Sonst fällt das Monitoring zusammen mit allem anderen aus.
