@@ -1,0 +1,547 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: cee1744679e041419dda5ce1c9d1ff17
+      name: Templates/alkitronic
+  templates:
+    - uuid: e1cc4f6678bd42c987a31c05734ed210
+      template: 'alkitronic Interne Webdienste'
+      name: 'alkitronic Interne Webdienste'
+      description: |
+        Prüft die internen Webdienste auf docker01 hinter Caddy (Variante C, siehe Vault: Monitoring).
+        HTTP-Status: HTTP-agent-Items, laufen auf dem Proxy. Status unter 500 = Anwendung antwortet (auch 401/302).
+        Zertifikate: web.certificate.get über Zabbix Agent 2 (aktiv) auf dem Host, der der internen Root-CA vertraut.
+        Erstellt 2026-12-07.
+      groups:
+        - name: Templates/alkitronic
+      items:
+        - uuid: 01d259c333e0410c8a05ed9c6271d190
+          name: 'Docker: Anzahl dockerd-Prozesse'
+          type: ZABBIX_ACTIVE
+          key: 'proc.num[dockerd]'
+          delay: 1m
+          history: 7d
+          tags:
+            - tag: component
+              value: docker
+          triggers:
+            - uuid: 5d465c18fa7d4492aaa1255ca9b23bad
+              expression: 'last(/alkitronic Interne Webdienste/proc.num[dockerd])=0'
+              name: 'Docker: dockerd läuft nicht'
+              priority: HIGH
+        - uuid: 6ae8a22e9e2a472ea73c16240ba5bed3
+          name: 'PKI (step-ca): HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[pki]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://pki.internal.alkitronic.com:9000/health'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: pki
+          triggers:
+            - uuid: 162ccd6856f74e4198f4b93d0260d044
+              expression: 'last(/alkitronic Interne Webdienste/web.status[pki])>=500 or nodata(/alkitronic Interne Webdienste/web.status[pki],5m)=1'
+              name: 'PKI (step-ca): nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: HIGH
+        - uuid: efc7236635494926ad39c46dcd3758b2
+          name: 'PKI (step-ca): Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[pki.internal.alkitronic.com,9000]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pki
+        - uuid: e7261be90d4a41408cd4c40d6f074b40
+          name: 'PKI (step-ca): Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[pki]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[pki.internal.alkitronic.com,9000]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pki
+          triggers:
+            - uuid: eceb7f523ae749a6a141190be04b3360
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[pki])-now()<4h'
+              name: 'PKI (step-ca): Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: 0756c8d8517c44fca2ef2ba06d05f89f
+          name: 'PKI (step-ca): Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[pki]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[pki.internal.alkitronic.com,9000]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pki
+          triggers:
+            - uuid: ad0ad1e94a244df7b6955b52fd58dcf1
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[pki])<>"valid"'
+              name: 'PKI (step-ca): Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: 37a8cbd47a1541fa9d8cf8f519943731
+          name: 'alkiINFRA: HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[alkiinfra]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://infra.internal.alkitronic.com/api/health'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: alkiinfra
+          triggers:
+            - uuid: 3cca08a5bcbc450a81e878cb4cfebf68
+              expression: 'last(/alkitronic Interne Webdienste/web.status[alkiinfra])>=500 or nodata(/alkitronic Interne Webdienste/web.status[alkiinfra],5m)=1'
+              name: 'alkiINFRA: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: d2a32b91d51f47e5b59f0a630ba756e6
+          name: 'alkiINFRA: Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[infra.internal.alkitronic.com,443]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: alkiinfra
+        - uuid: 8fe77a7f09764874b514cc28d74557a4
+          name: 'alkiINFRA: Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[alkiinfra]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[infra.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: alkiinfra
+          triggers:
+            - uuid: a3eb5431fe00477ea39195c2aca7c1b6
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[alkiinfra])-now()<4h'
+              name: 'alkiINFRA: Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: 3def7176556443cb9a6e24d6b0358c6f
+          name: 'alkiINFRA: Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[alkiinfra]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[infra.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: alkiinfra
+          triggers:
+            - uuid: 1c50d5e8db95464d98d9ecd5749211a6
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[alkiinfra])<>"valid"'
+              name: 'alkiINFRA: Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: 3a0305039026499d9c81f249420a063e
+          name: 'pgAdmin: HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[pgadmin]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://pgadmin.internal.alkitronic.com/'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: pgadmin
+          triggers:
+            - uuid: 8cc7f9f56e834d178b38102bdd66bfb5
+              expression: 'last(/alkitronic Interne Webdienste/web.status[pgadmin])>=500 or nodata(/alkitronic Interne Webdienste/web.status[pgadmin],5m)=1'
+              name: 'pgAdmin: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: 9f6f9410d2954b79b2a90608c62c3501
+          name: 'pgAdmin: Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[pgadmin.internal.alkitronic.com,443]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pgadmin
+        - uuid: 0c743ec5466347b8b4f6c424e42969e1
+          name: 'pgAdmin: Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[pgadmin]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[pgadmin.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pgadmin
+          triggers:
+            - uuid: e3186b7e1d0d47a892746dbfc08fa4c2
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[pgadmin])-now()<4h'
+              name: 'pgAdmin: Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: 9fb1bff6ce7a4d5e9373ce267fb8c201
+          name: 'pgAdmin: Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[pgadmin]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[pgadmin.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: pgadmin
+          triggers:
+            - uuid: ddbea1acaf834cfab0e2bbda4b2a20df
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[pgadmin])<>"valid"'
+              name: 'pgAdmin: Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: 5911887aaa59447b8d879b6d42807f63
+          name: 'n8n: HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[n8n]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://n8n.internal.alkitronic.com/'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: n8n
+          triggers:
+            - uuid: 769175989e7f455fa78f4643140f9207
+              expression: 'last(/alkitronic Interne Webdienste/web.status[n8n])>=500 or nodata(/alkitronic Interne Webdienste/web.status[n8n],5m)=1'
+              name: 'n8n: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: f4ae0ddb6d6344a69b5066660ddd3836
+          name: 'n8n: Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[n8n.internal.alkitronic.com,443]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: n8n
+        - uuid: 460577a5e50d49299f78b2c4e37801c3
+          name: 'n8n: Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[n8n]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[n8n.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: n8n
+          triggers:
+            - uuid: b768b6281c234f1490280a61353baa02
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[n8n])-now()<4h'
+              name: 'n8n: Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: e431a56e59064f5fac4b5b6e31305f81
+          name: 'n8n: Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[n8n]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[n8n.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: n8n
+          triggers:
+            - uuid: dbcc94d13db848bcb2da388fea755689
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[n8n])<>"valid"'
+              name: 'n8n: Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: a22b79ead1cf4b5580efb1f091c943cb
+          name: 'Activepieces: HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[activepieces]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://activepieces.internal.alkitronic.com/'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: activepieces
+          triggers:
+            - uuid: f918d6dfab554de89677b200eff7ea89
+              expression: 'last(/alkitronic Interne Webdienste/web.status[activepieces])>=500 or nodata(/alkitronic Interne Webdienste/web.status[activepieces],5m)=1'
+              name: 'Activepieces: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: WARNING
+        - uuid: a7217cd9faf1477eb34d2db4020e149b
+          name: 'Activepieces: Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[activepieces.internal.alkitronic.com,443]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: activepieces
+        - uuid: e5a902145f574763974dbb7d92fa3768
+          name: 'Activepieces: Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[activepieces]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[activepieces.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: activepieces
+          triggers:
+            - uuid: 0ddde696aec6455bbded4acef52eca9c
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[activepieces])-now()<4h'
+              name: 'Activepieces: Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: 9eeebddc87094f44995db4e429405d56
+          name: 'Activepieces: Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[activepieces]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[activepieces.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: activepieces
+          triggers:
+            - uuid: 40d97f3c68074b148d91bf3fbe5bfb7f
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[activepieces])<>"valid"'
+              name: 'Activepieces: Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE
+        - uuid: ee1fab32ab574ec180fb9566c23f9ac5
+          name: 'Zabbix MCP: HTTP-Status'
+          type: HTTP_AGENT
+          key: 'web.status[zabbix-mcp]'
+          delay: 1m
+          history: 7d
+          timeout: 10s
+          url: 'https://zabbix-mcp.internal.alkitronic.com/mcp'
+          follow_redirects: 'NO'
+          retrieve_mode: HEADERS
+          status_codes: '100-599'
+          preprocessing:
+            - type: REGEX
+              parameters:
+                - 'HTTP\/[\d.]+ (\d{3})'
+                - '\1'
+          tags:
+            - tag: component
+              value: web
+            - tag: service
+              value: zabbix-mcp
+          triggers:
+            - uuid: e053765c0cfa42029a81afba0c3d24e9
+              expression: 'last(/alkitronic Interne Webdienste/web.status[zabbix-mcp])>=500 or nodata(/alkitronic Interne Webdienste/web.status[zabbix-mcp],5m)=1'
+              name: 'Zabbix MCP: nicht erreichbar (HTTP {ITEM.LASTVALUE})'
+              priority: WARNING
+        - uuid: 8b1e48843eab4e16bd87fff9a72fa18d
+          name: 'Zabbix MCP: Zertifikat (Rohdaten)'
+          type: ZABBIX_ACTIVE
+          key: 'web.certificate.get[zabbix-mcp.internal.alkitronic.com,443]'
+          delay: 15m
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: zabbix-mcp
+        - uuid: d8e4576d23a04ac7b9d85e0c6a32551a
+          name: 'Zabbix MCP: Zertifikat gültig bis'
+          type: DEPENDENT
+          key: 'cert.not_after[zabbix-mcp]'
+          delay: '0'
+          history: 7d
+          units: unixtime
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.x509.not_after.timestamp
+          master_item:
+            key: 'web.certificate.get[zabbix-mcp.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: zabbix-mcp
+          triggers:
+            - uuid: d4401e1ab97d4f9085ae5319b8deff41
+              expression: 'last(/alkitronic Interne Webdienste/cert.not_after[zabbix-mcp])-now()<4h'
+              name: 'Zabbix MCP: Zertifikat läuft in weniger als 4 Stunden ab (Erneuerung prüfen)'
+              priority: HIGH
+        - uuid: 0026681437c44b71ada3590055b783f3
+          name: 'Zabbix MCP: Zertifikat Prüfergebnis'
+          type: DEPENDENT
+          key: 'cert.validation[zabbix-mcp]'
+          delay: '0'
+          history: 7d
+          trends: '0'
+          value_type: CHAR
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.result.value
+          master_item:
+            key: 'web.certificate.get[zabbix-mcp.internal.alkitronic.com,443]'
+          tags:
+            - tag: component
+              value: certificate
+            - tag: service
+              value: zabbix-mcp
+          triggers:
+            - uuid: 823f50b547f145d7b095d6351d9caa5c
+              expression: 'last(/alkitronic Interne Webdienste/cert.validation[zabbix-mcp])<>"valid"'
+              name: 'Zabbix MCP: Zertifikat ungültig ({ITEM.LASTVALUE})'
+              priority: AVERAGE

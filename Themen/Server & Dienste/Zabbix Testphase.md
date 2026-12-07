@@ -32,6 +32,7 @@ Zugehörig zu [[Monitoring]] (Freigabe im Jour Fixe 2026-12-03) und [[IT-Fahrpla
 - **Erster Fund:** docker01 meldet „High swap space usage (less than 50% free)“. 4 GB RAM für inzwischen 10 Container sind knapp. `/` zu 71 % belegt, ca. 3 GB davon sind ungenutzte Docker-Images und Build-Cache.
 - **Claude-Anbindung:** Zabbix-MCP-Server (initMAX) auf docker01 hinter Caddy (`https://zabbix-mcp.internal.alkitronic.com/mcp`), nur lesend, Desktop-Erweiterung `alkitronic-zabbix-mcp.mcpb`. Den offiziellen Zabbix-MCP-Server gibt es erst ab Zabbix 8.0.
 - Technische Details stehen in alkiINFRA (`zabbix`, `zabbix-proxy`, `zabbix-mcp`, `docker01/Monitoring`).
+- **Docker-Dienste (Variante C, siehe [[Monitoring#Docker-Container überwachen]]):** Template `alkitronic Interne Webdienste` zum Import unter `Anleitungen/zabbix-templates/alkitronic-interne-webdienste.yaml`. Prüft `dockerd`, den HTTP-Status von PKI, alkiINFRA, pgAdmin, n8n, Activepieces und Zabbix MCP (vom Proxy aus) sowie deren Zertifikate (Agent auf docker01). Voraussetzungen getestet: Proxy-Container löst interne Namen auf und erreicht Caddy, der Host docker01 vertraut der internen Root-CA.
 
 ### Offen aus dem Start
 - [ ] Region der Cloud-Node prüfen (geplant war Frankfurt; im Anlegeformular war N. Virginia vorausgewählt)
