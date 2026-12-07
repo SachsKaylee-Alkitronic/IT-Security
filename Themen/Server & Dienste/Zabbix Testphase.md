@@ -34,12 +34,21 @@ Zugehörig zu [[Monitoring]] (Freigabe im Jour Fixe 2026-12-03) und [[IT-Fahrpla
 - Technische Details stehen in alkiINFRA (`zabbix`, `zabbix-proxy`, `zabbix-mcp`, `docker01/Monitoring`).
 - **Docker-Dienste (Variante C, siehe [[Monitoring#Docker-Container überwachen]]):** Template `alkitronic Interne Webdienste` zum Import unter `Anleitungen/zabbix-templates/alkitronic-interne-webdienste.yaml`. Prüft `dockerd`, den HTTP-Status von PKI, alkiINFRA, pgAdmin, n8n, Activepieces und Zabbix MCP (vom Proxy aus) sowie deren Zertifikate (Agent auf docker01). Voraussetzungen getestet: Proxy-Container löst interne Namen auf und erreicht Caddy, der Host docker01 vertraut der internen Root-CA.
 
+- **Alarmierung an Teams:** Kanal „Zabbix Alerts“, Power-Automate-Workflow (Kopie der Teams-Vorlage, damit die Fußzeile mit dem Namen entfällt), Medientyp „MS Teams Workflow“, Benutzergruppe `Alarm Teams` (kein Frontend-Zugriff, Leserechte auf alle Hostgruppen), Benutzer `teams-it-alarme`, Aktion `Teams: ab Average` mit Entwarnung („Alle Beteiligten benachrichtigen“). Getestet mit `docker stop pgadmin`: Meldung nach ca. 1 Minute, Entwarnung nach dem Start, beide zugestellt.
+- E-Mail über M365 bewusst nicht: Unter Zabbix 7.0 ginge nur SMTP mit Passwort (SMTP AUTH am Postfach freischalten). Eine Mail könnte bei Bedarf derselbe Workflow schicken.
+- Demo-Hosts sind entfernt.
+
 ### Offen aus dem Start
 - [ ] Region der Cloud-Node prüfen (geplant war Frankfurt; im Anlegeformular war N. Virginia vorausgewählt)
 - [ ] AVV ist noch nicht geklärt, es sind aber schon echte Daten angebunden (docker01). Vor weiteren Hosts mit Kreiti abstimmen.
 - [ ] MCP: Admin-Token durch einen eigenen Benutzer mit Leserechten ersetzen, danach je Person ein eigenes MCP-Token
 - [ ] Für weitere Hosts mit aktivem Agent muss Port 10051 des Proxys im LAN erreichbar sein (bisher nur Loopback), siehe [[Zabbix Agent 2 Linux-Host]]
 - [ ] docker01: mehr RAM (Swap-Warnung), Neustart für Kernel 7.0.0-44 und ausstehende Updates
+- [ ] Alarm, wenn der Proxy schweigt: Item `zabbix[proxy,proxy01,lastaccess]` auf Host `Zabbix server`, Trigger `now()-last(...)>300` (High)
+- [ ] Vor dem Neustart von docker01 ein Wartungsfenster anlegen
+- [ ] Trigger-Abhängigkeiten (Proxy, `dockerd`), damit ein Ausfall nicht sieben Einzelalarme auslöst
+- [ ] Teams-Workflow läuft unter Kaylees Konto, auf ein Dienstkonto umziehen
+- [ ] Bei Übernahme: persönliches Admin-Konto mit MFA, Standardkonto `Admin` deaktivieren
 
 ## Testumfang
 | Bereich | Was getestet wird |
