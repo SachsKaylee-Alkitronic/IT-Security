@@ -18,7 +18,9 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 - Lizenzen: Microsoft 365 Business Premium, Teams Phone Standard (`MCOEV`), Power Automate Free.
 - **Verzeichnisrollen: SharePoint-Administrator, SharePoint Advanced Management Administrator, SharePoint Backup Administrator.**
 - Gruppen: „alki TECHNIK GmbH“, „Alle Benutzer“, „alkiBib“, „Teams - Zentrale“, „alki TECHNIK GmbH - Doortello Verwaltung“ (Klingelanlage).
-- Anmeldungen: laufend im Browser (OfficeHome, Power Automate „Microsoft Flow Portal“), von der Firmen-IP und am 2026-12-07 von einer privaten IPv6-Adresse; MFA wird erfüllt. Mit wessen Gerät die MFA läuft, ist unbekannt.
+- Anmeldungen: laufend im Browser (OfficeHome, Power Automate „Microsoft Flow Portal“), von der Firmen-IP und am 2026-12-07 von einer privaten IPv6-Adresse; MFA wird erfüllt.
+- MFA-Methoden: zwei Microsoft-Authenticator-Geräte, „iPhone“ (zuletzt benutzt 2026-12-08 08:44, auch für die Anmeldung von zu Hause am 2026-12-07) und „iPhone 13“ (zuletzt 2026-07-13). Wem die Geräte gehören, ist unbekannt.
+- Wer die SharePoint-Rollen vergeben hat, ist im Entra-Überwachungsprotokoll nicht zu sehen: Es reicht nur bis 2026-11-09 zurück (30 Tage), die Zuweisung ist älter. Die Rollen sind dauerhaft zugewiesen (kein PIM). Einziger Admin-Eintrag im Zeitraum: Kaylee hat das Konto am 2026-12-01 der Gruppe „Doortello Verwaltung“ hinzugefügt.
 
 ## Probleme
 - Ein gemeinsam genutztes Konto mit Admin-Rollen: Jeder, der das Kennwort und den MFA-Faktor hat, kann SharePoint mandantenweit verwalten (Freigaben, Websites, Wiederherstellung). Keine Zuordnung zu einer Person.
@@ -31,8 +33,10 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 - SharePoint-Admin-Rollen nur für benannte Admin-Konten.
 
 ## Offene Punkte
-- [ ] Klären, wer das Konto im Browser nutzt (Empfang? Wer arbeitet am 2026-12-07 von zu Hause damit?) und auf wessen Gerät die MFA eingerichtet ist
+- [ ] Klären, wer das Konto im Browser nutzt (Empfang? Wer arbeitet am 2026-12-07 von zu Hause damit?)
+- [ ] Im Purview-Überwachungsprotokoll (Standard: 180 Tage) nach „Add member to role“ für `user@alkitronic.com` suchen; ist die Zuweisung älter, MCS fragen
 - [ ] Die drei SharePoint-Admin-Rollen entziehen (vorher klären, warum sie vergeben wurden)
+- [ ] Klären, wem die Authenticator-Geräte „iPhone“ und „iPhone 13“ gehören; das veraltete Gerät entfernen
 - [ ] Power-Automate-Flows des Kontos auflisten (Doortello/Klingelanlage?) und Umzug planen
 - [ ] Neues Konto für das Empfangstelefon anlegen (Common Area Phone prüfen), Telefon umstellen, Conditional Access
 - [ ] Danach `user@alkitronic.com` deaktivieren und Lizenzen freigeben, siehe [[M365 Lizenzbereinigung]]
