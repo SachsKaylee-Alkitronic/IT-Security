@@ -12,7 +12,7 @@ tags: [vorfall, incident, emundo, ssh, bericht]
 Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 
 ## Kurzfassung
-- Ein Server, der die Kalibrierzertifikate der Werkstatt für die alkitronic-App bereitstellt („eMundo-Server“), war **vermutlich seit 2021 per SSH aus dem Internet erreichbar**. Anmelden konnte sich dort **jedes Firmenkonto aus dem AD mit seinem Passwort, ohne zweiten Faktor**.
+- Ein Server, der die Kalibrierzertifikate der Werkstatt für die alkitronic-App bereitstellt („eMundo-Server“), war **vermutlich seit Jahren (Server von 2021) per SSH aus dem Internet erreichbar**. Anmelden konnte sich dort **jedes Firmenkonto aus dem AD mit seinem Passwort, ohne zweiten Faktor**.
 - Das wurde massiv ausgenutzt: Allein am 22.11.2026 gab es **über 4.500 automatisierte Anmeldeversuche** aus dem Internet, darunter gezielt auf echte Kontonamen.
 - In den vorhandenen Protokollen (22.11. bis 07.12.2026) gibt es **keinen Hinweis auf eine erfolgreiche Anmeldung von außen**. Für die Zeit davor gibt es keine Protokolle mehr; ein früherer Zugriff ist unwahrscheinlich, aber **nicht beweisbar ausgeschlossen**.
 - Der Zugang ist seit 08.12.2026 **geschlossen**. Die Zertifikats-Übertragung in die App stand vom **22.11. bis 08.12.2026** still (volle Festplatte) und läuft wieder.
@@ -20,7 +20,7 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 ## Was ist passiert (Zeitachse)
 | Zeitpunkt | Ereignis |
 |---|---|
-| 2021 | Server eingerichtet (Gofore/eMundo), SSH-Zugang für Gofore per Portweiterleitung am Router ins Internet freigegeben. Benutzer `emundo.user` mit leicht erratbarem Kennwort; der Server ist Domänenmitglied, daher funktionierten alle AD-Konten. |
+| 31.08.2021 | Server installiert, SSH-Dienst am 02.09.2021 eingerichtet. Für Gofore wurde SSH per Portweiterleitung am Router ins Internet freigegeben (seit wann genau, ist unbekannt). Benutzer `emundo.user` mit leicht erratbarem Kennwort; der Server ist Domänenmitglied, daher funktionierten alle AD-Konten. |
 | bis 11/2026 | Niemand bei alkitronic zuständig: keine Überwachung, Protokolle zu klein (überschreiben sich nach Stunden/Tagen), Sync-Logs ohne Begrenzung. |
 | 22.11.2026 ab 03:00 | Massiver Passwort-Angriff über SSH (u. a. `root`, `administrator`, `test`, `user`). Gegen 04:30 läuft die Festplatte durch 70 GB Sync-Logs voll; Virenschutz stürzt 07:28 ab, Zertifikats-Sync läuft 06:49 zum letzten Mal. Danach hängt der Server weitgehend. |
 | 08.12.2026 | Analyse, Sicherung des Zustands (Prüfpunkt), Neustart, Platz freigeräumt. Zugang geschlossen, betroffene Konten deaktiviert (siehe unten). Protokolle ausgewertet. |
