@@ -34,8 +34,9 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 
 ## Offene Punkte
 - [ ] Klären, wer das Konto im Browser nutzt (Empfang? Wer arbeitet am 2026-12-07 von zu Hause damit?)
-- [ ] Im Purview-Überwachungsprotokoll (Standard: 180 Tage) nach „Add member to role“ für `user@alkitronic.com` suchen; ist die Zuweisung älter, MCS fragen
-- [ ] Die drei SharePoint-Admin-Rollen entziehen (vorher klären, warum sie vergeben wurden)
+- [x] Purview-Überwachungsprotokoll durchsucht (2026-12-08): 9 Rollenzuweisungen in den letzten 180 Tagen, keine für `user@alkitronic.com`. Die Rollen sind also vor etwa Mitte Juni 2026 vergeben worden; technisch nicht mehr nachvollziehbar.
+- [ ] MCS fragen, ob sie die SharePoint-Rollen vergeben haben und wozu
+- [ ] Die drei SharePoint-Admin-Rollen entziehen; die Antwort von MCS muss dafür nicht abgewartet werden (wer sie braucht, bekommt sie an ein persönliches Admin-Konto)
 - [ ] Klären, wem die Authenticator-Geräte „iPhone“ und „iPhone 13“ gehören; das veraltete Gerät entfernen
 - [ ] Power-Automate-Flows des Kontos auflisten (Doortello/Klingelanlage?) und Umzug planen
 - [ ] Neues Konto für das Empfangstelefon anlegen (Common Area Phone prüfen), Telefon umstellen, Conditional Access
