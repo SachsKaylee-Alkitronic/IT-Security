@@ -28,8 +28,8 @@ Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08). Verwa
 - [ ] AD-Konten exportieren (`Get-ADUser -Filter * -Properties LastLogonDate,PasswordLastSet,PasswordNeverExpires,Enabled`) und mit der aktuellen Mitarbeiterliste abgleichen
 - [x] `test` („Test Benutzer“, Kaylee unbekannt) am 2026-12-08 deaktiviert
 - [ ] `test` löschen, wenn sich bis Mitte Januar niemand meldet
-- [ ] AD-Konto `user` deaktivieren: Das Empfangstelefon nutzt das Entra-Konto `user@alkitronic.com` (reines Cloud-Konto, kein AD-Sync), nicht das AD-Konto. Beide wurden am 2024-06-27 für Praktikanten angelegt.
-- [ ] Entra-Konto `user@alkitronic.com` fürs Empfangstelefon: sprechenden Namen (z. B. `empfang-telefon`), langes Kennwort, Anmeldung per Conditional Access auf das Nötige beschränken, siehe [[M365 Lizenzbereinigung]]
+- [x] AD-Konto `user` am 2026-12-08 deaktiviert. Das Empfangstelefon nutzt das Entra-Konto `user@alkitronic.com` (reines Cloud-Konto, kein AD-Sync), nicht das AD-Konto. Beide wurden am 2024-06-27 für Praktikanten angelegt.
+- Entra-Konto `user@alkitronic.com` (Empfangstelefon, mit SharePoint-Admin-Rollen) → eigene Notiz [[Konto user Empfang]]
 - [ ] Zweck von `200_Extern` klären; auf welchen Servern ist die Gruppe Administrator? Braucht `andreas.breu` die Rechte?
 - [ ] Offboarding-Ablauf mit HR vereinbaren (wer informiert IT, wann)
 - [ ] „Kennwort läuft nie ab“ für normale Benutzer prüfen; Kennwortrichtlinie mit dem [[Passwort Manager]]-Rollout abstimmen
