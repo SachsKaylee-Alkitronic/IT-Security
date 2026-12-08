@@ -13,20 +13,21 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 
 ## Kurzfassung
 - Ein Server, der die Kalibrierzertifikate der Werkstatt für die alkitronic-App bereitstellt („eMundo-Server“), war **vermutlich seit Jahren (Server von 2021) per SSH aus dem Internet erreichbar**. Anmelden konnte sich dort **jedes Firmenkonto aus dem AD mit seinem Passwort, ohne zweiten Faktor**.
-- Das wurde massiv ausgenutzt: Allein am 22.11.2026 gab es **über 4.500 automatisierte Anmeldeversuche** aus dem Internet, darunter gezielt auf echte Kontonamen.
+- Der Zugang wurde massiv angegriffen: Allein am 22.11.2026 gab es **über 4.500 automatisierte Anmeldeversuche** aus dem Internet, darunter gezielt auf echte Kontonamen. Die Protokolle reichen nur bis zu diesem Tag zurück, weil sie sich nach Stunden bzw. Tagen selbst überschreiben. **Die Angriffe liefen sehr wahrscheinlich schon deutlich länger** – Hinweise darauf gibt es in den AD-Konten (Kontoabfragen vom 17. und 19.11.), und offene SSH-Zugänge werden im Internet erfahrungsgemäß rund um die Uhr angegriffen.
 - In den vorhandenen Protokollen (22.11. bis 07.12.2026) gibt es **keinen Hinweis auf eine erfolgreiche Anmeldung von außen**. Für die Zeit davor gibt es keine Protokolle mehr; ein früherer Zugriff ist unwahrscheinlich, aber **nicht beweisbar ausgeschlossen**.
 - Der Zugang ist seit 08.12.2026 **geschlossen**. Die Zertifikats-Übertragung in die App stand vom **22.11. bis 08.12.2026** still (volle Festplatte) und läuft wieder.
 
 ## Was ist passiert (Zeitachse)
-| Zeitpunkt | Ereignis |
-|---|---|
-| 31.08.2021 | Server installiert, SSH-Dienst am 02.09.2021 eingerichtet. Für Gofore wurde SSH per Portweiterleitung am Router ins Internet freigegeben (seit wann genau, ist unbekannt). Benutzer `emundo.user` mit leicht erratbarem Kennwort; der Server ist Domänenmitglied, daher funktionierten alle AD-Konten. |
-| bis 11/2026 | Niemand bei alkitronic zuständig: keine Überwachung, Protokolle zu klein (überschreiben sich nach Stunden/Tagen), Sync-Logs ohne Begrenzung. |
-| 22.11.2026 ab 03:00 | Massiver Passwort-Angriff über SSH (u. a. `root`, `administrator`, `test`, `user`). Gegen 04:30 läuft die Festplatte durch 70 GB Sync-Logs voll; Virenschutz stürzt 07:28 ab, Zertifikats-Sync läuft 06:49 zum letzten Mal. Danach hängt der Server weitgehend. |
-| 08.12.2026 | Analyse, Sicherung des Zustands (Prüfpunkt), Neustart, Platz freigeräumt. Zugang geschlossen, betroffene Konten deaktiviert (siehe unten). Protokolle ausgewertet. |
+| Zeitpunkt           | Ereignis                                                                                                                                                                                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 31.08.2021          | Server installiert, SSH-Dienst am 02.09.2021 eingerichtet. Für Gofore wurde SSH per Portweiterleitung am Router ins Internet freigegeben (seit wann genau, ist unbekannt). Benutzer `emundo.user` mit leicht erratbarem Kennwort; der Server ist Domänenmitglied, daher funktionierten alle AD-Konten. |
+| bis 11/2026         | Niemand bei alkitronic zuständig: keine Überwachung, Protokolle zu klein (überschreiben sich nach Stunden/Tagen), Sync-Logs ohne Begrenzung.                                                                                                                                                           |
+| 22.11.2026 ab 03:00 | Massiver Passwort-Angriff über SSH (u. a. `root`, `administrator`, `test`, `user`). Gegen 04:30 läuft die Festplatte durch 70 GB Sync-Logs voll; Virenschutz stürzt 07:28 ab, Zertifikats-Sync läuft 06:49 zum letzten Mal. Danach hängt der Server weitgehend.                                        |
+| 08.12.2026          | Analyse, Sicherung des Zustands (Prüfpunkt), Neustart, Platz freigeräumt. Zugang geschlossen, betroffene Konten deaktiviert (siehe unten). Protokolle ausgewertet.                                                                                                                                     |
 
 ## Was war gefährdet
-- **Zugang ins Firmennetz ohne MFA:** Wer ein AD-Passwort errät, ist im internen Netz und hat die Rechte dieses Kontos (Netzlaufwerke, z. B. `Office`).
+- **Zugang ins Firmennetz ohne MFA:** Wer ein AD-Passwort errät, ist im internen Netz und hat die Rechte dieses Kontos auf den Netzlaufwerken.
+- **Geschäftsleitungs- und HR-Laufwerke:** Ja, hier bestand ein Risiko. Über den Zugang war jedes AD-Konto nutzbar, also auch Konten von Geschäftsleitung, Personal und Buchhaltung sowie der Domänen-Administrator. Hätte ein Angreifer das Passwort eines dieser Konten erraten, hätte er dieselben Rechte gehabt, inklusive der Laufwerke `Geschaeftsleitung`, `Personal`, `HR` und `Buchhaltung`. Ob schon das schwache Konto `emundo.user` oder alle Domänenbenutzer auf diese Laufwerke zugreifen können, wird noch geprüft (Berechtigungen der Freigaben).
 - Angegriffen wurden u. a. die Konten `test` und `user`, die seit 2024 niemand mehr nutzt, sowie `administrator`.
 - Ein ehemaliger Mitarbeiter (ausgeschieden 2024) hatte noch ein **aktives AD-Konto mit Adminrechten** auf diesem Server.
 - **Bewertung Datenschutz (Vorschlag IT, Entscheidung Datenschutz):** Kein Nachweis eines Zugriffs auf personenbezogene Daten. Der Zugang hätte aber Zugriff auf Netzlaufwerke ermöglichen können. Bitte prüfen, ob eine Dokumentation als Datenschutzvorfall bzw. eine Meldung nötig ist (Art. 33 DSGVO: Meldung binnen 72 Stunden nur bei Verletzung mit Risiko; Dokumentationspflicht unabhängig davon). IT empfiehlt mindestens die interne Dokumentation.
@@ -46,11 +47,11 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 - **Microsoft 365:** Ein Konto „GOFORE 2“ (`gofore2@alkitronic.com`) ist **globaler Administrator** des gesamten Microsoft-365-Mandanten und wird aktiv genutzt. Zweck unbekannt – wird mit Gofore geklärt.
 - Der Domänen-Administrator wird offenbar im Alltag auf Servern benutzt (mit verbundenen Laufwerken zu Geschäftsleitung, Personal, HR, Buchhaltung). Ziel: persönliche Admin-Konten, siehe [[Domänenadmin und Admin-Tiering]].
 - Ausgeschiedene Mitarbeitende behalten offenbar AD-Konten; ein Offboarding-Prozess mit HR fehlt, siehe [[AD-Konten Bereinigung]].
-- Auf dem Server läuft TeamViewer (Fernwartung) – Nutzer unklar.
+- Auf dem Server läuft TeamViewer (Fernwartung), installiert am 25.08.2026. Vermutlich ist das die Fernwartung von MCS (MCS nutzt TeamViewer), für diesen Server aber nicht bestätigt.
 
 ## Entscheidungen / Bitte an die Geschäftsführung
 1. **Kenntnisnahme** des Vorfalls und der Sofortmaßnahmen.
-2. **Neuaufbau des eMundo-Servers** (frische VM, nur Sync, Zugang für Gofore nur per VPN) statt weiter flicken – Aufwand mit Gofore/MCS zu klären.
+2. **Neuaufbau des eMundo-Servers** statt weiter flicken. Begründung: Eine Kompromittierung vor dem 22.11.2026 lässt sich mangels Protokollen nicht ausschließen, und ein bereinigter Server bleibt im Zweifel unsicher. Zudem ist der Server grundlegend unsicher aufgesetzt (Domänenmitglied, Anmeldung mit beliebigen AD-Konten, schwaches Kennwort, Fernwartungssoftware, keine Wartung). Ein neuer Server macht nur den Sync, mit eigenem Konto mit reinem Leserecht und Zugang für Gofore nur über VPN. Aufwand mit Gofore/MCS zu klären.
 3. **Zuständigkeit** für Updates, Backup und Überwachung dieses Servers festlegen (IT intern oder MCS).
 4. Freigabe, Gofore die globale Administratorrolle zu entziehen, falls sie keinen zwingenden Zweck hat.
 5. Hinweis Cyber-Versicherung: Die Antworten im Fragebogen (Fernzugänge, MFA, Adminkonten) müssen den tatsächlichen Stand wiedergeben.
@@ -60,5 +61,6 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 - **MCS:** TeamViewer auf dem Server, Herkunft der SharePoint-Rollen, zwei MCS-Global-Admins, Update- und Backup-Stand der VM, Nutzung des Domänen-Administrators.
 - **Christoph Schmid:** Hintergrund zu Einrichtung 2021, Konten `test`/`user`, Gruppe `200_Extern`.
 - **Zeljko (Key-User App):** Sync stand 22.11.–08.12.; prüfen, ob in dieser Zeit erstellte Zertifikate jetzt in der App sind.
+- **IT (Kaylee):** Berechtigungen der Freigaben `Geschaeftsleitung`, `Personal`, `HR`, `Buchhaltung` und `Office` prüfen (insbesondere für „Domänen-Benutzer“, „Jeder“ und `emundo.user`).
 - **Andreas Breu:** Wofür Adminrechte auf dem Server (`200_Extern`) und SharePoint-Admin-/Backup-Admin-Rollen?
 - **Empfang:** Wer nutzt `user@alkitronic.com` im Browser, wem gehören die zwei eingetragenen Authenticator-iPhones?
