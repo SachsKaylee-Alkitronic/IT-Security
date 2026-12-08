@@ -2,7 +2,7 @@
 title: Konto „user“ (Empfang)
 datum: 2026-12-08
 autor: Kaylee Sachs (IT)
-status: Idee – ersetzen
+status: Adminrollen entzogen – Konto noch ersetzen
 tags: [it-security, entra, m365, empfang, gemeinsames-konto, admin-rollen]
 ---
 
@@ -16,7 +16,7 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 ## IST (Graph, 2026-12-08)
 - `user@alkitronic.com`, Anzeigename „User“, Position „Praktikant / Auszubildender“, angelegt 2024-06-27, reines Cloud-Konto, Kennwort zuletzt geändert 2025-11-03.
 - Lizenzen: Microsoft 365 Business Premium, Teams Phone Standard (`MCOEV`), Power Automate Free.
-- **Verzeichnisrollen: SharePoint-Administrator, SharePoint Advanced Management Administrator, SharePoint Backup Administrator.**
+- **Verzeichnisrollen bis 2026-12-08: SharePoint-Administrator, SharePoint Advanced Management Administrator, SharePoint Backup Administrator** (entzogen, siehe unten).
 - Gruppen: „alki TECHNIK GmbH“, „Alle Benutzer“, „alkiBib“, „Teams - Zentrale“, „alki TECHNIK GmbH - Doortello Verwaltung“ (Klingelanlage).
 - Anmeldungen: laufend im Browser (OfficeHome, Power Automate „Microsoft Flow Portal“), von der Firmen-IP und am 2026-12-07 von einer privaten IPv6-Adresse; MFA wird erfüllt.
 - MFA-Methoden: zwei Microsoft-Authenticator-Geräte, „iPhone“ (zuletzt benutzt 2026-12-08 08:44, auch für die Anmeldung von zu Hause am 2026-12-07) und „iPhone 13“ (zuletzt 2026-07-13). Wem die Geräte gehören, ist unbekannt.
@@ -39,7 +39,7 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 - [ ] Klären, wer das Konto im Browser nutzt (Empfang? Wer arbeitet am 2026-12-07 von zu Hause damit?)
 - [x] Purview-Überwachungsprotokoll durchsucht (2026-12-08): 9 Rollenzuweisungen in den letzten 180 Tagen, keine für `user@alkitronic.com`. Die Rollen sind also vor etwa Mitte Juni 2026 vergeben worden; technisch nicht mehr nachvollziehbar.
 - [ ] MCS fragen, ob sie die SharePoint-Rollen vergeben haben und wozu
-- [ ] Die drei SharePoint-Admin-Rollen entziehen; die Antwort von MCS muss dafür nicht abgewartet werden (wer sie braucht, bekommt sie an ein persönliches Admin-Konto)
+- [x] Die drei SharePoint-Admin-Rollen am 2026-12-08 entzogen (per Graph geprüft: keine Rollen mehr). Fällt etwas aus, beheben wir es gezielt mit einem persönlichen Konto.
 - [ ] Klären, wem die Authenticator-Geräte „iPhone“ und „iPhone 13“ gehören; das veraltete Gerät entfernen
 - [ ] Power-Automate-Flows des Kontos auflisten (Doortello/Klingelanlage?) und Umzug planen
 - [ ] Neues Konto für das Empfangstelefon anlegen (Common Area Phone prüfen), Telefon umstellen, Conditional Access

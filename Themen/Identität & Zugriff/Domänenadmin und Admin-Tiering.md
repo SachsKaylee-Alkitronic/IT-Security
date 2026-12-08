@@ -20,8 +20,9 @@ Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08).
 ## Entra ID / Microsoft 365 (Stand 2026-12-08)
 Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Details in alkiINFRA `ms365` → Entra ID – Anwendungen und Einwilligung:
 - **Global Administrator:** `admin.kaylee.sachs`, `admin@` (MCS), `mcs@` (MCS), **`gofore2@` („GOFORE 2“, aktiv genutzt, Zweck unbekannt)**.
-- **SharePoint Administrator:** `mcs@`, Andreas Breu, `user@` (gemeinsames Konto), Kaylee (normales Konto), Gruppe „MCS-Computer e.K. - Teams Vertrieb“.
-- **SharePoint Backup Administrator:** Andreas Breu, `user@`, Kaylee (normales Konto).
+- **SharePoint Administrator:** `mcs@`, Andreas Breu, Kaylee (normales Konto), Gruppe „MCS-Computer e.K. - Teams Vertrieb“.
+- **SharePoint Backup Administrator:** Andreas Breu, Kaylee (normales Konto).
+- `user@` (gemeinsames Konto) hatte drei SharePoint-Rollen, am 2026-12-08 entzogen.
 
 ## Idee / SOLL
 - Persönliche Admin-Konten statt eines geteilten Domänenadmins (z. B. `adm-kaylee`, je eins für die MCS-Techniker), getrennt nach Ebene: Domäne/DC, Server, Clients. Der eingebaute Administrator nur noch als Notfallkonto mit langem Kennwort im Passwortmanager.
@@ -32,7 +33,7 @@ Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Deta
 ## Offene Punkte
 - [ ] Gofore fragen: Wofür wird `gofore2@alkitronic.com` als Global Administrator gebraucht? Rolle auf das Nötige reduzieren (vermutlich keine Adminrolle oder eine eng begrenzte)
 - [ ] Zwei MCS-Global-Admins (`admin@`, `mcs@`): mit MCS auf ein persönliches/benanntes Konto reduzieren, MFA prüfen
-- [ ] SharePoint-Adminrollen bereinigen: `user@` entziehen, Kaylees normales Konto entziehen (Admin nur über `admin.kaylee.sachs`), Andreas Breu klären, Gruppe „MCS-Computer e.K. - Teams Vertrieb“ als Rolleninhaber prüfen
+- [ ] SharePoint-Adminrollen bereinigen (`user@` erledigt 2026-12-08): Kaylees normales Konto entziehen (Admin nur über `admin.kaylee.sachs`), Andreas Breu klären, Gruppe „MCS-Computer e.K. - Teams Vertrieb“ als Rolleninhaber prüfen
 - [ ] Mittelfristig PIM (Entra ID P2) oder zumindest regelmäßige Rollen-Überprüfung
 - [ ] Bestandsaufnahme: Auf welchen Servern hat `administrator` ein Profil (`C:\Users\administrator*`) und wann zuletzt genutzt? Wer nutzt das Konto im Alltag (MCS fragen)?
 - [ ] Mitglieder von `Domänen-Admins`, `Organisations-Admins`, `Schema-Admins` auflisten und auf das Nötige reduzieren (Schema-/Organisations-Admins im Normalfall leer)
