@@ -56,7 +56,7 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 > **Jour Fixe 2026-11-26:** Von den Teilnehmenden als sinnvoll gesehen, Mehraufwand für MCS überschaubar (Kaylee übernimmt vor Ort viel selbst). **Freigabe durch die Geschäftsführung steht aus.** → [[Jour Fixe 2026-11-26 Protokoll]]
 
 ## Server: lokale Administratoren (Bestand 2026-12-08)
-Abgefragt per WinRM (`Invoke-Command`, Gruppe S-1-5-32-544) auf allen aktiven Windows-Servern der Domäne. Überall zusätzlich der lokale `Administrator`; überall außer SAGE zusätzlich `ALKITRONIC\Domänen-Admins` (bei SAGE ebenfalls vorhanden).
+Abgefragt per WinRM (`Invoke-Command`, Gruppe S-1-5-32-544) auf allen aktiven Windows-Servern der Domäne. Auf allen Servern zusätzlich der lokale `Administrator` und `ALKITRONIC\Domänen-Admins`.
 
 | Server | Weitere Mitglieder |
 |---|---|
