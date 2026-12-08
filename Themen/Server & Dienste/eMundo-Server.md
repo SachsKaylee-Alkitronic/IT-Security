@@ -29,7 +29,7 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 
 ## SOLL / Härtung
 - [ ] Gofore (Marco Reisinger, Support-Adresse in Cc) informieren: Internetzugang und `sshd` aus, Sync läuft weiter
-- [ ] Zugang für Gofore nur noch über VPN oder feste Quell-IPs; `sshd` erst wieder an mit `AllowUsers ALKITRONIC\emundo.user`, neuem Passwort und Firewallregel nur für die nötigen Quellen
+- [ ] Bis zum Neuaufbau: `sshd` bleibt aus. Braucht Gofore vorher dringend Zugriff, nur zeitlich begrenzt über VPN und mit `AllowUsers ALKITRONIC\emundo.user` und neuem Passwort
 - [ ] Passwort von `emundo.user` rotieren (lang, Bitwarden) und in der Aufgabe `sync-service` nachziehen
 - [ ] Rechte von `emundo.user` auf der Freigabe `Office` auf Leserecht für `Technik\Schrauberdaten` reduzieren (besser: eigenes Dienstkonto, das nicht zur Anmeldung dient)
 - [ ] Gofore: Log-Level senken (nicht jede übersprungene Datei protokollieren) und Log-Rotation einbauen; bis dahin regelmäßig kürzen oder Monitoring-Alarm auf C:
@@ -38,7 +38,23 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 - [ ] TeamViewer auf dem Server: Wer nutzt es (vermutlich MCS-Fernwartung)? Wenn nicht nötig, deinstallieren
 - [ ] Lokalen `Administrator` (Kennwort von 2021, niemand kennt es) per LAPS verwalten oder neu setzen und in Bitwarden ablegen, siehe [[Lokale Admins und LAPS]]
 - [ ] Java 11.0.12 (2021) mit Gofore auf eine aktuelle LTS-Version heben
-- [ ] Mittelfristig neu aufsetzen statt weiter flicken: frische VM, nur Sync, eigenes Dienstkonto mit Leserecht, kein TeamViewer, Zugang für Gofore über VPN. Begründung: jahrelang offen erreichbar, Protokolle vor 2026-11-22 verloren, Herkunft der Installation unklar
+- [ ] Neu aufsetzen statt weiter flicken (Begründung: jahrelang offen erreichbar, Protokolle vor 2026-11-22 verloren, grundlegend unsicher aufgesetzt), siehe [[#Zielbild Neuaufbau]]
+
+## Zielbild Neuaufbau
+Entscheidung Kaylee (2026-12-08): Der Sync läuft künftig als **Container auf docker01**, nicht mehr als eigene Windows-VM. Gewinn: 8 GB RAM auf dem Hyper-V-Host frei, keine Windows-VM mehr zu pflegen.
+- Kein Domänenmitglied: Die Anmeldung mit AD-Konten entfällt vollständig.
+- Zugriff auf docker01 bekommt niemand außer IT (und höchstens MCS). **Gofore erhält keinen Zugang**, sondern liefert Updates als fertiges Container-Image (Registry oder Datei); IT spielt es ein.
+- Netzlaufwerk als CIFS-Volume, **nur lesend**, auf `\192.168.0.20\Office\Technik\Schrauberdaten`, mit eigenem Dienstkonto (nur Leserecht auf `Schrauberdaten`, keine interaktive Anmeldung).
+- Zeitsteuerung im Container oder per Scheduler/Cron statt Windows-Aufgabe; Logs über Docker (Größe begrenzt), Cache (`cache.store`) als persistentes Volume.
+- Ausgehend nur HTTPS zu Firebase.
+- Überwachung über Zabbix: Container läuft, letzter erfolgreicher Lauf.
+
+Mit Gofore zu klären:
+- [ ] Quellpfad konfigurierbar (heute `Z:\EB\...`) und Lauf unter Linux möglich?
+- [ ] Umlaute in Dateinamen (Kundennamen) mit CIFS-Mount (`iocharset=utf8`) testen
+- [ ] Bereitstellung als Image (Dockerfile, Registry) und Ablauf für Updates ohne Fernzugang
+- [ ] `cache.store` übernehmen, sonst lädt der Sync alles erneut nach Firebase (Free-Plan-Limit)
+- [ ] Danach Windows-VM `EMUNDO-APPLICATION` abschalten und nach einer Frist löschen
 
 ## Nebenbefunde für später
 Beim eMundo-Server aufgefallen, betreffen aber die ganze Umgebung:

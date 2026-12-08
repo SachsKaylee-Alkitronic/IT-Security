@@ -27,7 +27,8 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 
 ## Was war gefährdet
 - **Zugang ins Firmennetz ohne MFA:** Wer ein AD-Passwort errät, ist im internen Netz und hat die Rechte dieses Kontos auf den Netzlaufwerken.
-- **Geschäftsleitungs- und HR-Laufwerke:** Über den Zugang war jedes AD-Konto nutzbar, auch Konten aus Geschäftsleitung, Personal und Buchhaltung sowie der Domänen-Administrator. Mit dem erratenen Passwort eines dieser Konten wären die Laufwerke `Geschaeftsleitung`, `Personal`, `HR` und `Buchhaltung` mit dessen Rechten erreichbar gewesen. Ob bereits `emundo.user` bzw. alle Domänenbenutzer Zugriff auf diese Laufwerke haben, ist noch zu prüfen (Berechtigungen der Freigaben).
+- **Geschäftsleitungs- und HR-Laufwerke:** Über den Zugang war jedes AD-Konto nutzbar. Auf `Geschaeftsleitung`, `Personal`, `HR` und `Buchhaltung` haben laut Berechtigungsprüfung (08.12.2026) nur die jeweiligen Abteilungsgruppen, die Gruppe `900_GF` und der Domänen-Administrator Zugriff; `emundo.user` und allgemeine Domänenbenutzer nicht. Ein Risiko für diese Laufwerke bestand damit, wenn das Passwort eines Mitglieds dieser Gruppen oder des Domänen-Administrators erraten worden wäre.
+- **Allgemeine Laufwerke:** Auf `Office` und `QM` haben alle Mitarbeitenden (`100_Mitarbeiter`) Vollzugriff, also Lesen, Ändern und Löschen. Dazu gehörte auch das angegriffene, verwaiste Konto `test`. Ein erratenes Mitarbeiterpasswort hätte damit z. B. das Verschlüsseln dieser Laufwerke (Ransomware) ermöglicht. `emundo.user` selbst hat auf `Office` nur Leserecht.
 - Angegriffen wurden u. a. die Konten `test` und `user`, die seit 2024 niemand mehr nutzt, sowie `administrator`.
 - Ein ehemaliger Mitarbeiter (ausgeschieden 2024) hatte noch ein **aktives AD-Konto mit Adminrechten** auf diesem Server.
 - **Bewertung Datenschutz (Vorschlag IT, Entscheidung Datenschutz):** Kein Nachweis eines Zugriffs auf personenbezogene Daten. Der Zugang hätte aber Zugriff auf Netzlaufwerke ermöglichen können. Bitte prüfen, ob eine Dokumentation als Datenschutzvorfall bzw. eine Meldung nötig ist (Art. 33 DSGVO: Meldung binnen 72 Stunden nur bei Verletzung mit Risiko; Dokumentationspflicht unabhängig davon). IT empfiehlt mindestens die interne Dokumentation.
@@ -51,7 +52,7 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 
 ## Entscheidungen / Bitte an die Geschäftsführung
 1. **Kenntnisnahme** des Vorfalls und der Sofortmaßnahmen.
-2. **Neuaufbau des eMundo-Servers** statt weiter flicken. Begründung: Eine Kompromittierung vor dem 22.11.2026 lässt sich mangels Protokollen nicht ausschließen, und ein bereinigter Server bleibt im Zweifel unsicher. Zudem ist der Server grundlegend unsicher aufgesetzt (Domänenmitglied, Anmeldung mit beliebigen AD-Konten, schwaches Kennwort, Fernwartungssoftware, keine Wartung). Ein neuer Server macht nur den Sync, mit eigenem Konto mit reinem Leserecht und Zugang für Gofore nur über VPN. Aufwand mit Gofore/MCS zu klären.
+2. **Neuaufbau des Zertifikats-Syncs** statt weiter flicken, geplant als Container auf dem vorhandenen Docker-Server (kein eigener Windows-Server mehr, kein Domänenmitglied, kein Fernzugang für Gofore; Updates liefert Gofore als fertiges Paket). Begründung: Eine Kompromittierung vor dem 22.11.2026 lässt sich mangels Protokollen nicht ausschließen, und ein bereinigter Server bleibt im Zweifel unsicher. Zudem ist der Server grundlegend unsicher aufgesetzt (Domänenmitglied, Anmeldung mit beliebigen AD-Konten, schwaches Kennwort, Fernwartungssoftware, keine Wartung). Ein neuer Server macht nur den Sync, mit eigenem Konto mit reinem Leserecht und Zugang für Gofore nur über VPN. Aufwand mit Gofore/MCS zu klären.
 3. **Zuständigkeit** für Updates, Backup und Überwachung dieses Servers festlegen (IT intern oder MCS).
 4. Freigabe, Gofore die globale Administratorrolle zu entziehen, falls sie keinen zwingenden Zweck hat.
 5. Hinweis Cyber-Versicherung: Die Antworten im Fragebogen (Fernzugänge, MFA, Adminkonten) müssen den tatsächlichen Stand wiedergeben.
@@ -61,6 +62,6 @@ Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
 - **MCS:** TeamViewer auf dem Server, Herkunft der SharePoint-Rollen, zwei MCS-Global-Admins, Update- und Backup-Stand der VM, Nutzung des Domänen-Administrators.
 - **Christoph Schmid:** Hintergrund zu Einrichtung 2021, Konten `test`/`user`, Gruppe `200_Extern`.
 - **Zeljko (Key-User App):** Sync stand 22.11.–08.12.; prüfen, ob in dieser Zeit erstellte Zertifikate jetzt in der App sind.
-- **IT (Kaylee):** Berechtigungen der Freigaben `Geschaeftsleitung`, `Personal`, `HR`, `Buchhaltung` und `Office` prüfen (insbesondere für „Domänen-Benutzer“, „Jeder“ und `emundo.user`).
+- **IT (Kaylee):** Rechte unterhalb von `Office` prüfen (`Technik\Schrauberdaten`, `Technik\Entwicklung`); Freigaben der obersten Ebene am 08.12.2026 geprüft.
 - **Andreas Breu:** Wofür Adminrechte auf dem Server (`200_Extern`) und SharePoint-Admin-/Backup-Admin-Rollen?
 - **Empfang:** Wer nutzt `user@alkitronic.com` im Browser, wem gehören die zwei eingetragenen Authenticator-iPhones?
