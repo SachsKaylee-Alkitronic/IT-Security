@@ -16,6 +16,7 @@ Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08). Verwa
 ## Befunde
 - `Oliver.Hihn`: Laut Teams eingestiegen im November 2023, letzte Nachricht April 2024, kein Entra-Konto mehr. Das AD-Konto war bis 2026-12-08 **aktiv** (Kennwort von 2023-10-30, läuft nie ab, letzte Anmeldung 2024-04-24). Am 2026-12-08 deaktiviert.
 - Domänenlokale Gruppe `200_Extern` (Mitglieder `andreas.breu`, `Oliver.Hihn`) ist lokaler Administrator auf dem eMundo-Server. Zweck der Gruppe unbekannt.
+- Es gibt AD-Konten `test` und `user`. Beide wurden am 2026-11-22 über den offenen SSH-Zugang des eMundo-Servers per Passwort angegriffen (81 bzw. 37 Versuche, alle mit falschem Kennwort).
 - Konten mit „Kennwort läuft nie ab“ und alten Kennwörtern sind offenbar üblich.
 
 ## Idee / SOLL
@@ -25,6 +26,7 @@ Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08). Verwa
 
 ## Offene Punkte
 - [ ] AD-Konten exportieren (`Get-ADUser -Filter * -Properties LastLogonDate,PasswordLastSet,PasswordNeverExpires,Enabled`) und mit der aktuellen Mitarbeiterliste abgleichen
+- [ ] Konten `test` und `user` prüfen (`net user test /domain`, `net user user /domain`): Zweck, Kennwortalter, letzte Anmeldung; deaktivieren, wenn nicht gebraucht
 - [ ] Zweck von `200_Extern` klären; auf welchen Servern ist die Gruppe Administrator? Braucht `andreas.breu` die Rechte?
 - [ ] Offboarding-Ablauf mit HR vereinbaren (wer informiert IT, wann)
 - [ ] „Kennwort läuft nie ab“ für normale Benutzer prüfen; Kennwortrichtlinie mit dem [[Passwort Manager]]-Rollout abstimmen

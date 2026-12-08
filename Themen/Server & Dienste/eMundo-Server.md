@@ -2,7 +2,7 @@
 title: eMundo-Server
 datum: 2026-12-08
 autor: Kaylee Sachs (IT)
-status: Akut – Analyse läuft, SSH abgeschaltet
+status: Analyse weitgehend abgeschlossen, SSH abgeschaltet – Härtung offen
 tags: [it-security, server, emundo, gofore, ssh, incident]
 ---
 
@@ -21,8 +21,9 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 - Admin-Prüfung per WinRM/Kerberos mit dem Domänenadmin (Netzwerkanmeldung, keine interaktive Anmeldung). Dienst `EventLog` gestoppt; `.evtx` kopiert.
 
 ## Nächste Schritte (Analyse)
-- [ ] `.evtx` mit `emundo-evtx-analyse.ps1` auswerten: erfolgreiche SSH-Anmeldungen fremder IPs/Konten, neue Dienste (7045), Konto- und Gruppenänderungen, Admin-Anmeldung 2026-11-22 06:38
-- [ ] Dienst `EventLog` starten und prüfen, warum er nicht lief
+- [x] `.evtx` mit `emundo-evtx-analyse.ps1` ausgewertet (2026-12-08): Im Zeitraum 2026-11-22 bis 2026-12-07 tausende Fehlversuche, **keine erfolgreiche Anmeldung von außen**; keine verdächtigen Dienste, keine Konto-/Gruppenänderungen. Die „Admin-Anmeldung“ 06:38 war eine Kontoprüfung von `sshd` mit falschem Kennwort. Für die Zeit davor fehlen Protokolle (zu klein, überschrieben) – eine ältere Kompromittierung ist nicht beweisbar ausgeschlossen.
+- [ ] AD-Konten `test` und `user` prüfen (existieren, wurden per Passwort angegriffen): Zweck, Kennwortalter, wo genutzt – deaktivieren, wenn nicht gebraucht
+- [ ] Dienst `EventLog` starten und prüfen, warum er nicht lief; Protokollgrößen erhöhen (Security z. B. 512 MB, OpenSSH/Operational 64 MB)
 - [ ] Ergibt die Auswertung Hinweise auf Missbrauch: betroffene Konten zurücksetzen, Server neu aufsetzen statt bereinigen, Sparrow42/MCS einbeziehen
 - [ ] Prüfpunkt „Analyse vor Reset 2026-12-08“ löschen, sobald die Analyse abgeschlossen ist (wächst auf D: des Hyper-V-Hosts, dort nur ~70 GB frei)
 
@@ -37,6 +38,7 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 - [ ] TeamViewer auf dem Server: Wer nutzt es (vermutlich MCS-Fernwartung)? Wenn nicht nötig, deinstallieren
 - [ ] Lokalen `Administrator` (Kennwort von 2021, niemand kennt es) per LAPS verwalten oder neu setzen und in Bitwarden ablegen, siehe [[Lokale Admins und LAPS]]
 - [ ] Java 11.0.12 (2021) mit Gofore auf eine aktuelle LTS-Version heben
+- [ ] Mittelfristig neu aufsetzen statt weiter flicken: frische VM, nur Sync, eigenes Dienstkonto mit Leserecht, kein TeamViewer, Zugang für Gofore über VPN. Begründung: jahrelang offen erreichbar, Protokolle vor 2026-11-22 verloren, Herkunft der Installation unklar
 
 ## Nebenbefunde für später
 Beim eMundo-Server aufgefallen, betreffen aber die ganze Umgebung:
