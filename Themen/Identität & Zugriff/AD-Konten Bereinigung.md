@@ -1,0 +1,30 @@
+---
+title: AD-Konten Bereinigung
+datum: 2026-12-08
+autor: Kaylee Sachs (IT)
+status: Idee – Bestandsaufnahme offen
+tags: [it-security, ad, offboarding, konten, gruppen]
+---
+
+# AD-Konten Bereinigung
+
+> [!summary] Kernaussage
+> Ausgeschiedene Mitarbeitende behalten offenbar ihr AD-Konto. Ein solches Konto hatte über die Gruppe `200_Extern` sogar lokale Adminrechte auf einem Server, der per SSH aus dem Internet erreichbar war.
+
+Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08). Verwandt: In Entra gibt es ebenfalls möglicherweise ausgeschiedene Konten, siehe [[M365 Lizenzbereinigung]].
+
+## Befunde
+- `Oliver.Hihn`: Laut Teams eingestiegen im November 2023, letzte Nachricht April 2024, kein Entra-Konto mehr. Das AD-Konto war bis 2026-12-08 **aktiv** (Kennwort von 2023-10-30, läuft nie ab, letzte Anmeldung 2024-04-24). Am 2026-12-08 deaktiviert.
+- Domänenlokale Gruppe `200_Extern` (Mitglieder `andreas.breu`, `Oliver.Hihn`) ist lokaler Administrator auf dem eMundo-Server. Zweck der Gruppe unbekannt.
+- Konten mit „Kennwort läuft nie ab“ und alten Kennwörtern sind offenbar üblich.
+
+## Idee / SOLL
+- Offboarding-Prozess: Austritt löst Deaktivierung in AD und Entra am letzten Arbeitstag aus (Info von HR an IT), Löschen nach einer Frist.
+- Regelmäßige Prüfung (z. B. quartalsweise): Konten ohne Anmeldung seit 90 Tagen, Abgleich mit der Mitarbeiterliste.
+- Gruppen mit Adminrechten nur mit bekanntem Zweck und benannten Mitgliedern.
+
+## Offene Punkte
+- [ ] AD-Konten exportieren (`Get-ADUser -Filter * -Properties LastLogonDate,PasswordLastSet,PasswordNeverExpires,Enabled`) und mit der aktuellen Mitarbeiterliste abgleichen
+- [ ] Zweck von `200_Extern` klären; auf welchen Servern ist die Gruppe Administrator? Braucht `andreas.breu` die Rechte?
+- [ ] Offboarding-Ablauf mit HR vereinbaren (wer informiert IT, wann)
+- [ ] „Kennwort läuft nie ab“ für normale Benutzer prüfen; Kennwortrichtlinie mit dem [[Passwort Manager]]-Rollout abstimmen

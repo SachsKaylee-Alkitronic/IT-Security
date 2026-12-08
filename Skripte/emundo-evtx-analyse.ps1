@@ -9,7 +9,7 @@ function Ev($file, $ids) {
   $h = @{ Path = $p }; if ($ids) { $h.Id = $ids }
   @(Get-WinEvent -FilterHashtable $h -ErrorAction SilentlyContinue)
 }
-function Data($e) { $d = @{}; ([xml]$e.ToXml()).Event.EventData.Data | ForEach-Object { if ($_.Name) { $d[$_.Name] = $_.'#text' } }; $d }
+function Get-EvData($e) { $d = @{}; ([xml]$e.ToXml()).Event.EventData.Data | ForEach-Object { if ($_.Name) { $d[$_.Name] = $_.'#text' } }; $d }
 
 Section 'Zeitraum je Protokoll'
 Get-ChildItem $Dir -Filter *.evtx | ForEach-Object {
@@ -34,21 +34,21 @@ $ssh | Where-Object Message -match 'Failed|Invalid user' | Group-Object { $_.Tim
 $sec = Ev 'Security.evtx'
 Section "Security: Ereignisse gesamt: $($sec.Count)"
 Section 'Security 4624: Anmeldungen Typ 3/8/10 mit Quell-IP (nach Benutzer, IP, Typ)'
-$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Data $_; if ($d.LogonType -in '3','8','10' -and $d.IpAddress -and $d.IpAddress -notin '-','127.0.0.1','::1') { [pscustomobject]@{ K = "$($d.TargetDomainName)\$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType) ($($d.AuthenticationPackageName))"; T = $_.TimeCreated } } } |
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.LogonType -in '3','8','10' -and $d.IpAddress -and $d.IpAddress -notin '-','127.0.0.1','::1') { [pscustomobject]@{ K = "$($d.TargetDomainName)\$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType) ($($d.AuthenticationPackageName))"; T = $_.TimeCreated } } } |
   Group-Object K | ForEach-Object { [pscustomobject]@{ Anzahl = $_.Count; Was = $_.Name; Erste = ($_.Group.T | Sort-Object)[0]; Letzte = ($_.Group.T | Sort-Object)[-1] } } | Sort-Object Letzte -Descending | Format-Table -AutoSize -Wrap
 Section 'Security 4624: interaktive Anmeldungen Typ 2/11 (Konsole, zwischengespeichert)'
-$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Data $_; if ($d.LogonType -in '2','11') { "$($_.TimeCreated)  $($d.TargetDomainName)\$($d.TargetUserName) Typ $($d.LogonType)" } }
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.LogonType -in '2','11') { "$($_.TimeCreated)  $($d.TargetDomainName)\$($d.TargetUserName) Typ $($d.LogonType)" } }
 Section 'Security 4625: Fehlanmeldungen nach IP und Benutzer (Top 30)'
-$sec | Where-Object Id -eq 4625 | ForEach-Object { $d = Data $_; "$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType)" } | Group-Object | Sort-Object Count -Descending | Select-Object -First 30 Count, Name | Format-Table -AutoSize -Wrap
+$sec | Where-Object Id -eq 4625 | ForEach-Object { $d = Get-EvData $_; "$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType)" } | Group-Object | Sort-Object Count -Descending | Select-Object -First 30 Count, Name | Format-Table -AutoSize -Wrap
 Section 'Security: Konten, Gruppen, Aufgaben, Dienste, Log geleert (4720 4722 4724 4728 4732 4738 4698 4697 1102)'
 $sec | Where-Object Id -in 4720,4722,4724,4728,4732,4738,4698,4697,1102 | Sort-Object TimeCreated | Select-Object TimeCreated, Id, @{n='Text';e={($_.Message -split "`n")[0..12] -join ' | '}} | Format-List
 Section 'Security 4688: gestartete Prozesse (falls Prozessueberwachung aktiv), Top 40 nach Programm'
-$sec | Where-Object Id -eq 4688 | ForEach-Object { (Data $_).NewProcessName } | Group-Object | Sort-Object Count -Descending | Select-Object -First 40 Count, Name | Format-Table -AutoSize
+$sec | Where-Object Id -eq 4688 | ForEach-Object { (Get-EvData $_).NewProcessName } | Group-Object | Sort-Object Count -Descending | Select-Object -First 40 Count, Name | Format-Table -AutoSize
 
 $sys = Ev 'System.evtx'
 Section "System: Ereignisse gesamt: $($sys.Count)"
 Section 'System 7045: neu installierte Dienste'
-$sys | Where-Object Id -eq 7045 | Sort-Object TimeCreated | ForEach-Object { $d = Data $_; "$($_.TimeCreated)  $($d.ServiceName)  |  $($d.ImagePath)  |  $($d.AccountName)" }
+$sys | Where-Object Id -eq 7045 | Sort-Object TimeCreated | ForEach-Object { $d = Get-EvData $_; "$($_.TimeCreated)  $($d.ServiceName)  |  $($d.ImagePath)  |  $($d.AccountName)" }
 Section 'System: Start, Herunterfahren, Absturz, Updates, Dienstausfaelle (41 1001 1074 1076 6005 6006 6008 7031 7034 19 20 43 104)'
 $sys | Where-Object Id -in 41,1001,1074,1076,6005,6006,6008,7031,7034,19,20,43,104 | Sort-Object TimeCreated | Select-Object TimeCreated, Id, ProviderName, @{n='Text';e={(($_.Message -split "`n")[0]).Trim()}} | Format-Table -AutoSize -Wrap
 Section 'System: Fehler und Warnungen 2026-11-15 bis 2026-11-24'

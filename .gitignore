@@ -4,3 +4,4 @@
 Skripte/*.csv
 Skripte/*.txt
 Claude outputs/
+*.evtx
