@@ -33,11 +33,17 @@ $ssh | Where-Object Message -match 'Failed|Invalid user' | Group-Object { $_.Tim
 
 $sec = Ev 'Security.evtx'
 Section "Security: Ereignisse gesamt: $($sec.Count)"
-Section 'Security 4624: Anmeldungen Typ 3/8/10 mit Quell-IP (nach Benutzer, IP, Typ)'
-$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.LogonType -in '3','8','10' -and $d.IpAddress -and $d.IpAddress -notin '-','127.0.0.1','::1') { [pscustomobject]@{ K = "$($d.TargetDomainName)\$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType) ($($d.AuthenticationPackageName))"; T = $_.TimeCreated } } } |
+Section 'Security 4624: ALLE Anmeldungen nach Typ, Konto, Prozess, IP (ohne SYSTEM/DWM/UMFD/ANONYMOUS)'
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.TargetUserName -notmatch '^(SYSTEM|LOKALER DIENST|NETZWERKDIENST|LOCAL SERVICE|NETWORK SERVICE|ANONYMOUS LOGON|ANONYMOUS-ANMELDUNG|DWM-\d+|UMFD-\d+|.*\$)$') { [pscustomobject]@{ K = "Typ $($d.LogonType) | $($d.TargetDomainName)\$($d.TargetUserName) | $(Split-Path -Leaf $d.ProcessName) | IP $($d.IpAddress) | $($d.AuthenticationPackageName)"; T = $_.TimeCreated } } } |
   Group-Object K | ForEach-Object { [pscustomobject]@{ Anzahl = $_.Count; Was = $_.Name; Erste = ($_.Group.T | Sort-Object)[0]; Letzte = ($_.Group.T | Sort-Object)[-1] } } | Sort-Object Letzte -Descending | Format-Table -AutoSize -Wrap
-Section 'Security 4624: interaktive Anmeldungen Typ 2/11 (Konsole, zwischengespeichert)'
-$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.LogonType -in '2','11') { "$($_.TimeCreated)  $($d.TargetDomainName)\$($d.TargetUserName) Typ $($d.LogonType)" } }
+Section 'Security 4624/4625/4648/4672: alle Ereignisse 2026-11-22 06:20 bis 06:55 (Anmeldung lokaler Administrator 06:38)'
+$sec | Where-Object { $_.Id -in 4624,4625,4648,4672,4634,4647 -and $_.TimeCreated -ge [datetime]'2026-11-22 06:20' -and $_.TimeCreated -le [datetime]'2026-11-22 06:55' } | Sort-Object TimeCreated | ForEach-Object { $d = Get-EvData $_; "$($_.TimeCreated.ToString('HH:mm:ss'))  $($_.Id)  Typ $($d.LogonType)  $($d.TargetDomainName)\$($d.TargetUserName)  Subjekt $($d.SubjectUserName)  Prozess $($d.ProcessName)  IP $($d.IpAddress)  Status $($d.Status)/$($d.SubStatus)" }
+Section 'Security 4624 Typ 8 (Klartext-Netzwerkanmeldung, so meldet sich sshd mit Passwort an): jede einzelne'
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Get-EvData $_; if ($d.LogonType -eq '8') { "$($_.TimeCreated)  $($d.TargetDomainName)\$($d.TargetUserName)  Prozess $($d.ProcessName)  IP $($d.IpAddress)" } }
+Section 'Security 4625 pro Tag (Fehlanmeldungen)'
+$sec | Where-Object Id -eq 4625 | Group-Object { $_.TimeCreated.ToString('yyyy-MM-dd') } | Sort-Object Name | Select-Object Name, Count | Format-Table -AutoSize
+Section 'Security 4625: Fehlanmeldungen auf existierende Konten (Status 0xC000006A = falsches Kennwort)'
+$sec | Where-Object Id -eq 4625 | ForEach-Object { $d = Get-EvData $_; if ($d.SubStatus -eq '0xc000006a') { "$($d.TargetDomainName)\$($d.TargetUserName) Typ $($d.LogonType)" } } | Group-Object | Sort-Object Count -Descending | Select-Object Count, Name | Format-Table -AutoSize -Wrap
 Section 'Security 4625: Fehlanmeldungen nach IP und Benutzer (Top 30)'
 $sec | Where-Object Id -eq 4625 | ForEach-Object { $d = Get-EvData $_; "$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType)" } | Group-Object | Sort-Object Count -Descending | Select-Object -First 30 Count, Name | Format-Table -AutoSize -Wrap
 Section 'Security: Konten, Gruppen, Aufgaben, Dienste, Log geleert (4720 4722 4724 4728 4732 4738 4698 4697 1102)'
