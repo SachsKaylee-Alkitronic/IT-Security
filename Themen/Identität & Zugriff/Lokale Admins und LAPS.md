@@ -55,6 +55,38 @@ Herkunft: Onboarding-Notizen vom 2026-10-01, ausgelagert aus [[Offene Themen Onb
 >
 > **Jour Fixe 2026-11-26:** Von den Teilnehmenden als sinnvoll gesehen, Mehraufwand für MCS überschaubar (Kaylee übernimmt vor Ort viel selbst). **Freigabe durch die Geschäftsführung steht aus.** → [[Jour Fixe 2026-11-26 Protokoll]]
 
+## Server: lokale Administratoren (Bestand 2026-12-08)
+Abgefragt per WinRM (`Invoke-Command`, Gruppe S-1-5-32-544) auf allen aktiven Windows-Servern der Domäne. Überall zusätzlich der lokale `Administrator`; überall außer SAGE zusätzlich `ALKITRONIC\Domänen-Admins` (bei SAGE ebenfalls vorhanden).
+
+| Server | Weitere Mitglieder |
+|---|---|
+| APPLICATION01 | `ALKITRONIC\SQLAdmin`, lokal `SQLAdmin` |
+| APPLICATION02 | `ALKITRONIC\SQLAdmin`, lokal `SQLAdmin` |
+| DATEV | `ALKITRONIC\datev` |
+| EMUNDO | `ALKITRONIC\200_Extern` |
+| FINANCE | – |
+| SAGE | `ALKITRONIC\TIA.Administrator`, `ALKITRONIC\SQLAdmin`, `ALKITRONIC\sage`, `ALKITRONIC\Christian.Kreitmair`; lokal `Backoffice`, `Softfolio`, `SAGEAdministrator`, `dps.administrator` |
+| SAGE-TEST | lokal `Softfolio` |
+| SQL | `ALKITRONIC\Christoph.Schmid`, `ALKITRONIC\TIA.Administrator`, `ALKITRONIC\sage`, `ALKITRONIC\SQLAdmin`; lokal `Christoph.Schmid`, `SQLAdmin`, `Softfolio` |
+| STARKE-DMS | lokal `reitzner` |
+| TERMINAL01 | lokal `Softfolio` |
+| XRM | lokal `Softfolio` |
+
+Nicht erfasst: DC (keine lokale Gruppe), ausgeschaltete VMs (TERMINAL, TIME), DOCKER01 (Linux), Hyper-V-Host.
+
+**Auffällig:**
+- `200_Extern` ist nur auf EMUNDO Administrator.
+- Domänen-Dienstkonten mit Adminrechten auf mehreren Servern: `SQLAdmin` (4 Server), `sage` und `TIA.Administrator` (SAGE, SQL). Wer eines dieser Kennwörter kennt, ist Admin auf allen diesen Servern.
+- Persönliche Alltagskonten mit Serveradminrechten: `Christian.Kreitmair` (SAGE), `Christoph.Schmid` (SQL, zusätzlich als lokales Konto).
+- Lokales Konto `Softfolio` auf fünf Servern (vermutlich Hersteller-/Dienstleisterzugang xRM/SAGE); ob überall dasselbe Kennwort, ist unbekannt.
+- Lokales Konto `reitzner` auf STARKE-DMS (Herkunft unbekannt).
+
+- [ ] Für jedes Konto klären: Wer nutzt es, wofür braucht es Adminrechte, ist das Kennwort bekannt/rotiert ([[Passwort-Rotation Altlisten]])?
+- [ ] Dienstkonten (`SQLAdmin`, `sage`, `TIA.Administrator`) auf die Server beschränken, die sie brauchen; Kennwörter in Bitwarden
+- [ ] Persönliche Konten (Kreiti, Christoph) aus den Serveradmins nehmen; falls nötig, eigene Admin-Konten (siehe [[Domänenadmin und Admin-Tiering]])
+- [ ] `Softfolio` und `reitzner`: Dienstleister zuordnen, Kennwörter je Server unterschiedlich (LAPS deckt nur den eingebauten bzw. ein Konto ab)
+- [ ] Windows LAPS auch für Server (lokaler `Administrator` auf jedem Server)
+
 **Einordnung:** LAPS allein bringt wenig, solange alle Benutzer lokale Admins sind. Der größere Hebel ist der Entzug der Adminrechte. LAPS ist dann der Notfallzugang für IT und MCS.
 
 ## UAC-Abfrage einschalten
