@@ -23,13 +23,14 @@ Try-Run 'System' {
   whoami /groups
   whoami /priv
 }
+Try-Run 'Disk space (works without admin)' { [System.IO.DriveInfo]::GetDrives() | Where-Object IsReady | Select-Object Name,@{n='SizeGB';e={[math]::Round($_.TotalSize/1GB,1)}},@{n='FreeGB';e={[math]::Round($_.AvailableFreeSpace/1GB,1)}} | Format-Table -AutoSize }
 Try-Run 'Updates (latest 10 hotfixes)' { Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID,Description,InstalledOn | Format-Table -AutoSize }
 Try-Run 'Update services' { Get-Service wuauserv,UsoSvc -ErrorAction SilentlyContinue | Select-Object Name,Status,StartType | Format-Table -AutoSize }
 Try-Run 'Defender' { Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated,AMProductVersion | Format-List }
 Try-Run 'Firewall profiles' { Get-NetFirewallProfile | Select-Object Name,Enabled | Format-Table -AutoSize }
 Try-Run 'Local users' { Get-LocalUser | Select-Object Name,Enabled,LastLogon,PasswordLastSet,PasswordRequired,PasswordExpires | Format-Table -AutoSize }
-Try-Run 'Local group Administrators' { Get-LocalGroupMember -Group 'Administrators' | Select-Object Name,ObjectClass,PrincipalSource | Format-Table -AutoSize }
-Try-Run 'Local group Remote Management Users / Remote Desktop Users' { foreach ($g in 'Remote Management Users','Remote Desktop Users') { "[$g]"; Get-LocalGroupMember -Group $g -ErrorAction SilentlyContinue | Select-Object Name | Format-Table -AutoSize } }
+Try-Run 'Local group Administrators (SID S-1-5-32-544)' { Get-LocalGroupMember -SID 'S-1-5-32-544' | Select-Object Name,ObjectClass,PrincipalSource | Format-Table -AutoSize }
+Try-Run 'Local group Remote Management Users / Remote Desktop Users' { foreach ($g in 'S-1-5-32-580','S-1-5-32-555') { "[$g]"; Get-LocalGroupMember -SID $g -ErrorAction SilentlyContinue | Select-Object Name | Format-Table -AutoSize } }
 Try-Run 'RDP enabled? (fDenyTSConnections: 1 = RDP off)' { (Get-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server').fDenyTSConnections }
 Try-Run 'SSH service' { Get-Service sshd,ssh-agent -ErrorAction SilentlyContinue | Select-Object Name,Status,StartType | Format-Table -AutoSize }
 Try-Run 'sshd_config (without comments)' { Get-Content "$env:ProgramData\ssh\sshd_config" | Where-Object { $_ -notmatch '^\s*#' -and $_.Trim() -ne '' } }
