@@ -32,8 +32,10 @@ Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Deta
 
 ## Offene Punkte
 - [ ] Gofore fragen: Wofür wird `gofore2@alkitronic.com` als Global Administrator gebraucht? Rolle auf das Nötige reduzieren (vermutlich keine Adminrolle oder eine eng begrenzte)
-- [ ] `mcs@` (Global Admin, keine MFA registriert, seit 2024-04 ungenutzt) deaktivieren, nach Rückmeldung MCS
-- [ ] `admin@` (Global Admin, aktiv genutzt, von MFA-Pflicht und Legacy-Sperre im bedingten Zugriff ausgenommen): mit MCS klären, wer es nutzt; MCS ein benanntes Admin-Konto mit MFA geben; `admin@` zum Notfallkonto von alkitronic machen (ohne Lizenz, FIDO2-Schlüssel, Kennwort in Bitwarden, Anmeldungen überwachen)
+- [ ] **Zielbild Entra-Admins MCS (Entscheidung Kaylee 2026-12-08):** MCS nutzt weiter `mcs@` als Arbeitskonto, sicher eingerichtet; `admin@` wird ausschließlich Notfallkonto von alkitronic.
+  - [ ] `mcs@`: Kennwort neu setzen, Temporary Access Pass an MCS, MCS registriert MFA (Authenticator-Push oder Passkey); bis dahin Anmeldung ggf. sperren, damit niemand mit dem alten Kennwort eine eigene MFA registriert
+  - [ ] Mit MCS klären, was heute an `admin@` hängt (Dienste, Skripte, Geräte; Grund für die Ausnahme bei MFA und Legacy-Authentifizierung), und auf `mcs@` umziehen
+  - [ ] `admin@` zum Notfallkonto umbauen: Lizenzen entfernen, MCS-Kontaktdaten und Markus' Handynummer entfernen, FIDO2-Schlüssel registrieren (bei alkitronic hinterlegt), langes Kennwort in Bitwarden, Ausnahme von der MFA-Pflicht durch Pflicht zu phishingresistenter MFA ersetzen bzw. bewusst als Break-Glass belassen, Alarm bei jeder Anmeldung
 - [ ] SharePoint-Adminrollen bereinigen (`user@` erledigt 2026-12-08): Kaylees normales Konto entziehen (Admin nur über `admin.kaylee.sachs`), Andreas Breu klären, Gruppe „MCS-Computer e.K. - Teams Vertrieb“ als Rolleninhaber prüfen
 - [ ] Mittelfristig PIM (Entra ID P2) oder zumindest regelmäßige Rollen-Überprüfung
 - [ ] Bestandsaufnahme: Auf welchen Servern hat `administrator` ein Profil (`C:\Users\administrator*`) und wann zuletzt genutzt? Wer nutzt das Konto im Alltag (MCS fragen)?
