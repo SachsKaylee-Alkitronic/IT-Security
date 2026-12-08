@@ -26,7 +26,8 @@ Herkunft: Nebenbefund bei der Analyse des [[eMundo-Server]]s (2026-12-08). Verwa
 
 ## Offene Punkte
 - [ ] AD-Konten exportieren (`Get-ADUser -Filter * -Properties LastLogonDate,PasswordLastSet,PasswordNeverExpires,Enabled`) und mit der aktuellen Mitarbeiterliste abgleichen
-- [ ] Konten `test` und `user` prüfen (`net user test /domain`, `net user user /domain`): Zweck, Kennwortalter, letzte Anmeldung; deaktivieren, wenn nicht gebraucht
+- [ ] `test` („Test Benutzer“, Kaylee unbekannt, letzte Anmeldung 2024-10-21, Mitglied `Remotedesktopbenutzer`) deaktivieren, nach einigen Wochen ohne Rückmeldung löschen
+- [ ] `user` („Praktikant / Auszubildender“, laut Kaylee vom Empfangstelefon genutzt): klären, wofür das Telefon das Konto braucht (letzte AD-Anmeldung laut DC 2024-08-22 passt nicht zu aktiver Nutzung), dann eigenes Konto mit sprechendem, nicht erratbarem Namen und langem Kennwort, Anmeldung auf das Nötige beschränken; `user` danach deaktivieren
 - [ ] Zweck von `200_Extern` klären; auf welchen Servern ist die Gruppe Administrator? Braucht `andreas.breu` die Rechte?
 - [ ] Offboarding-Ablauf mit HR vereinbaren (wer informiert IT, wann)
 - [ ] „Kennwort läuft nie ab“ für normale Benutzer prüfen; Kennwortrichtlinie mit dem [[Passwort Manager]]-Rollout abstimmen
