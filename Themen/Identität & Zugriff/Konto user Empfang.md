@@ -22,6 +22,9 @@ Herkunft: Beim [[eMundo-Server]] wurde das gleichnamige AD-Konto `user` per SSH 
 - MFA-Methoden: zwei Microsoft-Authenticator-Geräte, „iPhone“ (zuletzt benutzt 2026-12-08 08:44, auch für die Anmeldung von zu Hause am 2026-12-07) und „iPhone 13“ (zuletzt 2026-07-13). Wem die Geräte gehören, ist unbekannt.
 - Wer die SharePoint-Rollen vergeben hat, ist im Entra-Überwachungsprotokoll nicht zu sehen: Es reicht nur bis 2026-11-09 zurück (30 Tage), die Zuweisung ist älter. Die Rollen sind dauerhaft zugewiesen (kein PIM). Einziger Admin-Eintrag im Zeitraum: Kaylee hat das Konto am 2026-12-01 der Gruppe „Doortello Verwaltung“ hinzugefügt.
 
+- Das M365-Backup (Synology Active Backup for M365 auf dem NAS) hängt **nicht** an diesem Konto: Es meldet sich als eigene App-Registrierung per Zertifikat an (geprüft 2026-12-08). Das Entziehen der SharePoint-Rollen gefährdet die Sicherung nicht.
+- Weitere SharePoint Backup Administratoren: Andreas Breu, Kaylee (normales Konto).
+
 ## Probleme
 - Ein gemeinsam genutztes Konto mit Admin-Rollen: Jeder, der das Kennwort und den MFA-Faktor hat, kann SharePoint mandantenweit verwalten (Freigaben, Websites, Wiederherstellung). Keine Zuordnung zu einer Person.
 - Der Name `user` ist eines der ersten Ziele bei Passwort-Angriffen (siehe eMundo-Protokolle).
