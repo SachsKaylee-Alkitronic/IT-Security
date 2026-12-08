@@ -1,0 +1,62 @@
+# emundo-evtx-analyse.ps1 - analysiert KOPIERTE .evtx-Dateien des eMundo-Servers lokal (nur lesend).
+# Aufruf: .\emundo-evtx-analyse.ps1 -Dir C:\Users\<du>\emundo-evtx > emundo-evtx-out.txt
+param([Parameter(Mandatory)][string]$Dir)
+$ErrorActionPreference = 'Continue'
+function Section($t) { "`n==== $t ====" }
+function Ev($file, $ids) {
+  $p = Join-Path $Dir $file
+  if (-not (Test-Path $p)) { return @() }
+  $h = @{ Path = $p }; if ($ids) { $h.Id = $ids }
+  @(Get-WinEvent -FilterHashtable $h -ErrorAction SilentlyContinue)
+}
+function Data($e) { $d = @{}; ([xml]$e.ToXml()).Event.EventData.Data | ForEach-Object { if ($_.Name) { $d[$_.Name] = $_.'#text' } }; $d }
+
+Section 'Zeitraum je Protokoll'
+Get-ChildItem $Dir -Filter *.evtx | ForEach-Object {
+  $o = Get-WinEvent -Path $_.FullName -Oldest -MaxEvents 1 -ErrorAction SilentlyContinue
+  $n = Get-WinEvent -Path $_.FullName -MaxEvents 1 -ErrorAction SilentlyContinue
+  [pscustomobject]@{ Datei = $_.Name; Aeltestes = $o.TimeCreated; Neuestes = $n.TimeCreated }
+} | Format-Table -AutoSize
+
+$ssh = Ev 'OpenSSH%4Operational.evtx'
+Section "OpenSSH: Ereignisse gesamt: $($ssh.Count)"
+Section 'OpenSSH: ERFOLGREICHE Anmeldungen nach Benutzer, IP, Methode (mit erstem/letztem Zeitpunkt)'
+$ssh | Where-Object Message -match 'Accepted (\S+) for (\S+) from (\S+)' | ForEach-Object {
+  [void]($_.Message -match 'Accepted (\S+) for (\S+) from (\S+)'); [pscustomobject]@{ M = $matches[1]; U = $matches[2]; IP = $matches[3]; T = $_.TimeCreated }
+} | Group-Object U, IP, M | ForEach-Object { [pscustomobject]@{ Anzahl = $_.Count; Wer = $_.Name; Erste = ($_.Group.T | Sort-Object)[0]; Letzte = ($_.Group.T | Sort-Object)[-1] } } | Sort-Object Letzte -Descending | Format-Table -AutoSize -Wrap
+Section 'OpenSSH: fehlgeschlagene Anmeldungen nach Quell-IP (Top 30)'
+$ssh | Where-Object Message -match 'Failed|Invalid user' | ForEach-Object { if ($_.Message -match 'from (\d+\.\d+\.\d+\.\d+)') { $matches[1] } } | Group-Object | Sort-Object Count -Descending | Select-Object -First 30 Count, Name | Format-Table -AutoSize
+Section 'OpenSSH: probierte Benutzernamen (Top 40)'
+$ssh | Where-Object Message -match 'Failed|Invalid user' | ForEach-Object { if ($_.Message -match '(?:invalid user |for )(\S+) from') { $matches[1] } } | Group-Object | Sort-Object Count -Descending | Select-Object -First 40 Count, Name | Format-Table -AutoSize
+Section 'OpenSSH: Fehlversuche pro Tag'
+$ssh | Where-Object Message -match 'Failed|Invalid user' | Group-Object { $_.TimeCreated.ToString('yyyy-MM-dd') } | Sort-Object Name | Select-Object Name, Count | Format-Table -AutoSize
+
+$sec = Ev 'Security.evtx'
+Section "Security: Ereignisse gesamt: $($sec.Count)"
+Section 'Security 4624: Anmeldungen Typ 3/8/10 mit Quell-IP (nach Benutzer, IP, Typ)'
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Data $_; if ($d.LogonType -in '3','8','10' -and $d.IpAddress -and $d.IpAddress -notin '-','127.0.0.1','::1') { [pscustomobject]@{ K = "$($d.TargetDomainName)\$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType) ($($d.AuthenticationPackageName))"; T = $_.TimeCreated } } } |
+  Group-Object K | ForEach-Object { [pscustomobject]@{ Anzahl = $_.Count; Was = $_.Name; Erste = ($_.Group.T | Sort-Object)[0]; Letzte = ($_.Group.T | Sort-Object)[-1] } } | Sort-Object Letzte -Descending | Format-Table -AutoSize -Wrap
+Section 'Security 4624: interaktive Anmeldungen Typ 2/11 (Konsole, zwischengespeichert)'
+$sec | Where-Object Id -eq 4624 | ForEach-Object { $d = Data $_; if ($d.LogonType -in '2','11') { "$($_.TimeCreated)  $($d.TargetDomainName)\$($d.TargetUserName) Typ $($d.LogonType)" } }
+Section 'Security 4625: Fehlanmeldungen nach IP und Benutzer (Top 30)'
+$sec | Where-Object Id -eq 4625 | ForEach-Object { $d = Data $_; "$($d.TargetUserName) von $($d.IpAddress) Typ $($d.LogonType)" } | Group-Object | Sort-Object Count -Descending | Select-Object -First 30 Count, Name | Format-Table -AutoSize -Wrap
+Section 'Security: Konten, Gruppen, Aufgaben, Dienste, Log geleert (4720 4722 4724 4728 4732 4738 4698 4697 1102)'
+$sec | Where-Object Id -in 4720,4722,4724,4728,4732,4738,4698,4697,1102 | Sort-Object TimeCreated | Select-Object TimeCreated, Id, @{n='Text';e={($_.Message -split "`n")[0..12] -join ' | '}} | Format-List
+Section 'Security 4688: gestartete Prozesse (falls Prozessueberwachung aktiv), Top 40 nach Programm'
+$sec | Where-Object Id -eq 4688 | ForEach-Object { (Data $_).NewProcessName } | Group-Object | Sort-Object Count -Descending | Select-Object -First 40 Count, Name | Format-Table -AutoSize
+
+$sys = Ev 'System.evtx'
+Section "System: Ereignisse gesamt: $($sys.Count)"
+Section 'System 7045: neu installierte Dienste'
+$sys | Where-Object Id -eq 7045 | Sort-Object TimeCreated | ForEach-Object { $d = Data $_; "$($_.TimeCreated)  $($d.ServiceName)  |  $($d.ImagePath)  |  $($d.AccountName)" }
+Section 'System: Start, Herunterfahren, Absturz, Updates, Dienstausfaelle (41 1001 1074 1076 6005 6006 6008 7031 7034 19 20 43 104)'
+$sys | Where-Object Id -in 41,1001,1074,1076,6005,6006,6008,7031,7034,19,20,43,104 | Sort-Object TimeCreated | Select-Object TimeCreated, Id, ProviderName, @{n='Text';e={(($_.Message -split "`n")[0]).Trim()}} | Format-Table -AutoSize -Wrap
+Section 'System: Fehler und Warnungen 2026-11-15 bis 2026-11-24'
+$sys | Where-Object { $_.Level -in 1,2,3 -and $_.TimeCreated -ge [datetime]'2026-11-15' -and $_.TimeCreated -lt [datetime]'2026-11-24' } | Sort-Object TimeCreated | Select-Object TimeCreated, Id, ProviderName, @{n='Text';e={(($_.Message -split "`n")[0]).Trim()}} | Format-Table -AutoSize -Wrap
+Section 'System: Ereignisse vom aktuellen Start (2026-12-08), inkl. EventLog-Dienst'
+$sys | Where-Object { $_.TimeCreated -ge [datetime]'2026-12-08' } | Sort-Object TimeCreated | Select-Object TimeCreated, Id, ProviderName, LevelDisplayName, @{n='Text';e={(($_.Message -split "`n")[0]).Trim()}} | Format-Table -AutoSize -Wrap
+
+$adm = Ev 'OpenSSH%4Admin.evtx'
+Section "OpenSSH Admin: letzte 30 Ereignisse (von $($adm.Count))"
+$adm | Select-Object -First 30 TimeCreated, Id, @{n='Text';e={(($_.Message -split "`n")[0]).Trim()}} | Format-Table -AutoSize -Wrap
+Section 'FERTIG'
