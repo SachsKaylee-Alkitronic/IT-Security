@@ -2,7 +2,7 @@
 title: Datenaustausch alkitronic – Vollnhals (Entwicklung)
 datum: 2026-12-01
 autor: Kaylee Sachs (IT)
-status: Abstimmung mit Michel offen
+status: Umsetzung läuft (Phil)
 tags: [vollnhals, sharepoint, netzlaufwerke, b2b, datenaustausch]
 ---
 
@@ -43,6 +43,13 @@ Protokoll: [[Philipp Dorn Termin 2026-12-02 Protokoll]]
 - **Pflege auf alkitronic-Seite:** Phil. Ansprechpartner bei Vollnhals: Michel.
 - Ein Umzug des ganzen Bereichs `I:\Technik` nach SharePoint wurde nicht entschieden. Zunächst geht es um eine Austausch-Ablage.
 
+## Umsetzung (Absprache mit Phil, 08.12.)
+
+- **Austausch-Site:** Genutzt wird die bestehende SharePoint-Site **„alkitronic/Vollnhals Austausch“**, keine neue Site. Die Mitglieder wurden bereinigt.
+- **Einbindung:** Phil und Michel binden die Site per OneDrive ein. Die Ordner stehen auf **„Immer auf diesem Gerät behalten“**, damit SolidWorks die Dateien lokal verfügbar hat.
+- **Michel** hat ein Gastkonto im alkitronic-Tenant. Phil richtet die Verknüpfung gemeinsam mit ihm ein.
+- **Übrige Entwicklungsdaten:** Phil verschiebt sie in nächster Zeit von `I:\Technik` in die SharePoint-Site **„Entwicklung“** und meldet sich, wenn alles umgezogen ist. Gibt es keine Probleme, werden die Daten **nach ein paar Monaten vom Netzlaufwerk gelöscht**. Das ist der erste Bereich der [[Netzlaufwerke Berechtigungen und Audit|Netzlaufwerke]], der nach SharePoint umzieht.
+
 ## Lösungsvorschlag: Austausch-Site mit B2B Sync
 
 Eine eigene SharePoint-Site (bzw. Bibliothek) nur für den Austausch mit Vollnhals. Phil und Michel binden sie jeweils in ihren OneDrive-Ordner ein, die doppelte Pflege per Link entfällt.
@@ -56,10 +63,16 @@ Für Michel als Externen geht das als **B2B Sync** ([Microsoft Learn](https://le
 ## Offene Punkte
 
 - [x] Gespräch mit Phil (geplant 2026-12-02) ✅ 2026-12-02
-- [ ] Bedarf mit Michel (Vollnhals) abstimmen: welche Ordner, wie oft, Lesen/Schreiben
+- [x] Bedarf mit Michel (Vollnhals) abstimmen: welche Ordner, wie oft, Lesen/Schreiben ✅ 2026-12-08
+→ Übernimmt Phil beim gemeinsamen Einrichten
+- [x] Mitglieder der Austausch-Site bereinigen ✅ 2026-12-08
 - [ ] Klären, ob Vollnhals einen eigenen M365-Tenant hat und Michel ein Geschäftskonto
 - [ ] Prüfen, ob Gastzugang (B2B) im Tenant erlaubt und passend eingeschränkt ist (externe Freigabe, Bedingter Zugriff für Gäste)
-- [ ] Prüfen, mit welcher Link-Art Phil heute über OneDrive freigibt („Jeder“-Links wären ohne Anmeldung zugänglich)
+- [ ] Alte OneDrive-Freigaben aus dem bisherigen Austausch prüfen und aufräumen („Jeder“-Links wären ohne Anmeldung zugänglich)
 - [ ] Rückmeldung an Kreiti mit Lösungsvorschlag
-- [ ] Austausch-Site einrichten und mit Phil und Michel testen (auch mit einer Baugruppe)
+- [x] Austausch-Site einrichten ✅ 2026-12-08
+→ Bestehende Site „alkitronic/Vollnhals Austausch“ wird genutzt
+- [ ] Einbindung bei Michel (Phil richtet mit ihm ein); Rückmeldung, ob es auch mit Baugruppen klappt
+- [ ] Phil meldet sich, wenn die Entwicklungsdaten nach „Entwicklung“ umgezogen sind
+- [ ] Nach ein paar Monaten ohne Probleme: Entwicklungsdaten auf `I:\Technik` löschen (vorher Sicherung prüfen)
 - [ ] Mit MCS klären, was der bestehende VPN-Tunnel zu Vollnhals heute erlaubt
