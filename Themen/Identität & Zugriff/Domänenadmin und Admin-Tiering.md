@@ -32,7 +32,8 @@ Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Deta
 
 ## Offene Punkte
 - [ ] Gofore fragen: Wofür wird `gofore2@alkitronic.com` als Global Administrator gebraucht? Rolle auf das Nötige reduzieren (vermutlich keine Adminrolle oder eine eng begrenzte)
-- [ ] Zwei MCS-Global-Admins (`admin@`, `mcs@`): mit MCS auf ein persönliches/benanntes Konto reduzieren, MFA prüfen
+- [ ] `mcs@` (Global Admin, keine MFA registriert, seit 2024-04 ungenutzt) deaktivieren, nach Rückmeldung MCS
+- [ ] `admin@` (Global Admin, aktiv genutzt, von MFA-Pflicht und Legacy-Sperre im bedingten Zugriff ausgenommen): mit MCS klären, wer es nutzt; MCS ein benanntes Admin-Konto mit MFA geben; `admin@` zum Notfallkonto von alkitronic machen (ohne Lizenz, FIDO2-Schlüssel, Kennwort in Bitwarden, Anmeldungen überwachen)
 - [ ] SharePoint-Adminrollen bereinigen (`user@` erledigt 2026-12-08): Kaylees normales Konto entziehen (Admin nur über `admin.kaylee.sachs`), Andreas Breu klären, Gruppe „MCS-Computer e.K. - Teams Vertrieb“ als Rolleninhaber prüfen
 - [ ] Mittelfristig PIM (Entra ID P2) oder zumindest regelmäßige Rollen-Überprüfung
 - [ ] Bestandsaufnahme: Auf welchen Servern hat `administrator` ein Profil (`C:\Users\administrator*`) und wann zuletzt genutzt? Wer nutzt das Konto im Alltag (MCS fragen)?
