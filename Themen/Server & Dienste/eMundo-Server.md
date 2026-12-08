@@ -44,7 +44,7 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 Entscheidung Kaylee (2026-12-08): Der Sync läuft künftig als **Container auf docker01**, nicht mehr als eigene Windows-VM. Gewinn: 8 GB RAM auf dem Hyper-V-Host frei, keine Windows-VM mehr zu pflegen.
 - Kein Domänenmitglied: Die Anmeldung mit AD-Konten entfällt vollständig.
 - Zugriff auf docker01 bekommt niemand außer IT (und höchstens MCS). **Gofore erhält keinen Zugang**, sondern liefert Updates als fertiges Container-Image (Registry oder Datei); IT spielt es ein.
-- Netzlaufwerk als CIFS-Volume, **nur lesend**, auf `\192.168.0.20\Office\Technik\Schrauberdaten`, mit eigenem Dienstkonto (nur Leserecht auf `Schrauberdaten`, keine interaktive Anmeldung).
+- Netzlaufwerk als CIFS-Volume, **nur lesend**, auf `\\192.168.0.20\Office\Technik\Schrauberdaten`, mit eigenem Dienstkonto (nur Leserecht auf `Schrauberdaten`, keine interaktive Anmeldung).
 - Zeitsteuerung im Container oder per Scheduler/Cron statt Windows-Aufgabe; Logs über Docker (Größe begrenzt), Cache (`cache.store`) als persistentes Volume.
 - Ausgehend nur HTTPS zu Firebase.
 - Überwachung über Zabbix: Container läuft, letzter erfolgreicher Lauf.
