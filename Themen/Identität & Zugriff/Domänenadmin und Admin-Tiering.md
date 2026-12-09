@@ -23,7 +23,8 @@ Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Deta
 - **SharePoint Administrator:** `mcs@`, Andreas Breu, Kaylee (normales Konto), Gruppe „MCS-Computer e.K. - Teams Vertrieb“.
 - **SharePoint Backup Administrator:** Andreas Breu, Kaylee (normales Konto).
 - **SharePoint Advanced Management Administrator:** Andreas Breu, Kaylee (normales Konto).
-- Andreas Breu zusätzlich: Teams Administrator, Groups Administrator, Guest Inviter (insgesamt sechs Adminrollen, Stand 2026-12-09).
+- Andreas Breu zusätzlich: Teams Administrator, Groups Administrator, Guest Inviter (insgesamt sechs Adminrollen, Stand 2026-12-09). Kaylees normales Konto hat dieselben sechs Rollen (vermutlich von Andi übernommen).
+- **Partnerbeziehungen (GDAP):** MCS-Gruppe „Teams Vertrieb“, sieben Gruppen von Power Partners AG (darunter „All Users“ und „Everybody“) und Pax8 haben Adminrollen im Mandanten, MCS und Power Partners u. a. Privileged Role Administrator (= können sich selbst Global Admin geben). Details in alkiINFRA `ms365`.
 - `user@` (gemeinsames Konto) hatte drei SharePoint-Rollen, am 2026-12-08 entzogen.
 
 ## Idee / SOLL
@@ -39,6 +40,9 @@ Auch in der Cloud sind Adminrollen breit und dauerhaft verteilt (kein PIM), Deta
   - [ ] Mit MCS klären, was heute an `admin@` hängt (Dienste, Skripte, Geräte; Grund für die Ausnahme bei MFA und Legacy-Authentifizierung), und auf `mcs@` umziehen
   - [ ] `admin@` zum Notfallkonto umbauen: Lizenzen entfernen, MCS-Kontaktdaten und Markus' Handynummer entfernen, FIDO2-Schlüssel registrieren (bei alkitronic hinterlegt), langes Kennwort in Bitwarden, Ausnahme von der MFA-Pflicht durch Pflicht zu phishingresistenter MFA ersetzen bzw. bewusst als Break-Glass belassen, Alarm bei jeder Anmeldung
 - [ ] SharePoint-Adminrollen bereinigen (`user@` erledigt 2026-12-08): Kaylees normales Konto entziehen (Admin nur über `admin.kaylee.sachs`), Andreas Breu die drei SharePoint-Rollen entziehen (Admin vermutlich für alkiBib, Backup-Admin ohne bekannten Grund; Andi einverstanden, 2026-12-09) und klären, ob er Teams-, Gruppen- und Gastadmin braucht, Gruppe „MCS-Computer e.K. - Teams Vertrieb“ als Rolleninhaber prüfen
+- [ ] Partnerbeziehungen prüfen (M365 Admin Center → Einstellungen → Partnerbeziehungen): Wer ist Power Partners AG (Lizenzlieferant?), wer Pax8/Resello? Beziehungen ohne Bedarf beenden, bei MCS und Power Partners die Rollen auf das Nötige reduzieren und die Gruppen auf benannte Admin-Gruppen statt „All Users“/„Everybody“ einschränken lassen
+- [ ] Konto `powerpartners.alki@alkitronic.com` (Power Platform Administrator) klären
+- [ ] Kaylees normales Konto: alle sechs Adminrollen entziehen
 - [ ] Mittelfristig PIM (Entra ID P2) oder zumindest regelmäßige Rollen-Überprüfung
 - [ ] Bestandsaufnahme: Auf welchen Servern hat `administrator` ein Profil (`C:\Users\administrator*`) und wann zuletzt genutzt? Wer nutzt das Konto im Alltag (MCS fragen)?
 - [ ] Mitglieder von `Domänen-Admins`, `Organisations-Admins`, `Schema-Admins` auflisten und auf das Nötige reduzieren (Schema-/Organisations-Admins im Normalfall leer)
