@@ -2,7 +2,7 @@
 title: Vorfallsbericht eMundo-Server 08.12.2026
 datum: 2026-12-08
 autor: Kaylee Sachs (IT)
-status: Entwurf – an GF und Datenschutz
+status: An GF und Datenschutz übergeben
 tags: [vorfall, incident, emundo, ssh, bericht]
 ---
 
@@ -10,6 +10,8 @@ tags: [vorfall, incident, emundo, ssh, bericht]
 
 **Für:** Alex (Geschäftsführung), Kreiti (Datenschutz/Compliance) · **Von:** Kaylee Sachs (IT) · **Stand:** 08.12.2026
 Technische Details: [[eMundo-Server]], alkiINFRA `emundo-application-server`.
+
+**Verlauf:** 09.12.2026 vormittags telefonisch mit GF und internem Datenschutz besprochen; Bewertung mit einer externen Datenschutzprüferin am 09.12.2026 nachmittags.
 
 ## Kurzfassung
 - Ein Server, der die Kalibrierzertifikate der Werkstatt für die alkitronic-App bereitstellt („eMundo-Server“), war **vermutlich seit Jahren (Server von 2021) per SSH aus dem Internet erreichbar**. Anmelden konnte sich dort **jedes Firmenkonto aus dem AD mit seinem Passwort, ohne zweiten Faktor**.
