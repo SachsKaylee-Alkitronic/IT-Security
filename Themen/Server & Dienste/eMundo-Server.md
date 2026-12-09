@@ -20,7 +20,7 @@ IST-Stand, Konten, Befunde: alkiINFRA `emundo-application-server` (mit Subnote `
 - `Oliver.Hihn` (ausgeschieden, AD-Konto aktiv, über `200_Extern` lokaler Admin) im AD deaktiviert.
 - Admin-Prüfung per WinRM/Kerberos mit dem Domänenadmin (Netzwerkanmeldung, keine interaktive Anmeldung). Dienst `EventLog` gestoppt; `.evtx` kopiert.
 
-- 09.12.2026: Vorfall mit GF und internem Datenschutz besprochen (telefonisch), Bewertung mit externer Datenschutzprüferin am Nachmittag. Bericht: [[Vorfall eMundo-Server 2026-12-08 Bericht]]. Antworten von Gofore und MCS stehen aus.
+- 09.12.2026: Vorfall mit GF und internem Datenschutz besprochen (telefonisch), Bewertung mit externer Datenschutzprüferin am Nachmittag. Bericht: [[Vorfall eMundo-Server 2026-12-08 Bericht]]. Antworten von Gofore und MCS stehen aus. Zeljko prüft, ob die Zertifikate aus der Ausfallzeit in der App angekommen sind. Laut Christoph hat vermutlich MCS den Server samt SSH-Weiterleitung eingerichtet.
 
 ## Nächste Schritte (Analyse)
 - [x] `.evtx` mit `emundo-evtx-analyse.ps1` ausgewertet (2026-12-08): Im Zeitraum 2026-11-22 bis 2026-12-07 tausende Fehlversuche, **keine erfolgreiche Anmeldung von außen**; keine verdächtigen Dienste, keine Konto-/Gruppenänderungen. Die „Admin-Anmeldung“ 06:38 war eine Kontoprüfung von `sshd` mit falschem Kennwort. Für die Zeit davor fehlen Protokolle (zu klein, überschrieben) – eine ältere Kompromittierung ist nicht beweisbar ausgeschlossen.
