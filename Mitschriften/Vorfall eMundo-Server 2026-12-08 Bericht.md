@@ -5,7 +5,8 @@ autor: Kaylee Sachs (IT)
 status: An GF und Datenschutz übergeben
 tags: [vorfall, incident, emundo, ssh, bericht]
 ---
-
+Datenschutzmanagementsystem Punkt 15 - Doku Datenschutzverletzung
+Kreiti: Wo? "24-03-14" varISO: Alkitronic Doku Datenschutzverletzung im Austuasch Order unter "alki TECHNIK an varISO"
 # Vorfallsbericht: offener SSH-Zugang am eMundo-Server
 
 **Für:** Alex (Geschäftsführung), Kreiti (Datenschutz/Compliance) · **Von:** Kaylee Sachs (IT) · **Stand:** 08.12.2026

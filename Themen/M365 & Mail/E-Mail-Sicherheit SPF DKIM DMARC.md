@@ -3,7 +3,7 @@ title: E-Mail-Sicherheit (SPF, DKIM, DMARC) und Fake-Shops
 datum: 2026-10-20
 aktualisiert: 2026-11-23
 autor: Kaylee Sachs (IT)
-status: Idee – erster Schritt: DNS-Einträge prüfen
+status: "Idee – erster Schritt: DNS-Einträge prüfen"
 tags: [it-security, e-mail, spf, dkim, dmarc, phishing, defender]
 ---
 
