@@ -18,7 +18,7 @@ Zeitraum/Grundlage: Ersttermin. Einladung „Themen Telefon KI“ von Andi, 09:0
 > - **Entscheidung:** Erst klären, was go!Institut technisch anbieten kann (Asana „Telefon KI 2“), oder zuerst die Alternative „Meistertelefon“ ansehen (Asana-Aufgabe heute fällig)?
 
 ## 1. IST-Stand und Anbindung
-- [ ] Wie ist der Bot seit dem Wechsel auf Teams-Telefonie angebunden (Weiterleitung, Direct Routing, eigene Rufnummer)? Läuft er überhaupt noch wie vorher? → alkiINFRA `go-insitut-telefon-ki`
+- [x] Wie ist der Bot seit dem Wechsel auf Teams-Telefonie angebunden (Weiterleitung, Direct Routing, eigene Rufnummer)? Läuft er überhaupt noch wie vorher? → alkiINFRA `go-insitut-telefon-ki` ✅ 2026-12-10
 → Notizen:
 - [ ] Was macht der Bot heute genau (Begrüßung, Weiterleitung, Rückrufbitte, Mail an Support)? Wohin gehen die Ergebnisse (support@, Teams, Mail an Andi)?
 → Notizen:
@@ -36,11 +36,11 @@ Zeitraum/Grundlage: Ersttermin. Einladung „Themen Telefon KI“ von Andi, 09:0
 → Notizen:
 - [ ] Tickets erfassen: Wo soll ein Ticket landen (support@, HubSpot, SAGE, Reparaturverwaltung)?
 → Notizen:
-- [ ] Dokumente: Welche genau (Bedienungsanleitungen und FAQs = öffentlich/intern, oder auch Kundendaten)? Kandidat: Wissen über alkiAGENT statt eigener Ablage beim Anbieter
+- [x] Dokumente: Welche genau (Bedienungsanleitungen und FAQs = öffentlich/intern, oder auch Kundendaten)? Kandidat: Wissen über alkiAGENT statt eigener Ablage beim Anbieter ✅ 2026-12-10
 → Notizen:
 
 ## 3. Sicherheit und Daten (Asana „Telefon KI 1“)
-- [ ] Grundsatz: kein direkter Zugriff des Bots auf SAGE oder ins interne Netz. Stattdessen eine schmale, nur lesende Schnittstelle (z. B. „Status zu Reparaturnummer X“), die IT kontrolliert, mit eigenem Konto und Protokoll → wie bei [[Servicefalldokumentation KI#SAGE-Schreibzugriff]]
+- [x] Grundsatz: kein direkter Zugriff des Bots auf SAGE oder ins interne Netz. Stattdessen eine schmale, nur lesende Schnittstelle (z. B. „Status zu Reparaturnummer X“), die IT kontrolliert, mit eigenem Konto und Protokoll → wie bei [[Servicefalldokumentation KI#SAGE-Schreibzugriff]] ✅ 2026-12-10
 → Notizen:
 - [ ] Anruferprüfung: Auskunft zu Reparatur oder Sendung nur, wenn der Anrufer z. B. Reparatur-/Auftragsnummer plus ein zweites Merkmal (PLZ, Kundennummer) nennt – sonst kann jeder fremde Aufträge abfragen
 → Notizen:
@@ -50,7 +50,7 @@ Zeitraum/Grundlage: Ersttermin. Einladung „Themen Telefon KI“ von Andi, 09:0
 → Notizen:
 
 ## 4. Datenschutz
-- [ ] AVV go!Institut: Andi schickt ihn mir, Prüfung mit Kreiti (Unterauftragnehmer, welche KI-Modelle, Hosting-Standort, Training mit unseren Daten?)
+- [x] AVV go!Institut: Andi schickt ihn mir, Prüfung mit Kreiti (Unterauftragnehmer, welche KI-Modelle, Hosting-Standort, Training mit unseren Daten?) ✅ 2026-12-10
 → Notizen:
 - [ ] Werden Gespräche aufgezeichnet oder transkribiert? Wie lange gespeichert, wird der Anrufer darauf hingewiesen?
 → Notizen:
@@ -60,7 +60,7 @@ Zeitraum/Grundlage: Ersttermin. Einladung „Themen Telefon KI“ von Andi, 09:0
 → Notizen:
 - [ ] Entscheidung: Wer übernimmt Asana „Telefon KI 1–3“ (alle ohne Zuständigkeit und ohne Termin)? Vorschlag: 1 = Kaylee/Andi, 2 = Andi mit go!Institut, 3 = Andi
 → Notizen:
-- [ ] Priorisierung gegenüber den anderen OKR-Projekten (Andi braucht IT-Unterstützung, Priorisierung mit Alex offen)
+- [x] Priorisierung gegenüber den anderen OKR-Projekten (Andi braucht IT-Unterstützung, Priorisierung mit Alex offen) ✅ 2026-12-10
 → Notizen:
 
 # Notizen
